@@ -64,7 +64,6 @@ MELHORIAS
 - Renderizador Auto: Krypton até a 1.12.2 e MobileGlues da 1.13 em diante.
 - VSync do Vulkan Zink ligado por padrão (o limite de 60 FPS some com o VSync desligado no jogo).
 - Diálogos redesenhados, com caixas escuras; a conta offline pode ser arrastada.
-- O código do próprio launcher vai ofuscado no release.
 - Removidos os renderizadores antigos (Vulkan Zink e Kopper Zink Legado) e o MobileGlues Light: o app ficou menor.
 
 CORREÇÕES

@@ -54,7 +54,6 @@ titulo: BrasilLauncher 1.0.0
 - Auto renderer: Krypton up to 1.12.2 and MobileGlues from 1.13 on.
 - Vulkan Zink VSync is on by default (the 60 FPS cap goes away with in-game VSync off).
 - Redesigned dialogs with dark boxes; the offline account dialog can be dragged.
-- The launcher's own code is obfuscated in release.
 - Removed the old renderers (Vulkan Zink and Kopper Zink Legacy) and MobileGlues Light: the app is smaller.
 
 [FIXES]

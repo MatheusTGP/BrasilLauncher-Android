@@ -139,7 +139,6 @@ plain language and shows which versions it suits. When in doubt, leave it on **A
 - [x] Automatic renderer (Krypton up to 1.12.2, MobileGlues from 1.13 on)
 - [x] Servers with search and category filters
 - [x] Play with friends (LAN) and 9 languages
-- [x] The launcher's own code obfuscated in release (R8)
 
 **In progress / to do**
 - [ ] Releases published on GitHub (per-architecture APKs + `SHA256SUMS.txt`)

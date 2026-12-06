@@ -54,7 +54,6 @@ titulo: BrasilLauncher 1.0.0
 - Auto-Renderer: Krypton bis 1.12.2 und MobileGlues ab 1.13.
 - VSync bei Vulkan Zink ist standardmäßig an (die 60-FPS-Grenze entfällt bei ausgeschaltetem VSync im Spiel).
 - Überarbeitete Dialoge mit dunklen Kästen; das Offline-Konto-Fenster lässt sich verschieben.
-- Der eigene Code des Launchers wird im Release verschleiert.
 - Die alten Renderer (Vulkan Zink und Kopper Zink Legacy) und MobileGlues Light wurden entfernt: die App ist kleiner.
 
 [KORREKTUREN]

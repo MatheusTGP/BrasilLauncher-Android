@@ -128,10 +128,10 @@ android {
             matchingFallbacks.addAll(listOf("release", "debug"))
         }
         getByName("release") {
-            // R8 só REDUZ (remove código e recursos sem uso). Ofuscar renomearia o java.awt embutido (a.a) e quebraria o JNI/reflexão,
-            // então proguard-rules.pro tem -dontobfuscate e -dontoptimize.
-            isMinifyEnabled = true
-            isShrinkResources = true
+            // Sem R8: nem ofuscação, nem redução de código ou recursos. O launcher usa reflexão, JNI e Gson em muitos pontos, então
+            // o release fica igual ao debug em comportamento (o APK só fica um pouco maior).
+            isMinifyEnabled = false
+            isShrinkResources = false
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
             resValue("string", "storageProviderAuthorities", storageProviderId)
             signingConfig = signingConfigs.getByName("releaseBuild")

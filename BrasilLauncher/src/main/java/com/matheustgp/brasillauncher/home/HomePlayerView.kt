@@ -32,6 +32,7 @@ import com.matheustgp.brasillauncher.skins.SkinLoader
 import com.matheustgp.brasillauncher.task.TaskExecutors
 import com.matheustgp.brasillauncher.utils.Logging
 import com.matheustgp.brasillauncher.utils.path.PathManager
+import com.matheustgp.meshviewer.MeshScene
 import com.matheustgp.meshviewer.MeshView
 import com.matheustgp.skinstudio.mesh.Poses
 import com.matheustgp.skinstudio.skin.SkinCodec
@@ -59,10 +60,13 @@ class HomePlayerView(context: Context) : FrameLayout(context) {
         holder.setFormat(PixelFormat.TRANSLUCENT)
         touchMode = MeshView.TouchMode.ORBIT
         resetView(START_YAW, START_PITCH, START_ZOOM)
+        setFocus(0f, FOCUS_Y, 0f)
     }
     private val face: ImageView? = if (lite) ImageView(context).apply { scaleType = ImageView.ScaleType.FIT_CENTER } else null
 
     private var scene: PlayerScene? = null
+    private val ground by lazy { HomeDiorama.build() }
+    private val bounds = floatArrayOf(-HomeDiorama.BLOCK * 1.5f, HomeDiorama.bounds[1], -HomeDiorama.BLOCK * 1.5f, HomeDiorama.BLOCK * 1.5f, 33f, HomeDiorama.BLOCK * 1.5f)
     private var skinKey: String? = null
 
     init {
@@ -111,7 +115,7 @@ class HomePlayerView(context: Context) : FrameLayout(context) {
     private fun show(entry: Decoded, intro: Boolean) {
         val s = PlayerScene(entry.model, entry.bitmap)
         scene = s
-        meshView?.setScene(s.scene)
+        meshView?.setScene(MeshScene(s.scene.meshes + ground, bounds))
         if (intro) playIntro()
     }
 
@@ -161,7 +165,8 @@ class HomePlayerView(context: Context) : FrameLayout(context) {
 
         const val INTRO_SECONDS = 2.4f
         const val START_YAW = 28f
-        const val START_PITCH = 8f
-        const val START_ZOOM = 0.92f
+        const val START_PITCH = 16f
+        const val START_ZOOM = 1.08f
+        const val FOCUS_Y = -4f
     }
 }

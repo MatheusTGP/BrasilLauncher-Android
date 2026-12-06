@@ -54,7 +54,6 @@ titulo: BrasilLauncher 1.0.0
 - Moteur Auto : Krypton jusqu'à la 1.12.2 et MobileGlues à partir de la 1.13.
 - Le VSync de Vulkan Zink est activé par défaut (la limite de 60 FPS disparaît quand le VSync est coupé en jeu).
 - Boîtes de dialogue redessinées, avec des cadres sombres ; la fenêtre du compte hors ligne peut être déplacée.
-- Le code propre du launcher est obfusqué dans la version release.
 - Anciens moteurs retirés (Vulkan Zink et Kopper Zink Legacy) ainsi que MobileGlues Light : l'application est plus légère.
 
 [CORRECTIONS]

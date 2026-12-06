@@ -54,7 +54,6 @@ titulo: BrasilLauncher 1.0.0
 - 自动渲染器：1.12.2 及以前用 Krypton，1.13 及以后用 MobileGlues。
 - Vulkan Zink 的垂直同步默认开启（在游戏中关闭垂直同步即可去掉 60 FPS 上限）。
 - 重新设计的对话框，采用深色框；离线账号窗口可以拖动。
-- 启动器自身代码在正式版中已混淆。
 - 移除了旧渲染器（Vulkan Zink 和 Kopper Zink 旧版）以及 MobileGlues Light：应用更小。
 
 [修复]

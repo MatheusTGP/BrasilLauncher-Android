@@ -54,7 +54,6 @@ titulo: BrasilLauncher 1.0.0
 - Renderer Auto: Krypton đến 1.12.2 và MobileGlues từ 1.13 trở đi.
 - VSync của Vulkan Zink bật mặc định (giới hạn 60 FPS biến mất khi tắt VSync trong game).
 - Hộp thoại được thiết kế lại với khung tối; có thể kéo hộp thoại tài khoản offline.
-- Mã của chính launcher được làm rối trong bản release.
 - Đã gỡ các renderer cũ (Vulkan Zink và Kopper Zink Legacy) và MobileGlues Light: ứng dụng nhẹ hơn.
 
 [SỬA LỖI]

@@ -140,7 +140,6 @@ linguagem simples e mostra para quais versões ele serve. Na dúvida, deixe em *
 - [x] Renderizador automático (Krypton até a 1.12.2, MobileGlues da 1.13 em diante)
 - [x] Servidores com busca e filtros por categoria
 - [x] Jogar com amigos (LAN) e 9 idiomas
-- [x] Código do próprio launcher ofuscado no release (R8)
 
 **Em andamento / a fazer**
 - [ ] Releases publicadas no GitHub (APKs por arquitetura + `SHA256SUMS.txt`)
