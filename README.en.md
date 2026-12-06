@@ -1,6 +1,8 @@
 <div align="center">
 
-<img width="320" src="BrasilLauncher/src/main/res/drawable/app_name_title.png" alt="BrasilLauncher">
+<img width="150" src=".github/images/icon.svg" alt="BrasilLauncher icon">
+
+# BrasilLauncher
 
 ### Minecraft: Java Edition on your Android phone — simple, fast and fully translated.
 
@@ -14,7 +16,7 @@
 
 <br>
 
-<img src=".github/images/home.jpg" width="900" alt="BrasilLauncher home screen">
+<img src="docs/screenshots/01-inicio.jpg" width="900" alt="BrasilLauncher home screen">
 
 </div>
 
@@ -54,22 +56,24 @@ Every release includes a **`SHA256SUMS.txt`** so you can verify the APKs.
 
 <table>
   <tr>
-    <td align="center"><img src=".github/images/home.jpg" width="440" alt="Home"></td>
-    <td align="center"><img src=".github/images/versoes.jpg" width="440" alt="Versions"></td>
+    <td align="center"><img src="docs/screenshots/01-inicio.jpg" width="440" alt="Home"></td>
+    <td align="center"><img src="docs/screenshots/02-versoes.jpg" width="440" alt="Versions"></td>
   </tr>
   <tr>
     <td align="center"><b>Home</b><br>Greeting, active account, renderer, news and the Play button.</td>
     <td align="center"><b>Versions</b><br>Download releases, snapshots, beta, alpha, specials and Rust.</td>
   </tr>
   <tr>
-    <td align="center"><img src=".github/images/servidores.jpg" width="440" alt="Servers"></td>
-    <td align="center"><img src=".github/images/instalacao.jpg" width="440" alt="First run"></td>
+    <td align="center"><img src="docs/screenshots/07-servidores.jpg" width="440" alt="Servers"></td>
+    <td align="center"><img src="docs/screenshots/11-jogo-toque-horizon.jpg" width="440" alt="In game"></td>
   </tr>
   <tr>
     <td align="center"><b>Servers</b><br>List with search, edition, sorting and categories (Pvp, Skyblock...).</td>
-    <td align="center"><b>First run</b><br>Component install screen with the list, block progress bar and the Agree and install button.</td>
+    <td align="center"><b>In game</b><br>Minecraft 1.20.1 with Horizon touch: joystick, attack, jump, sneak and sprint.</td>
   </tr>
 </table>
+
+➡️ More screenshots (Instances, Mods, Textures, Skin Studio, Accounts, Renderer, Settings and the first run) in **[docs/screenshots](docs/screenshots/README.md)**.
 
 ## 🎮 Features
 

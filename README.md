@@ -1,6 +1,8 @@
 <div align="center">
 
-<img width="320" src="BrasilLauncher/src/main/res/drawable/app_name_title.png" alt="BrasilLauncher">
+<img width="150" src=".github/images/icon.svg" alt="Ícone do BrasilLauncher">
+
+# BrasilLauncher
 
 ### Minecraft: Java Edition no seu celular Android — simples, rápido e em português.
 
@@ -14,7 +16,7 @@
 
 <br>
 
-<img src=".github/images/home.jpg" width="900" alt="Tela inicial do BrasilLauncher">
+<img src="docs/screenshots/01-inicio.jpg" width="900" alt="Tela inicial do BrasilLauncher">
 
 </div>
 
@@ -55,22 +57,24 @@ ocupam alguns GB.
 
 <table>
   <tr>
-    <td align="center"><img src=".github/images/home.jpg" width="440" alt="Início"></td>
-    <td align="center"><img src=".github/images/versoes.jpg" width="440" alt="Versões"></td>
+    <td align="center"><img src="docs/screenshots/01-inicio.jpg" width="440" alt="Início"></td>
+    <td align="center"><img src="docs/screenshots/02-versoes.jpg" width="440" alt="Versões"></td>
   </tr>
   <tr>
     <td align="center"><b>Início</b><br>Saudação, conta ativa, renderizador, novidades e o botão Jogar.</td>
     <td align="center"><b>Versões</b><br>Download de versões oficiais, snapshots, beta, alpha, especiais e Rust.</td>
   </tr>
   <tr>
-    <td align="center"><img src=".github/images/servidores.jpg" width="440" alt="Servidores"></td>
-    <td align="center"><img src=".github/images/instalacao.jpg" width="440" alt="Primeira abertura"></td>
+    <td align="center"><img src="docs/screenshots/07-servidores.jpg" width="440" alt="Servidores"></td>
+    <td align="center"><img src="docs/screenshots/11-jogo-toque-horizon.jpg" width="440" alt="Dentro do jogo"></td>
   </tr>
   <tr>
     <td align="center"><b>Servidores</b><br>Lista com busca, edição, ordenação e categorias (Pvp, Skyblock...).</td>
-    <td align="center"><b>Primeira abertura</b><br>Instalação dos componentes, com a lista, o progresso em blocos e o botão Concordar e instalar.</td>
+    <td align="center"><b>Dentro do jogo</b><br>Minecraft 1.20.1 com o Toque Horizon: joystick, ataque, pulo, agachar e correr.</td>
   </tr>
 </table>
+
+➡️ Mais capturas (Instâncias, Mods, Texturas, Skin Studio, Contas, Renderizador, Configurações e a primeira abertura) em **[docs/screenshots](docs/screenshots/README.md)**.
 
 ## 🎮 Recursos
 
