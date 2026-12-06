@@ -1,0 +1,101 @@
+name: Android CI
+
+# Compila o BrasilLauncher.
+#  - Pull request e execução manual: gera os APKs de teste (assinados com a chave de debug).
+#  - Tag "v*" (ex.: v1.0.0): gera os APKs de release e publica uma Release no GitHub, com a soma SHA-256 de cada arquivo.
+#
+# Segredos do repositório (Settings > Secrets and variables > Actions), todos opcionais:
+#   KEYSTORE_BASE64      keystore de assinatura (.jks) codificada em base64
+#   KEYSTORE_PASSWORD    senha da keystore
+#   KEY_ALIAS            alias da chave
+#   KEY_PASSWORD         senha da chave
+#   CURSEFORGE_API_KEY   chave da API do CurseForge (sem ela, a busca de mods do CurseForge fica desligada)
+# Sem a keystore, o APK sai assinado com a chave de debug: roda, mas não é o APK oficial.
+
+on:
+  push:
+    tags: [ "v*" ]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        arch: [ "all", "arm64", "arm", "x86_64", "x86" ]
+
+    env:
+      CURSEFORGE_API_KEY: ${{ secrets.CURSEFORGE_API_KEY }}
+      # Os segredos não podem ser lidos em "if:" de passo; vira uma variável de ambiente aqui
+      HAS_KEYSTORE: ${{ secrets.KEYSTORE_BASE64 != '' }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Gradle (cache)
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: NDK
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "ndk;27.3.13750724"
+
+      - name: Chave de assinatura
+        if: ${{ github.event_name != 'pull_request' && env.HAS_KEYSTORE == 'true' }}
+        run: |
+          echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 -d > "$RUNNER_TEMP/release.jks"
+          echo "BRASIL_KEYSTORE_FILE=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
+          echo "BRASIL_KEYSTORE_PASSWORD=${{ secrets.KEYSTORE_PASSWORD }}" >> "$GITHUB_ENV"
+          echo "BRASIL_KEY_ALIAS=${{ secrets.KEY_ALIAS }}" >> "$GITHUB_ENV"
+          echo "BRASIL_KEY_PASSWORD=${{ secrets.KEY_PASSWORD }}" >> "$GITHUB_ENV"
+
+      - name: Jars do LWJGL (os jars "merged-modules" que o app embute)
+        run: |
+          chmod +x gradlew
+          ./gradlew :jre_lwjgl3glfw:lwjgl-3.3.3:jar :jre_lwjgl3glfw:lwjgl-3.4.1:jar --no-daemon
+
+      - name: APK (${{ matrix.arch }})
+        run: ./gradlew :BrasilLauncher:assembleRelease -Darch=${{ matrix.arch }} --no-daemon
+
+      - name: Enviar os APKs
+        uses: actions/upload-artifact@v4
+        with:
+          name: BrasilLauncher-${{ matrix.arch }}
+          path: BrasilLauncher/build/outputs/apk/release/*.apk
+          if-no-files-found: error
+
+  release:
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - name: Baixar os APKs
+        uses: actions/download-artifact@v4
+        with:
+          path: apks
+          merge-multiple: true
+
+      - name: SHA-256
+        run: |
+          cd apks
+          sha256sum *.apk > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+
+      - name: Publicar a Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            apks/*.apk
+            apks/SHA256SUMS.txt
+          generate_release_notes: true

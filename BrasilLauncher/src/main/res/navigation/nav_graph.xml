@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<navigation
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/homeFragment">
+
+    <fragment
+        android:id="@+id/homeFragment"
+        android:name="com.matheustgp.brasillauncher.ui.fragments.HomeFragment"
+        android:label="@string/bl_inicio"/>
+
+    <fragment
+        android:id="@+id/accountsFragment"
+        android:name="com.matheustgp.brasillauncher.ui.fragments.AccountsFragment"
+        android:label="@string/bl_contas" />
+
+    <fragment
+        android:id="@+id/versionsFragment"
+        android:name="com.matheustgp.brasillauncher.ui.fragments.VersionsFragment"
+        android:label="@string/bl_versoes_2" />
+
+    <fragment
+        android:id="@+id/instancesFragment"
+        android:name="com.matheustgp.brasillauncher.ui.fragments.InstancesFragment"
+        android:label="@string/bl_instancias" />
+
+    <fragment
+        android:id="@+id/versionEditFragment"
+        android:name="com.matheustgp.brasillauncher.ui.fragments.VersionEditFragment"
+        android:label="@string/bl_editar_perfil_de_versao" />
+
+
+    <fragment
+        android:id="@+id/skinsFragment"
+        android:name="com.matheustgp.brasillauncher.skins.SkinsFragment"
+        android:label="@string/bl_skin_e_capa" />
+    <fragment
+        android:id="@+id/textureViewerFragment"
+        android:name="com.matheustgp.brasillauncher.texturelab.TextureViewerFragment"
+        android:label="@string/bl_tex_title" />
+    <fragment
+        android:id="@+id/skinStudioFragment"
+        android:name="com.matheustgp.brasillauncher.skins.SkinStudioFragment"
+        android:label="@string/bl_skin_title" />
+    <fragment
+        android:id="@+id/microsoftLoginFragment"
+        android:name="com.matheustgp.brasillauncher.feature.login.MicrosoftLoginFragment"
+        android:label="@string/bl_entrar_com_a_microsoft" />
+
+    <fragment
+        android:id="@+id/modsFragment"
+        android:name="com.matheustgp.brasillauncher.mods.ui.ModsFragment"
+        android:label="@string/bl_mods" />
+
+    <fragment
+        android:id="@+id/serversFragment"
+        android:name="com.matheustgp.brasillauncher.servers.ui.ServersFragment"
+        android:label="@string/bl_servidores" />
+
+    <fragment
+        android:id="@+id/serverDetailFragment"
+        android:name="com.matheustgp.brasillauncher.servers.ui.ServerDetailFragment"
+        android:label="@string/bl_servidor" />
+
+    <fragment
+        android:id="@+id/rendererFragment"
+        android:name="com.matheustgp.brasillauncher.ui.fragments.RendererFragment"
+        android:label="@string/bl_renderizador" />
+
+    <fragment
+        android:id="@+id/settingsFragment"
+        android:name="com.matheustgp.brasillauncher.ui.fragments.SettingsFragment"
+        android:label="@string/bl_configuracoes" />
+
+
+    <fragment
+        android:id="@+id/aboutFragment"
+        android:name="com.matheustgp.brasillauncher.ui.fragments.AboutFragment"
+        android:label="@string/bl_sobre" />
+
+</navigation>

@@ -1,0 +1,154 @@
+/*
+ * BrasilLauncher - A Minecraft: Java Edition Launcher for Android
+ * Copyright (C) 2026  MatheusTGP
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program.  If not, see <https://www.gnu.org/licenses/>.
+ */
+
+package com.matheustgp.brasillauncher.modloader
+
+import com.matheustgp.brasillauncher.utils.AppStrings
+import android.app.Activity
+import android.content.Context
+import android.content.ContextWrapper
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
+import android.widget.ArrayAdapter
+import android.widget.TextView
+import android.widget.Toast
+import androidx.appcompat.app.AlertDialog
+import androidx.core.content.ContextCompat
+import com.matheustgp.brasillauncher.modloader.ModLoader
+import com.matheustgp.brasillauncher.modloader.ModLoaderVersion
+import com.matheustgp.brasillauncher.modloader.ModLoaders
+import com.matheustgp.brasillauncher.R
+import com.matheustgp.brasillauncher.databinding.ItemLoaderChipBinding
+import com.matheustgp.brasillauncher.databinding.ViewModloaderPanelBinding
+
+/**
+ * Painel "Instalar com um mod loader" que desce no card de uma versão: mostra um botão por mod loader que
+ * tem versões para o Minecraft escolhido e, ao tocar, deixa escolher a versão do loader e instala.
+ */
+class ModLoaderPanel(private val binding: ViewModloaderPanelBinding) {
+    private val context get() = binding.root.context
+    private val chips = LinkedHashMap<ModLoader, View>()
+
+    /** Cada [show] ganha um número; respostas atrasadas de uma consulta antiga são ignoradas. */
+    private var generation = 0
+
+    fun show(minecraftVersion: String) {
+        val current = ++generation
+        chips.clear()
+        binding.loaderChips.removeAllViews()
+        binding.loaderStatus.text = AppStrings.get(R.string.bl_procurando_versoes)
+        binding.loaderStatus.visibility = View.VISIBLE
+
+        var pending = ModLoader.entries.size
+        var failures = 0
+        ModLoaders.loadVersions(minecraftVersion) { loader, result ->
+            if (current != generation) return@loadVersions
+            pending--
+            result.onSuccess { versions -> if (versions.isNotEmpty()) addChip(loader, minecraftVersion, versions) }
+            result.onFailure {
+                failures++
+                addFailedChip(loader, minecraftVersion)
+            }
+
+            when {
+                chips.isNotEmpty() && pending == 0 -> binding.loaderStatus.visibility = View.GONE
+                chips.isNotEmpty() -> binding.loaderStatus.text = AppStrings.get(R.string.bl_procurando_mais_versoes)
+                pending == 0 && failures == ModLoader.entries.size ->
+                    binding.loaderStatus.text = AppStrings.get(R.string.bl_nao_foi_possivel_carregar_os_mod)
+                pending == 0 -> binding.loaderStatus.text = AppStrings.get(R.string.bl_nenhum_mod_loader_encontrado_para_esta)
+            }
+        }
+    }
+
+    /** Cancela qualquer consulta em andamento (o card foi recolhido ou reaproveitado). */
+    fun hide() {
+        generation++
+    }
+
+    private fun addChip(loader: ModLoader, minecraftVersion: String, versions: List<ModLoaderVersion>) {
+        val chip = ItemLoaderChipBinding.inflate(LayoutInflater.from(context), binding.loaderChips, false)
+        // Só o ícone do loader e quantas versões existem; o nome fica na descrição (leitores de tela)
+        chip.chipIcon.setImageResource(loader.icon)
+        chip.chipCount.text = versions.size.toString()
+        chip.root.contentDescription = AppStrings.get(R.string.bl_versoes, loader.displayName, versions.size)
+        chip.root.setOnClickListener { pickVersion(loader, minecraftVersion, versions) }
+        chips[loader] = chip.root
+
+        // Mantém os botões na ordem do enum, mesmo que as respostas cheguem fora de ordem
+        binding.loaderChips.removeAllViews()
+        ModLoader.entries.forEach { chips[it]?.let(binding.loaderChips::addView) }
+    }
+
+    /** O loader não respondeu (rede, servidor fora do ar): mostra o botão com "!" e, ao tocar, tenta de novo. */
+    private fun addFailedChip(loader: ModLoader, minecraftVersion: String) {
+        val chip = ItemLoaderChipBinding.inflate(LayoutInflater.from(context), binding.loaderChips, false)
+        chip.chipIcon.setImageResource(loader.icon)
+        chip.chipCount.text = "!"
+        chip.root.contentDescription = AppStrings.get(R.string.bl_nao_foi_possivel_carregar_os_mod)
+        chip.root.alpha = 0.6f
+        chip.root.setOnClickListener { show(minecraftVersion) }
+        chips[loader] = chip.root
+        binding.loaderChips.removeAllViews()
+        ModLoader.entries.forEach { chips[it]?.let(binding.loaderChips::addView) }
+    }
+
+    private fun pickVersion(loader: ModLoader, minecraftVersion: String, versions: List<ModLoaderVersion>) {
+        val activity = context.findActivity() ?: return
+        val labels = versions.map { if (it.isStable) it.label else "${it.label} (beta)" }
+        val iconSize = activity.resources.getDimensionPixelSize(R.dimen._20sdp)
+        val iconPadding = activity.resources.getDimensionPixelSize(R.dimen._8sdp)
+
+        // Lista com o ícone do loader ao lado de cada versão
+        val adapter = object : ArrayAdapter<String>(activity, android.R.layout.simple_list_item_1, labels) {
+            override fun getView(position: Int, convertView: View?, parent: ViewGroup): View {
+                val row = super.getView(position, convertView, parent) as TextView
+                row.setCompoundDrawablesRelative(
+                    ContextCompat.getDrawable(activity, loader.icon)?.apply { setBounds(0, 0, iconSize, iconSize) },
+                    null, null, null
+                )
+                row.compoundDrawablePadding = iconPadding
+                return row
+            }
+        }
+
+        AlertDialog.Builder(activity, R.style.CustomAlertDialogTheme)
+            .setTitle("${loader.displayName} · Minecraft $minecraftVersion")
+            .setAdapter(adapter) { _, which -> startInstall(activity, versions[which]) }
+            .setNegativeButton(android.R.string.cancel, null)
+            .show()
+    }
+
+    private fun startInstall(activity: Activity, version: ModLoaderVersion) {
+        ModLoaders.install(activity, version)
+        Toast.makeText(
+            activity,
+            AppStrings.get(R.string.bl_instalando_acompanhe_na_barra_de_progresso, version.loader.displayName, version.label),
+            Toast.LENGTH_LONG
+        ).show()
+    }
+
+    private fun Context.findActivity(): Activity? {
+        var current: Context? = this
+        while (current is ContextWrapper) {
+            if (current is Activity) return current
+            current = current.baseContext
+        }
+        return null
+    }
+}

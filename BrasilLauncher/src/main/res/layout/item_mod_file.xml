@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginVertical="@dimen/_2sdp"
+    android:background="@drawable/bg_selectable_card"
+    android:clickable="true"
+    android:focusable="true"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:padding="@dimen/_8sdp">
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/file_name"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textSize="@dimen/_11ssp"
+            android:textStyle="bold"
+            tools:text="sodium-fabric-0.6.0+mc1.21.1.jar" />
+
+        <TextView
+            android:id="@+id/file_info"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_1sdp"
+            android:alpha="0.7"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textSize="@dimen/_9ssp"
+            tools:text="Release · 1.21.1 · fabric · 1,2 MB" />
+    </LinearLayout>
+
+    <ImageView
+        android:id="@+id/file_download"
+        android:layout_width="@dimen/_22sdp"
+        android:layout_height="@dimen/_22sdp"
+        android:layout_marginStart="@dimen/_8sdp"
+        android:contentDescription="@string/bl_baixar"
+        android:src="@drawable/ic_download"
+        app:tint="@color/accent_primary"
+        tools:ignore="HardcodedText"
+        xmlns:app="http://schemas.android.com/apk/res-auto" />
+</LinearLayout>

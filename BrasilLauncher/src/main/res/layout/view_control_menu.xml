@@ -1,0 +1,462 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Menu do editor de controles (popup da direita), no mesmo estilo do menu do jogo. Gerado; IDs do layout antigo mantidos.
+     Views com android:tag="popup_bg" seguem a opacidade escolhida em Aparência (PopupOpacity). -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_game_panel"
+    android:orientation="vertical"
+    android:padding="@dimen/_10sdp"
+    android:tag="popup_bg"
+    tools:ignore="UseSwitchCompatOrMaterialXml">
+
+    <!-- Cabeçalho -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="@dimen/_2sdp">
+
+        <ImageView
+            android:layout_width="@dimen/_30sdp"
+            android:layout_height="@dimen/_30sdp"
+            android:background="@drawable/bg_game_chip"
+            android:contentDescription="@null"
+            android:importantForAccessibility="no"
+            android:padding="@dimen/_6sdp"
+            android:src="@drawable/ic_gm_gamepad"
+            app:tint="?attr/themeAccent" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_8sdp"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/option_edit_controls"
+                android:textColor="@color/black_or_white"
+                android:textSize="@dimen/_13ssp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:alpha="0.65"
+                android:text="@string/bl_editor_dica"
+                android:textColor="@color/black_or_white"
+                android:textSize="@dimen/_8ssp" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="@dimen/_4sdp"
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:fillViewport="true"
+        android:overScrollMode="never"
+        android:paddingBottom="@dimen/_8sdp"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_10sdp"
+                android:background="@drawable/bg_game_card"
+                android:orientation="vertical"
+                android:padding="@dimen/_10sdp"
+                android:tag="popup_bg">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <ImageView android:layout_width="@dimen/_16sdp" android:layout_height="@dimen/_16sdp" android:contentDescription="@null" android:importantForAccessibility="no" android:src="@drawable/ic_gm_add" app:tint="?attr/themeAccent" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/_8sdp"
+                        android:letterSpacing="0.06"
+                        android:text="@string/bl_secao_adicionar"
+                        android:textAllCaps="true"
+                        android:textColor="?attr/themeAccent"
+                        android:textSize="@dimen/_10ssp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_8sdp"
+                    android:orientation="horizontal">
+
+                    <com.matheustgp.brasillauncher.ui.view.AnimTextView
+                        android:id="@+id/add_button"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_game_tile"
+                        android:drawablePadding="@dimen/_6sdp"
+                        android:drawableTint="?attr/themeAccent"
+                        android:drawableTop="@drawable/ic_gm_add"
+                        android:gravity="center"
+                        android:maxLines="2"
+                        android:paddingHorizontal="@dimen/_4sdp"
+                        android:paddingVertical="@dimen/_12sdp"
+                        android:tag="popup_bg"
+                        android:text="@string/bl_tile_botao"
+                        android:textColor="@color/black_or_white"
+                        android:textSize="@dimen/_9ssp"
+                        android:textStyle="bold" />
+
+                    <Space android:layout_width="@dimen/_6sdp" android:layout_height="match_parent" />
+
+                    <com.matheustgp.brasillauncher.ui.view.AnimTextView
+                        android:id="@+id/add_drawer"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_game_tile"
+                        android:drawablePadding="@dimen/_6sdp"
+                        android:drawableTint="?attr/themeAccent"
+                        android:drawableTop="@drawable/ic_gm_layers"
+                        android:gravity="center"
+                        android:maxLines="2"
+                        android:paddingHorizontal="@dimen/_4sdp"
+                        android:paddingVertical="@dimen/_12sdp"
+                        android:tag="popup_bg"
+                        android:text="@string/bl_tile_combo"
+                        android:textColor="@color/black_or_white"
+                        android:textSize="@dimen/_9ssp"
+                        android:textStyle="bold" />
+
+                    <Space android:layout_width="@dimen/_6sdp" android:layout_height="match_parent" />
+
+                    <com.matheustgp.brasillauncher.ui.view.AnimTextView
+                        android:id="@+id/add_joystick"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_game_tile"
+                        android:drawablePadding="@dimen/_6sdp"
+                        android:drawableTint="?attr/themeAccent"
+                        android:drawableTop="@drawable/ic_gm_joystick"
+                        android:gravity="center"
+                        android:maxLines="2"
+                        android:paddingHorizontal="@dimen/_4sdp"
+                        android:paddingVertical="@dimen/_12sdp"
+                        android:tag="popup_bg"
+                        android:text="@string/bl_tile_joystick"
+                        android:textColor="@color/black_or_white"
+                        android:textSize="@dimen/_9ssp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_10sdp"
+                android:background="@drawable/bg_game_card"
+                android:orientation="vertical"
+                android:padding="@dimen/_10sdp"
+                android:tag="popup_bg">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <ImageView android:layout_width="@dimen/_16sdp" android:layout_height="@dimen/_16sdp" android:contentDescription="@null" android:importantForAccessibility="no" android:src="@drawable/ic_gm_save" app:tint="?attr/themeAccent" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/_8sdp"
+                        android:letterSpacing="0.06"
+                        android:text="@string/generic_save"
+                        android:textAllCaps="true"
+                        android:textColor="?attr/themeAccent"
+                        android:textSize="@dimen/_10ssp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+                <com.matheustgp.brasillauncher.ui.view.AnimTextView
+                    android:id="@+id/load"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_6sdp"
+                    android:background="@drawable/bg_game_row"
+                    android:drawablePadding="@dimen/_10sdp"
+                    android:drawableStart="@drawable/ic_gm_files"
+                    android:drawableEnd="@drawable/ic_gm_chevron"
+                    android:drawableTint="?attr/themeAccent"
+                    android:gravity="center_vertical"
+                    android:minHeight="@dimen/_32sdp"
+                    android:paddingHorizontal="@dimen/_6sdp"
+                    android:text="@string/generic_load"
+                    android:textColor="@color/black_or_white"
+                    android:textSize="@dimen/_11ssp" />
+
+                <com.matheustgp.brasillauncher.ui.view.AnimTextView
+                    android:id="@+id/save"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_6sdp"
+                    android:background="@drawable/bg_game_row"
+                    android:drawablePadding="@dimen/_10sdp"
+                    android:drawableStart="@drawable/ic_gm_save"
+                    android:drawableEnd="@drawable/ic_gm_chevron"
+                    android:drawableTint="?attr/themeAccent"
+                    android:gravity="center_vertical"
+                    android:minHeight="@dimen/_32sdp"
+                    android:paddingHorizontal="@dimen/_6sdp"
+                    android:text="@string/generic_save"
+                    android:textColor="@color/black_or_white"
+                    android:textSize="@dimen/_11ssp" />
+
+                <com.matheustgp.brasillauncher.ui.view.AnimTextView
+                    android:id="@+id/save_and_exit"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_6sdp"
+                    android:background="@drawable/bg_game_row"
+                    android:drawablePadding="@dimen/_10sdp"
+                    android:drawableStart="@drawable/ic_gm_check"
+                    android:drawableEnd="@drawable/ic_gm_chevron"
+                    android:drawableTint="?attr/themeAccent"
+                    android:gravity="center_vertical"
+                    android:minHeight="@dimen/_32sdp"
+                    android:paddingHorizontal="@dimen/_6sdp"
+                    android:text="@string/global_save_and_exit"
+                    android:textColor="@color/black_or_white"
+                    android:textSize="@dimen/_11ssp" />
+
+                <com.matheustgp.brasillauncher.ui.view.AnimTextView
+                    android:id="@+id/save_and_export"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_6sdp"
+                    android:background="@drawable/bg_game_row"
+                    android:drawablePadding="@dimen/_10sdp"
+                    android:drawableStart="@drawable/ic_gm_share"
+                    android:drawableEnd="@drawable/ic_gm_chevron"
+                    android:drawableTint="?attr/themeAccent"
+                    android:gravity="center_vertical"
+                    android:minHeight="@dimen/_32sdp"
+                    android:paddingHorizontal="@dimen/_6sdp"
+                    android:text="@string/customctrl_export"
+                    android:textColor="@color/black_or_white"
+                    android:textSize="@dimen/_11ssp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_10sdp"
+                android:background="@drawable/bg_game_card"
+                android:orientation="vertical"
+                android:padding="@dimen/_10sdp"
+                android:tag="popup_bg">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <ImageView android:layout_width="@dimen/_16sdp" android:layout_height="@dimen/_16sdp" android:contentDescription="@null" android:importantForAccessibility="no" android:src="@drawable/ic_gm_gamepad" app:tint="?attr/themeAccent" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/_8sdp"
+                        android:letterSpacing="0.06"
+                        android:text="@string/pedit_control"
+                        android:textAllCaps="true"
+                        android:textColor="?attr/themeAccent"
+                        android:textSize="@dimen/_10ssp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+                <com.matheustgp.brasillauncher.ui.view.AnimRelativeLayout
+                    android:id="@+id/snapping_layout"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_6sdp"
+                    android:background="@drawable/bg_game_row"
+                    android:paddingHorizontal="@dimen/_4sdp"
+                    android:paddingVertical="@dimen/_6sdp">
+
+                    <ImageView
+                        android:id="@+id/snapping_layout_icon"
+                        android:layout_width="@dimen/_18sdp"
+                        android:layout_height="@dimen/_18sdp"
+                        android:layout_alignParentStart="true"
+                        android:layout_centerVertical="true"
+                        android:contentDescription="@null"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_gm_grid"
+                        app:tint="?attr/themeAccent" />
+
+                    <TextView
+                        android:id="@+id/snapping_title"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_centerVertical="true"
+                        android:layout_marginHorizontal="@dimen/_8sdp"
+                        android:layout_toStartOf="@+id/snapping"
+                        android:layout_toEndOf="@+id/snapping_layout_icon"
+                        android:text="@string/controls_settings_button_snapping"
+                        android:textColor="@color/black_or_white"
+                        android:textSize="@dimen/_11ssp" />
+
+                    <Switch
+                        android:id="@+id/snapping"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_alignParentEnd="true"
+                        android:layout_centerVertical="true"
+                        android:thumb="@drawable/seekbar_thumb" />
+                </com.matheustgp.brasillauncher.ui.view.AnimRelativeLayout>
+
+                <LinearLayout
+                    android:id="@+id/snapping_distance_layout"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_8sdp"
+                    android:orientation="vertical">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingHorizontal="@dimen/_4sdp">
+
+                        <ImageView android:layout_width="@dimen/_18sdp" android:layout_height="@dimen/_18sdp" android:contentDescription="@null" android:importantForAccessibility="no" android:src="@drawable/ic_gm_aspect" app:tint="?attr/themeAccent" />
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginHorizontal="@dimen/_8sdp"
+                            android:layout_weight="1"
+                            android:singleLine="true"
+                            android:text="@string/controls_settings_button_snapping_distance"
+                            android:textColor="@color/black_or_white"
+                            android:textSize="@dimen/_11ssp" />
+
+                        <TextView
+                            android:id="@+id/snapping_distance_value"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:background="@drawable/bg_game_value"
+                            android:gravity="center"
+                            android:minWidth="@dimen/_40sdp"
+                            android:paddingHorizontal="@dimen/_8sdp"
+                            android:paddingVertical="@dimen/_2sdp"
+                            android:textColor="?attr/themeAccent"
+                            android:textSize="@dimen/_10ssp"
+                            android:textStyle="bold"
+                            tools:text="100%" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/_2sdp"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:id="@+id/snapping_distance_remove"
+                            android:layout_width="@dimen/_24sdp"
+                            android:layout_height="@dimen/_24sdp"
+                            android:background="@drawable/bg_game_step"
+                            android:contentDescription="@string/bl_diminuir"
+                            android:gravity="center"
+                            android:text="−"
+                            android:textColor="@color/black_or_white"
+                            android:textSize="@dimen/_14ssp"
+                            tools:ignore="HardcodedText" />
+
+                        <SeekBar
+                            android:id="@+id/snapping_distance"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginHorizontal="@dimen/_6sdp"
+                            android:layout_weight="1"
+                            android:max="30"
+                            android:paddingTop="8dp"
+                            android:paddingBottom="8dp"
+                            android:progressDrawable="@drawable/seekbar_track"
+                            android:splitTrack="false"
+                            android:thumb="@drawable/seekbar_thumb"
+                            android:thumbTint="@null" />
+
+                        <TextView
+                            android:id="@+id/snapping_distance_add"
+                            android:layout_width="@dimen/_24sdp"
+                            android:layout_height="@dimen/_24sdp"
+                            android:background="@drawable/bg_game_step"
+                            android:contentDescription="@string/bl_aumentar"
+                            android:gravity="center"
+                            android:text="+"
+                            android:textColor="@color/black_or_white"
+                            android:textSize="@dimen/_14ssp"
+                            tools:ignore="HardcodedText" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <com.matheustgp.brasillauncher.ui.view.AnimTextView
+                    android:id="@+id/select_default"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_6sdp"
+                    android:background="@drawable/bg_game_row"
+                    android:drawablePadding="@dimen/_10sdp"
+                    android:drawableStart="@drawable/ic_gm_gamepad"
+                    android:drawableEnd="@drawable/ic_gm_chevron"
+                    android:drawableTint="?attr/themeAccent"
+                    android:gravity="center_vertical"
+                    android:minHeight="@dimen/_32sdp"
+                    android:paddingHorizontal="@dimen/_6sdp"
+                    android:text="@string/customctrl_selectdefault"
+                    android:textColor="@color/black_or_white"
+                    android:textSize="@dimen/_11ssp" />
+            </LinearLayout>
+
+            <com.matheustgp.brasillauncher.ui.view.AnimTextView
+                android:id="@+id/exit"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_10sdp"
+                android:background="@drawable/bg_game_tile"
+                android:drawablePadding="@dimen/_8sdp"
+                android:drawableStart="@drawable/ic_gm_exit"
+                android:drawableTint="?attr/themeAccent"
+                android:gravity="center"
+                android:padding="@dimen/_9sdp"
+                android:tag="popup_bg"
+                android:text="@string/customctrl_editor_exit"
+                android:textColor="@color/black_or_white"
+                android:textSize="@dimen/_11ssp"
+                android:textStyle="bold" />
+
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

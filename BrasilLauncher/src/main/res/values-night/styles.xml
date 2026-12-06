@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="AppTheme" parent="@style/Theme.AppCompat.NoActionBar">
+        <item name="windowNoTitle">true</item>
+        <item name="windowActionBar">false</item>
+        <item name="android:windowFullscreen">true</item>
+        <item name="android:windowContentOverlay">@null</item>
+        <item name="android:statusBarColor">@color/background_status_bar</item>
+        <item name="android:navigationBarColor">@color/background_status_bar</item>
+        <item name="android:scrollbarThumbHorizontal">@color/scrollbar_thumb</item>
+        <item name="android:scrollbarThumbVertical">@color/scrollbar_thumb</item>
+        <item name="android:textSize">@dimen/_12ssp</item>
+<item name="themeAccent">#FF9A3D</item>
+        <item name="themeAccentDark">#E8751A</item>
+        <item name="themeAccentSoft">#4A2B13</item>
+        <item name="themeAccentA22">#22FF9A3D</item>
+        <item name="themeAccentA33">#33FF9A3D</item>
+        <item name="themeAccentA55">#55FF9A3D</item>
+        <item name="themeBackground">#140C06</item>
+        <item name="themeBackgroundDeep">#1A0F07</item>
+        <item name="themeSurface">#1C120A</item>
+        <item name="themeSurfaceHigh">#3A2211</item>
+        <item name="themeSurfaceRaised">#2C1B0E</item>
+        <item name="themeSurfaceSelected">#2A180B</item>
+        <item name="themeStroke">#4A3320</item>
+        <item name="themeStrokeSoft">#3A2A1C</item>
+        <item name="themeSurfaceA80">#CC1C120A</item>
+        <item name="themeSurfaceA85">#D91C120A</item>
+        <item name="themeOverlayA">#F20E0805</item>
+        <item name="themeOverlayB">#B3140C06</item>
+        <item name="themeOverlayC">#590E0805</item>
+        <item name="themeNavSelected">#5A2E0C</item>
+        <!-- Desenhos do visual Moderno (o Clássico troca no ThemeOverlay.Brasil.Classic) -->
+        <item name="themeButtonAccentBg">@drawable/bg_button_accent_modern</item>
+        <item name="themeButtonNeutralBg">@drawable/bg_button_neutral_modern</item>
+        <item name="themeCardBg">@drawable/background_card_modern</item>
+        <item name="themeSelectableCardBg">@drawable/bg_selectable_card_modern</item>
+        <item name="themeGlassBg">@drawable/bg_home_glass_modern</item>
+        <item name="themeNavItemBg">@drawable/background_navigation_item_modern</item>
+    </style>
+
+    <style name="CustomDialogStyle" parent="Theme.AppCompat.Dialog">
+        <item name="android:windowBackground">@drawable/dialog_background</item>
+        <item name="android:scrollbarThumbHorizontal">@color/scrollbar_thumb</item>
+        <item name="android:scrollbarThumbVertical">@color/scrollbar_thumb</item>
+    </style>
+
+    <style name="CustomAlertDialogTheme" parent="Theme.AppCompat.Dialog.Alert">
+        <item name="android:windowBackground">@drawable/dialog_background</item>
+        <item name="android:scrollbarThumbHorizontal">@color/scrollbar_thumb</item>
+        <item name="android:scrollbarThumbVertical">@color/scrollbar_thumb</item>
+    </style>
+</resources>

@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/menu_overlay">
+
+    <!-- Lista de tarefas expandidas -->
+    <LinearLayout
+        android:id="@+id/progress_linear_layout"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingHorizontal="@dimen/padding_heavy"
+        android:paddingTop="@dimen/padding_heavy"
+        android:paddingBottom="@dimen/_10sdp"
+        android:visibility="gone"
+        app:layout_constraintBottom_toTopOf="@+id/progress_bottom_panel"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        tools:layout_height="@dimen/_100sdp"
+        tools:visibility="visible" />
+
+    <!-- Container da barra inferior -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/progress_bottom_panel"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:paddingHorizontal="@dimen/_10sdp"
+        android:paddingTop="@dimen/_8sdp"
+        android:paddingBottom="@dimen/_9sdp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <!-- Texto do status -->
+        <TextView
+            android:id="@+id/progress_textview"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:fontFamily="sans-serif-medium"
+            android:textColor="@color/primary_text"
+            android:textSize="@dimen/_10ssp"
+            android:gravity="center_horizontal|center_vertical"
+            android:maxLines="2"
+            android:ellipsize="end"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toStartOf="@id/progress_flip_arrow"
+            tools:text="1 tarefa em andamento&#10;Carregando informações..." />
+
+        <!-- Seta de expandir -->
+        <ImageView
+            android:id="@+id/progress_flip_arrow"
+            android:layout_width="@dimen/_24sdp"
+            android:layout_height="@dimen/_24sdp"
+            android:padding="@dimen/_5sdp"
+            android:alpha="0.8"
+            android:rotation="0"
+            app:srcCompat="@drawable/spinner_arrow"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            tools:ignore="ContentDescription" />
+
+        <!-- Indicador de progresso -->
+        <ProgressBar
+            android:id="@+id/progress_generic_progressbar"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/_8sdp"
+            android:layout_marginTop="@dimen/_7sdp"
+            android:indeterminate="true"
+            android:indeterminateTint="?attr/themeAccentDark"
+            android:progressTint="?attr/themeAccent"
+            android:progressBackgroundTint="?attr/themeStrokeSoft"
+            android:minHeight="0dp"
+            android:maxHeight="@dimen/_8sdp"
+            android:padding="0dp"
+            app:layout_constraintTop_toBottomOf="@id/progress_textview"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

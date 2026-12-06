@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <style name="AppTheme" parent="@style/Theme.AppCompat.DayNight.NoActionBar">
+        <item name="windowNoTitle">true</item>
+        <item name="windowActionBar">false</item>
+        <item name="android:windowFullscreen">true</item>
+        <item name="android:windowContentOverlay">@null</item>
+        <!-- Splash do sistema (Android 12+): a logo do BrasilLauncher no fundo escuro -->
+        <item name="android:windowSplashScreenBackground" tools:targetApi="31">#111312</item>
+        <item name="android:windowSplashScreenAnimatedIcon" tools:targetApi="31">@drawable/ic_launcher_foreground</item>
+        <item name="android:statusBarColor">@color/background_status_bar</item>
+        <item name="android:navigationBarColor">@color/background_status_bar</item>
+        <item name="android:scrollbarThumbHorizontal">@color/scrollbar_thumb</item>
+        <item name="android:scrollbarThumbVertical">@color/scrollbar_thumb</item>
+        <item name="android:textSize">@dimen/_12ssp</item>
+<item name="themeAccent">#E07516</item>
+        <item name="themeAccentDark">#BD5D09</item>
+        <item name="themeAccentSoft">#FFE9D6</item>
+        <item name="themeAccentA22">#22E07516</item>
+        <item name="themeAccentA33">#33E07516</item>
+        <item name="themeAccentA55">#55E07516</item>
+        <item name="themeBackground">#F7EFE9</item>
+        <item name="themeBackgroundDeep">#F0E3D8</item>
+        <item name="themeSurface">#FFFBF7</item>
+        <item name="themeSurfaceHigh">#EDDED1</item>
+        <item name="themeSurfaceRaised">#F2E9E1</item>
+        <item name="themeSurfaceSelected">#FAE7D7</item>
+        <item name="themeStroke">#D1B9A3</item>
+        <item name="themeStrokeSoft">#E3D2C3</item>
+        <item name="themeSurfaceA80">#CCFFFBF7</item>
+        <item name="themeSurfaceA85">#D9FFFBF7</item>
+        <item name="themeOverlayA">#F2F7EFE9</item>
+        <item name="themeOverlayB">#B3F7EFE9</item>
+        <item name="themeOverlayC">#59F7EFE9</item>
+        <item name="themeNavSelected">#FADFC8</item>
+        <!-- Desenhos do visual Moderno (o Clássico troca no ThemeOverlay.Brasil.Classic) -->
+        <item name="themeButtonAccentBg">@drawable/bg_button_accent_modern</item>
+        <item name="themeButtonNeutralBg">@drawable/bg_button_neutral_modern</item>
+        <item name="themeCardBg">@drawable/background_card_modern</item>
+        <item name="themeSelectableCardBg">@drawable/bg_selectable_card_modern</item>
+        <item name="themeGlassBg">@drawable/bg_home_glass_modern</item>
+        <item name="themeNavItemBg">@drawable/background_navigation_item_modern</item>
+    </style>
+
+    <!-- Fonte estilo Minecraft (Monocraft, OFL) em todo o app; aplicada por ThemeManager.apply quando a opção está ligada -->
+    <style name="ThemeOverlay.Brasil.MinecraftFont" parent="">
+        <item name="android:fontFamily">@font/minecraft</item>
+        <item name="fontFamily">@font/minecraft</item>
+    </style>
+
+    <style name="TextAppearance.Brasil.Tab" parent="TextAppearance.AppCompat.Widget.Button">
+        <item name="textAllCaps">false</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="CustomDialogStyle" parent="Theme.AppCompat.Light.Dialog">
+        <item name="android:windowBackground">@drawable/dialog_background</item>
+        <item name="android:scrollbarThumbHorizontal">@color/scrollbar_thumb</item>
+        <item name="android:scrollbarThumbVertical">@color/scrollbar_thumb</item>
+    </style>
+
+    <style name="CustomAlertDialogTheme" parent="Theme.AppCompat.Light.Dialog.Alert">
+        <item name="android:windowBackground">@drawable/dialog_background</item>
+        <item name="android:scrollbarThumbHorizontal">@color/scrollbar_thumb</item>
+        <item name="android:scrollbarThumbVertical">@color/scrollbar_thumb</item>
+    </style>
+
+    <style name="ServerStatCard">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:layout_marginHorizontal">3dp</item>
+        <item name="android:background">@drawable/bg_selectable_card</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:padding">@dimen/_8sdp</item>
+    </style>
+
+    <style name="ServerStatLabel">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:alpha">0.65</item>
+        <item name="android:textSize">@dimen/_8ssp</item>
+    </style>
+
+    <style name="ServerStatValue">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">@dimen/_2sdp</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:textSize">@dimen/_14ssp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="ServerStatHint">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:alpha">0.6</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:textSize">@dimen/_8ssp</item>
+    </style>
+
+    <style name="ServerAction">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">@dimen/_30sdp</item>
+        <item name="android:gravity">center</item>
+        <item name="android:drawablePadding">@dimen/_6sdp</item>
+        <item name="android:paddingHorizontal">@dimen/_14sdp</item>
+        <item name="android:textSize">@dimen/_10ssp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+    </style>
+
+    <style name="GameDirButton">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">@dimen/_28sdp</item>
+        <item name="android:gravity">center</item>
+        <item name="android:paddingHorizontal">@dimen/_10sdp</item>
+        <item name="android:textSize">@dimen/_9ssp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+    </style>
+
+    <style name="RoundedCornersImageView">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">4%</item>
+    </style>
+
+    <!-- Itens do menu lateral: sem o realce retangular padrao (foreground), que nao respeita os cantos arredondados; o
+         feedback de toque/mouse fica no proprio fundo do item (background_navigation_item) -->
+    <style name="ThemeOverlay.Brasil.NavigationItems" parent="">
+        <item name="listChoiceBackgroundIndicator">@android:color/transparent</item>
+        <item name="android:listChoiceBackgroundIndicator">@android:color/transparent</item>
+    </style>
+
+    <!-- Atalho de pasta da gaveta de arquivos do jogo -->
+    <style name="GameFilesChip">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:layout_marginEnd">@dimen/_4sdp</item>
+        <item name="android:background">@drawable/bg_game_tile</item>
+        <item name="android:gravity">center</item>
+        <item name="android:paddingVertical">@dimen/_5sdp</item>
+        <item name="android:singleLine">true</item>
+        <item name="android:textColor">@color/black_or_white</item>
+        <item name="android:textSize">@dimen/_9ssp</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+    </style>
+
+</resources>

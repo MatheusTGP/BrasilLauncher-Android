@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/background_card"
+    android:layout_width="150dp"
+    android:layout_height="match_parent"
+    android:layout_marginEnd="10dp"
+    android:background="@drawable/bg_selectable_card"
+    android:clickable="true"
+    android:focusable="true"
+    android:padding="3dp">
+
+    <!-- Tudo o que fica dentro do card é recortado no mesmo arredondamento da borda de seleção -->
+    <FrameLayout
+        android:id="@+id/background_clip"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@drawable/bg_background_clip"
+        android:clipToOutline="true">
+
+        <ImageView
+            android:id="@+id/background_thumb"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:contentDescription="@null"
+            android:importantForAccessibility="no"
+            android:scaleType="centerCrop"
+            tools:src="@drawable/home_background" />
+
+        <!-- Card de adicionar imagem -->
+        <ImageView
+            android:id="@+id/background_add"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:layout_gravity="center"
+            android:contentDescription="@string/bl_adicionar_imagem"
+            android:src="@drawable/ic_add"
+            android:visibility="gone"
+            app:tint="@color/accent_primary"
+            tools:ignore="HardcodedText" />
+
+        <!-- Legenda sobre a imagem -->
+        <TextView
+            android:id="@+id/background_label"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom"
+            android:background="#99000000"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:paddingHorizontal="6dp"
+            android:paddingVertical="2dp"
+            android:textColor="#FFFFFF"
+            android:textSize="11sp"
+            tools:text="Padrão" />
+    </FrameLayout>
+</FrameLayout>

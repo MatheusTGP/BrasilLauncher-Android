@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingHorizontal="@dimen/_6sdp"
+    android:paddingVertical="@dimen/_4sdp">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/bl_layout_dos_controles"
+        android:textSize="@dimen/_11ssp"
+        android:textStyle="bold"
+        tools:ignore="HardcodedText" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/_1sdp"
+        android:alpha="0.65"
+        android:text="@string/bl_escolha_como_os_botoes_ficam_na"
+        android:textSize="@dimen/_9ssp"
+        tools:ignore="HardcodedText" />
+
+    <LinearLayout
+        android:id="@+id/controls_list"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/_6sdp"
+        android:orientation="vertical" />
+
+    <Button
+        android:id="@+id/controls_edit_button"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/_32sdp"
+        android:layout_marginTop="@dimen/_6sdp"
+        android:background="@drawable/bg_button_accent"
+        android:drawableStart="@drawable/ic_edit"
+        android:drawablePadding="@dimen/_6sdp"
+        android:drawableTint="#FFFFFF"
+        android:text="@string/bl_editar_o_layout_selecionado"
+        android:textAllCaps="false"
+        android:textColor="#FFFFFF"
+        android:textSize="@dimen/_10ssp"
+        android:textStyle="bold"
+        tools:ignore="HardcodedText" />
+
+    <!-- Novo layout (vazio, abre no editor) e importar (JSON do Pojav/Zalith, Mojo ou Toque Horizon) -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/_4sdp"
+        android:orientation="horizontal">
+
+        <Button
+            android:id="@+id/controls_new_button"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/_30sdp"
+            android:layout_marginEnd="@dimen/_3sdp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_button_neutral"
+            android:drawableStart="@drawable/ic_add"
+            android:drawablePadding="@dimen/_4sdp"
+            android:drawableTint="?attr/themeAccent"
+            android:paddingHorizontal="@dimen/_8sdp"
+            android:text="@string/bl_controles_novo_layout"
+            android:textAllCaps="false"
+            android:textColor="@color/primary_text"
+            android:textSize="@dimen/_9ssp" />
+
+        <Button
+            android:id="@+id/controls_import_button"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/_30sdp"
+            android:layout_marginStart="@dimen/_3sdp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_button_neutral"
+            android:drawableStart="@drawable/ic_download"
+            android:drawablePadding="@dimen/_4sdp"
+            android:drawableTint="?attr/themeAccent"
+            android:paddingHorizontal="@dimen/_8sdp"
+            android:text="@string/bl_controles_importar"
+            android:textAllCaps="false"
+            android:textColor="@color/primary_text"
+            android:textSize="@dimen/_9ssp" />
+    </LinearLayout>
+</LinearLayout>

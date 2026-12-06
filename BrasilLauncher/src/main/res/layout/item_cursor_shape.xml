@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginVertical="@dimen/_3sdp"
+    android:background="@drawable/bg_selectable_card"
+    android:clickable="true"
+    android:focusable="true"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:padding="@dimen/_6sdp">
+
+    <ImageView
+        android:id="@+id/shape_preview"
+        android:layout_width="@dimen/_32sdp"
+        android:layout_height="@dimen/_32sdp"
+        android:background="@drawable/bg_search_box"
+        android:contentDescription="@null"
+        android:importantForAccessibility="no"
+        android:padding="@dimen/_3sdp"
+        android:scaleType="fitCenter"
+        tools:src="@drawable/img_mouse_pointer_link" />
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/_8sdp"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/shape_name"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textSize="@dimen/_11ssp"
+            android:textStyle="bold"
+            tools:text="Mão (links e botões)" />
+
+        <TextView
+            android:id="@+id/shape_current"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:alpha="0.7"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textSize="@dimen/_9ssp"
+            tools:text="Padrão do launcher" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/shape_reset"
+        android:layout_width="wrap_content"
+        android:layout_height="@dimen/_24sdp"
+        android:background="@drawable/bg_button_neutral"
+        android:gravity="center"
+        android:paddingHorizontal="@dimen/_8sdp"
+        android:text="@string/bl_padrao"
+        android:textSize="@dimen/_9ssp"
+        tools:ignore="HardcodedText" />
+
+    <TextView
+        android:id="@+id/shape_change"
+        android:layout_width="wrap_content"
+        android:layout_height="@dimen/_24sdp"
+        android:layout_marginStart="@dimen/_6sdp"
+        android:background="@drawable/bg_button_accent"
+        android:gravity="center"
+        android:paddingHorizontal="@dimen/_10sdp"
+        android:text="@string/bl_trocar"
+        android:textColor="#FFFFFF"
+        android:textSize="@dimen/_9ssp"
+        android:textStyle="bold"
+        tools:ignore="HardcodedText" />
+</LinearLayout>

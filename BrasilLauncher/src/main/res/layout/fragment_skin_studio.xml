@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@android:color/transparent">
+
+    <!-- Cabeçalho -->
+    <ImageView
+        android:id="@+id/studio_back"
+        android:layout_width="@dimen/_26sdp"
+        android:layout_height="@dimen/_26sdp"
+        android:layout_marginStart="@dimen/_14sdp"
+        android:layout_marginTop="@dimen/_10sdp"
+        android:background="@drawable/bg_button_neutral"
+        android:contentDescription="@string/bl_voltar"
+        android:padding="@dimen/_6sdp"
+        android:rotation="180"
+        android:src="@drawable/ic_spinner_arrow_right"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/_10sdp"
+        android:layout_marginEnd="@dimen/_8sdp"
+        android:orientation="vertical"
+        app:layout_constraintBottom_toBottomOf="@id/studio_back"
+        app:layout_constraintEnd_toStartOf="@id/studio_actions"
+        app:layout_constraintStart_toEndOf="@id/studio_back"
+        app:layout_constraintTop_toTopOf="@id/studio_back">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/bl_skin_title"
+            android:textSize="@dimen/_14ssp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/studio_subtitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:alpha="0.7"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textSize="@dimen/_9ssp" />
+    </LinearLayout>
+
+    <!-- Importar, exportar, salvar -->
+    <LinearLayout
+        android:id="@+id/studio_actions"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="@dimen/_14sdp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        app:layout_constraintBottom_toBottomOf="@id/studio_back"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="@id/studio_back" />
+
+    <!-- Ferramentas (ícones) -->
+    <ScrollView
+        android:id="@+id/studio_tools_scroll"
+        android:layout_width="@dimen/_48sdp"
+        android:layout_height="0dp"
+        android:layout_marginStart="@dimen/_14sdp"
+        android:layout_marginTop="@dimen/_8sdp"
+        android:layout_marginBottom="@dimen/_10sdp"
+        android:background="@drawable/background_card"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/studio_back">
+
+        <LinearLayout
+            android:id="@+id/studio_tools"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            android:padding="@dimen/_5sdp" />
+    </ScrollView>
+
+    <!-- Área principal: boneco 3D (padrão) ou textura 2D -->
+    <FrameLayout
+        android:id="@+id/studio_center_card"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginStart="@dimen/_8sdp"
+        android:layout_marginTop="@dimen/_8sdp"
+        android:layout_marginBottom="@dimen/_10sdp"
+        android:background="@drawable/background_card"
+        android:padding="@dimen/_3sdp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toStartOf="@id/studio_panel_scroll"
+        app:layout_constraintStart_toEndOf="@id/studio_tools_scroll"
+        app:layout_constraintTop_toBottomOf="@id/studio_back">
+
+        <FrameLayout
+            android:id="@+id/studio_3d_container"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+        <FrameLayout
+            android:id="@+id/studio_2d_container"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="gone" />
+
+        <!-- 3D / 2D e Pintar / Girar -->
+        <LinearLayout
+            android:id="@+id/studio_overlay_top"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="top"
+            android:orientation="horizontal"
+            android:padding="@dimen/_6sdp" />
+
+        <!-- Atalhos de vista (rosto, frente, costas...) -->
+        <HorizontalScrollView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom|center_horizontal"
+            android:padding="@dimen/_6sdp"
+            android:scrollbars="none">
+
+            <LinearLayout
+                android:id="@+id/studio_overlay_bottom"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal" />
+        </HorizontalScrollView>
+    </FrameLayout>
+
+    <!-- Cor, pincel e opções -->
+    <ScrollView
+        android:id="@+id/studio_panel_scroll"
+        android:layout_width="@dimen/_150sdp"
+        android:layout_height="0dp"
+        android:layout_marginStart="@dimen/_8sdp"
+        android:layout_marginTop="@dimen/_8sdp"
+        android:layout_marginEnd="@dimen/_14sdp"
+        android:layout_marginBottom="@dimen/_10sdp"
+        android:background="@drawable/background_card"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/studio_back">
+
+        <LinearLayout
+            android:id="@+id/studio_panel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="@dimen/_8sdp" />
+    </ScrollView>
+</androidx.constraintlayout.widget.ConstraintLayout>

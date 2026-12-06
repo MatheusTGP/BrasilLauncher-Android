@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@android:color/transparent">
+
+    <!-- Cabeçalho -->
+    <LinearLayout
+        android:id="@+id/servers_header"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/_14sdp"
+        android:layout_marginTop="@dimen/_10sdp"
+        android:layout_marginEnd="@dimen/_14sdp"
+        android:orientation="vertical"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/bl_servidores"
+            android:textSize="@dimen/_16ssp"
+            android:textStyle="bold"
+            tools:ignore="HardcodedText" />
+
+        <TextView
+            android:id="@+id/servers_subtitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_1sdp"
+            android:alpha="0.65"
+            android:text="@string/bl_encontre_servidores_de_minecraft_pelo_minecr"
+            android:textSize="@dimen/_9ssp"
+            tools:ignore="HardcodedText" />
+    </LinearLayout>
+
+    <!-- Pesquisa, edição e ordenação -->
+    <LinearLayout
+        android:id="@+id/servers_filters_row"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/_14sdp"
+        android:layout_marginTop="@dimen/_8sdp"
+        android:layout_marginEnd="@dimen/_14sdp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/servers_header">
+
+        <EditText
+            android:id="@+id/servers_search"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/_34sdp"
+            android:layout_weight="1"
+            android:autofillHints="@null"
+            android:background="@drawable/bg_search_box"
+            android:drawableStart="@drawable/ic_search"
+            android:drawablePadding="@dimen/_8sdp"
+            android:drawableTint="@color/accent_primary"
+            android:hint="@string/bl_pesquisar_por_nome_ou_endereco"
+            android:imeOptions="actionSearch"
+            android:importantForAutofill="no"
+            android:inputType="text"
+            android:maxLines="1"
+            android:paddingHorizontal="@dimen/_10sdp"
+            android:textColor="@color/primary_text"
+            android:textColorHint="#80BCA998"
+            android:textSize="@dimen/_10ssp"
+            tools:ignore="HardcodedText" />
+
+        <TextView
+            android:id="@+id/servers_edition"
+            android:layout_width="@dimen/_135sdp"
+            android:layout_height="@dimen/_34sdp"
+            android:layout_marginStart="@dimen/_8sdp"
+            android:background="@drawable/bg_button_neutral"
+            android:drawableEnd="@drawable/ic_expand_more"
+            android:ellipsize="end"
+            android:gravity="center_vertical"
+            android:maxLines="1"
+            android:paddingHorizontal="@dimen/_10sdp"
+            android:textSize="@dimen/_10ssp"
+            tools:text="Todas as edições" />
+
+        <TextView
+            android:id="@+id/servers_sort"
+            android:layout_width="@dimen/_110sdp"
+            android:layout_height="@dimen/_34sdp"
+            android:layout_marginStart="@dimen/_8sdp"
+            android:background="@drawable/bg_button_neutral"
+            android:drawableEnd="@drawable/ic_expand_more"
+            android:ellipsize="end"
+            android:gravity="center_vertical"
+            android:maxLines="1"
+            android:paddingHorizontal="@dimen/_10sdp"
+            android:textSize="@dimen/_10ssp"
+            tools:text="Mais votados" />
+    </LinearLayout>
+
+    <!-- Categorias (gamemodes) -->
+    <HorizontalScrollView
+        android:id="@+id/servers_tags_scroll"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/_14sdp"
+        android:layout_marginTop="@dimen/_6sdp"
+        android:layout_marginEnd="@dimen/_14sdp"
+        android:scrollbars="none"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/servers_filters_row">
+
+        <LinearLayout
+            android:id="@+id/servers_tags"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal" />
+    </HorizontalScrollView>
+
+    <!-- Resultados -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/servers_list"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginStart="@dimen/_14sdp"
+        android:layout_marginTop="@dimen/_6sdp"
+        android:layout_marginEnd="@dimen/_14sdp"
+        android:layout_marginBottom="@dimen/_10sdp"
+        android:clipToPadding="false"
+        android:scrollbars="none"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/servers_tags_scroll"
+        tools:listitem="@layout/item_server" />
+
+    <!-- Estado vazio / carregando / erro -->
+    <TextView
+        android:id="@+id/servers_status"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:alpha="0.7"
+        android:gravity="center"
+        android:paddingHorizontal="@dimen/_20sdp"
+        android:textSize="@dimen/_10ssp"
+        app:layout_constraintBottom_toBottomOf="@id/servers_list"
+        app:layout_constraintEnd_toEndOf="@id/servers_list"
+        app:layout_constraintStart_toStartOf="@id/servers_list"
+        app:layout_constraintTop_toTopOf="@id/servers_list"
+        tools:text="Carregando…" />
+<!-- Falha de conexão -->
+<com.matheustgp.brasillauncher.ui.view.EmptyStateView
+        android:id="@+id/servers_error"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="@id/servers_list"
+        app:layout_constraintEnd_toEndOf="@id/servers_list"
+        app:layout_constraintStart_toStartOf="@id/servers_list"
+        app:layout_constraintTop_toTopOf="@id/servers_list"
+        app:art="signal"
+        app:title="@string/bl_empty_signal_title"
+        app:subtitle="@string/bl_empty_signal_sub" />
+</androidx.constraintlayout.widget.ConstraintLayout>

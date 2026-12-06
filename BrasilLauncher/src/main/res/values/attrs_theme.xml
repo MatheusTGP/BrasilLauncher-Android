@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Cores do tema do BrasilLauncher (trocadas em tempo real pelo ThemeManager) -->
+    <attr name="themeAccent" format="color" />
+    <attr name="themeAccentDark" format="color" />
+    <attr name="themeAccentSoft" format="color" />
+    <attr name="themeAccentA22" format="color" />
+    <attr name="themeAccentA33" format="color" />
+    <attr name="themeAccentA55" format="color" />
+    <attr name="themeBackground" format="color" />
+    <attr name="themeBackgroundDeep" format="color" />
+    <attr name="themeSurface" format="color" />
+    <attr name="themeSurfaceHigh" format="color" />
+    <attr name="themeSurfaceRaised" format="color" />
+    <attr name="themeSurfaceSelected" format="color" />
+    <attr name="themeStroke" format="color" />
+    <attr name="themeStrokeSoft" format="color" />
+    <attr name="themeSurfaceA80" format="color" />
+    <attr name="themeSurfaceA85" format="color" />
+    <attr name="themeOverlayA" format="color" />
+    <attr name="themeOverlayB" format="color" />
+    <attr name="themeOverlayC" format="color" />
+    <attr name="themeNavSelected" format="color" />
+
+    <!-- Desenhos que mudam com o estilo do tema (Moderno ou Clássico). Os drawables de mesmo nome sem _modern/_classic apontam para estes -->
+    <attr name="themeButtonAccentBg" format="reference" />
+    <attr name="themeButtonNeutralBg" format="reference" />
+    <attr name="themeCardBg" format="reference" />
+    <attr name="themeSelectableCardBg" format="reference" />
+    <attr name="themeGlassBg" format="reference" />
+    <attr name="themeNavItemBg" format="reference" />
+</resources>

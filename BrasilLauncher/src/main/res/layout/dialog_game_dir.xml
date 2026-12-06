@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:scrollbars="none">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="@dimen/_14sdp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <FrameLayout
+                android:layout_width="@dimen/_32sdp"
+                android:layout_height="@dimen/_32sdp"
+                android:background="@drawable/bg_icon_circle_accent">
+
+                <ImageView
+                    android:layout_width="@dimen/_17sdp"
+                    android:layout_height="@dimen/_17sdp"
+                    android:layout_gravity="center"
+                    android:contentDescription="@null"
+                    android:src="@drawable/ic_folder"
+                    app:tint="@android:color/white" />
+            </FrameLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/_10sdp"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/bl_pasta_do_jogo_2"
+                    android:textSize="@dimen/_14ssp"
+                    android:textStyle="bold"
+                    tools:ignore="HardcodedText" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:alpha="0.65"
+                    android:text="@string/bl_onde_ficam_versoes_mundos_mods_e"
+                    android:textSize="@dimen/_9ssp"
+                    tools:ignore="HardcodedText" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/gd_chip"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_pill_accent"
+                android:paddingHorizontal="@dimen/_8sdp"
+                android:paddingVertical="@dimen/_2sdp"
+                android:textSize="@dimen/_8ssp"
+                android:textStyle="bold"
+                tools:text="Padrão" />
+        </LinearLayout>
+
+        <!-- Pasta em uso -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_10sdp"
+            android:background="@drawable/bg_value_pill"
+            android:orientation="vertical"
+            android:padding="@dimen/_10sdp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:alpha="0.6"
+                android:text="@string/bl_em_uso_agora"
+                android:textSize="@dimen/_7ssp"
+                android:textStyle="bold"
+                tools:ignore="HardcodedText" />
+
+            <TextView
+                android:id="@+id/gd_path"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_2sdp"
+                android:fontFamily="monospace"
+                android:textIsSelectable="true"
+                android:textSize="@dimen/_9ssp"
+                tools:text="/storage/emulated/0/Android/data/pacote/files/.minecraft" />
+
+            <ProgressBar
+                android:id="@+id/gd_bar"
+                style="?android:attr/progressBarStyleHorizontal"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/_5sdp"
+                android:layout_marginTop="@dimen/_8sdp"
+                android:max="1000"
+                android:progressTint="@color/accent_primary"
+                tools:progress="400" />
+
+            <TextView
+                android:id="@+id/gd_storage"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_3sdp"
+                android:alpha="0.75"
+                android:textSize="@dimen/_8ssp"
+                tools:text="42 GB livres de 128 GB" />
+
+            <TextView
+                android:id="@+id/gd_usage"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:alpha="0.75"
+                android:textSize="@dimen/_8ssp"
+                tools:text="O jogo ocupa 1,2 GB aqui" />
+        </LinearLayout>
+
+        <!-- Pastas salvas: cada uma tem o próprio .minecraft (versões, mundos, mods) -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_10sdp"
+            android:alpha="0.6"
+            android:text="@string/bl_pastas_salvas"
+            android:textSize="@dimen/_7ssp"
+            android:textStyle="bold" />
+
+        <LinearLayout
+            android:id="@+id/gd_folders"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_4sdp"
+            android:orientation="vertical" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_8sdp"
+            android:alpha="0.65"
+            android:text="@string/bl_ao_escolher_uma_pasta_o_jogo"
+            android:textSize="@dimen/_8ssp"
+            tools:ignore="HardcodedText" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_12sdp"
+            android:gravity="end"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/gd_open"
+                style="@style/GameDirButton"
+                android:layout_marginEnd="@dimen/_6sdp"
+                android:background="@drawable/bg_button_neutral"
+                android:text="@string/bl_abrir_pasta"
+                tools:ignore="HardcodedText" />
+
+            <TextView
+                android:id="@+id/gd_close"
+                style="@style/GameDirButton"
+                android:background="@drawable/bg_button_neutral"
+                android:text="@string/bl_fechar"
+                tools:ignore="HardcodedText" />
+
+            <TextView
+                android:id="@+id/gd_reset"
+                style="@style/GameDirButton"
+                android:layout_marginStart="@dimen/_6sdp"
+                android:background="@drawable/bg_button_neutral"
+                android:text="@string/bl_usar_a_padrao"
+                tools:ignore="HardcodedText" />
+
+            <TextView
+                android:id="@+id/gd_pick"
+                style="@style/GameDirButton"
+                android:layout_marginStart="@dimen/_6sdp"
+                android:background="@drawable/bg_button_accent"
+                android:drawableStart="@drawable/ic_folder"
+                android:drawablePadding="@dimen/_4sdp"
+                android:drawableTint="@android:color/white"
+                android:text="@string/bl_adicionar_pasta"
+                android:textColor="@android:color/white"
+                tools:ignore="HardcodedText" />
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>

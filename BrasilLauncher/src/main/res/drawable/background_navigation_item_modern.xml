@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- SELECIONADO -->
+    <item android:state_checked="true">
+
+        <layer-list>
+
+            <!-- Fundo -->
+            <item
+                android:left="0dp"
+                android:right="0dp">
+
+                <shape>
+                    <solid android:color="?attr/themeNavSelected" />
+
+                    <corners android:radius="10dp" />
+                </shape>
+
+            </item>
+
+            <!-- Barrinha esquerda -->
+            <item
+                android:gravity="left|center_vertical">
+
+                <shape>
+
+                    <size
+                        android:width="4dp"
+                        android:height="32dp" />
+
+                    <solid android:color="?attr/themeAccent" />
+
+                    <corners
+                        android:topRightRadius="4dp"
+                        android:bottomRightRadius="4dp" />
+
+                </shape>
+
+            </item>
+
+        </layer-list>
+
+    </item>
+
+
+    <!-- PRESSIONADO / MOUSE EM CIMA: mesmo fundo arredondado do item selecionado, sem a barrinha -->
+    <item android:state_pressed="true">
+        <shape>
+            <solid android:color="?attr/themeNavSelected" />
+            <corners android:radius="10dp" />
+        </shape>
+    </item>
+
+    <item android:state_hovered="true">
+        <shape>
+            <solid android:color="?attr/themeNavSelected" />
+            <corners android:radius="10dp" />
+        </shape>
+    </item>
+
+    <!-- NORMAL -->
+    <item>
+
+        <shape>
+            <solid android:color="@android:color/transparent" />
+            <corners android:radius="10dp" />
+        </shape>
+
+    </item>
+
+</selector>

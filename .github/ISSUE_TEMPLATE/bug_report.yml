@@ -1,0 +1,74 @@
+name: Relatar um bug / Report a bug
+description: Algo não funciona como deveria / Something is not working
+labels: [ bug ]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Obrigado por ajudar! Quanto mais detalhes, mais rápido dá para resolver. / Thanks for helping! The more detail, the faster we can fix it.
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Onde aconteceu? / Where did it happen?
+      options:
+        - O jogo (Minecraft) / The game
+        - O launcher (telas, instalação, contas...) / The launcher
+        - Instalação de mod loader ou modpack / Mod loader or modpack install
+        - Controles na tela / On-screen controls
+        - Outro / Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: O que aconteceu? / What happened?
+      description: Descreva o problema e o que você esperava que acontecesse. / Describe the problem and what you expected.
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Como reproduzir / Steps to reproduce
+      placeholder: |
+        1. Abrir ...
+        2. Tocar em ...
+        3. O erro aparece ...
+
+  - type: input
+    id: launcher-version
+    attributes:
+      label: Versão do BrasilLauncher / BrasilLauncher version
+      placeholder: "1.0.0"
+    validations:
+      required: true
+
+  - type: input
+    id: minecraft
+    attributes:
+      label: Versão do Minecraft e loader / Minecraft version and loader
+      placeholder: "1.20.1 Fabric 0.16.x"
+
+  - type: input
+    id: renderer
+    attributes:
+      label: Renderizador / Renderer
+      placeholder: "Auto, Krypton, MobileGlues, GL4ES..."
+
+  - type: input
+    id: device
+    attributes:
+      label: Aparelho, Android e GPU / Device, Android and GPU
+      placeholder: "Poco X3 Pro, Android 13, Adreno 618"
+    validations:
+      required: true
+
+  - type: textarea
+    id: log
+    attributes:
+      label: Log / Log file
+      description: |
+        Anexe o `latestlog.txt` (pasta do jogo) ou, se o launcher fechou, o `latestcrash.txt`. Arraste o arquivo aqui.
+        Attach `latestlog.txt` (game folder) or, if the launcher itself crashed, `latestcrash.txt`.

@@ -1,0 +1,72 @@
+# BrasilLauncher-Änderungsprotokoll (Deutsch). Gleiches Format wie Changelog.txt (die Masterdatei auf Portugiesisch).
+
+versao: 1.0.0
+data: 4. November 2026
+titulo: BrasilLauncher 1.0.0
+
+[NEU]
+- Mit Freunden spielen (LAN): „In der Nähe“ (gleiches WLAN) und „Aus der Ferne“ (per Code oder Adresse), ohne Ports freigeben zu müssen.
+- Modpacks: Installiere Pakete von Modrinth und CurseForge oder importiere eine .mrpack-/.zip-Datei, und der Launcher erstellt die fertige Instanz (Mods, Einstellungen und Loader).
+- Server: Serverliste mit Suche und Filtern, Ping, Banner, kopierbarer IP und der Schaltfläche „An Instanz senden“, die den Server zum Spiel hinzufügt.
+- Kopper-Zink-Renderer.
+- Benutzerdefinierte Auflösung (experimentell) mit Kurzbefehlen für 4:3, 3:4 und Breitbild.
+- Energiesparmodus: Das Spiel wird weniger warm und verbraucht weniger Akku (begrenzt Auflösung, FPS und Renderdistanz).
+- Leistungs-Tab in der Instanz (Niedrig, Mittel und Hoch) mit OptiFine-Anpassungen.
+- Verknüpfung auf dem Android-Startbildschirm, die eine Instanz direkt öffnet, mit ihrem Symbol.
+- .jar ausführen: Öffne Installer (OptiFine, Forge, Fabric ...) direkt auf dem Handy.
+- Tastaturtasten im Bedrock-Stil in der Steuerung, mit Schloss zum Sperren der Größe, und ein fertiges „Bedrock“-Layout.
+- Button-Stil „Bedrock“ komplett in XML gezeichnet (ohne Bild): abgeschrägter Button mit Druckeffekt und Symbolen (Angriff, Sprung, Schleichen, Sprint …), in einem neuen Tab der Stilauswahl neben den PNG-Tasten.
+- Überarbeiteter Steuerungs-Editor: Popup in Abschnitte gegliedert, Mehrfachbearbeitung (langes Drücken wählt mehrere Buttons aus, um Größe und Deckkraft zu ändern, auszurichten, zu verteilen, Größen anzugleichen oder zu löschen und sie gemeinsam zu ziehen) sowie Stil eines Buttons kopieren/einfügen.
+- Steuerungs-Editor: Rückgängig und Wiederholen (Buttons ↶ ↷ oder Strg+Z / Strg+Y) und präzises Verschieben mit − und + (Schritt 1 bis 25 px; auch für mehrere ausgewählte Buttons).
+- Altes Forge (Minecraft 1.0 bis 1.6) lässt sich jetzt installieren und öffnen, wie Forge 1.2.5.
+- Wenn du einen Mod herunterlädst, der andere Mods benötigt (Abhängigkeiten), fragt der Launcher, ob er sie auch herunterladen darf.
+- Skin suchen (Tab „Konten“): Suche den Skin eines beliebigen Spielers per Namen, sieh ihn von vorn und hinten, lade das PNG herunter oder nutze ihn für dein Offline-Konto.
+- Benachrichtigung, wenn der Download einer Version fertig ist (Einstellungen › Berechtigungen, neben dem Mikrofon).
+- 13 Designfarben zur Auswahl in den Einstellungen.
+- Neues Schwarz-Weiß-Design (AMOLED): reiner schwarzer Hintergrund mit weißer Akzentfarbe, spart Akku auf AMOLED-Displays (Einstellungen › Allgemein › Akzentfarbe).
+- Schnellbefehle im Spielmenü: Schaltflächen, die Befehle wie /gamemode, /time und /weather an den Chat senden, passend zu deiner Minecraft-Version (die Syntax ändert sich zwischen Versionen), und du kannst eigene Befehle speichern.
+- Neuer Tab „Spezial“ in der Versionsliste mit den Spaßversionen von Mojang (Potato, Craftmine, Infinite ...).
+- Neuer Bildschirm „Instanzen“ im Seitenmenü: Deine installierten Versionen sind aus der Versionsliste in einen eigenen Bildschirm umgezogen.
+- Skins funktionieren auch für Offline-Konten in LAN-Welten und auf Servern ohne Überprüfung.
+- Horizon-Touch ist jetzt die Standardsteuerung, mit ruhigem Joystick (kein Zittern) und festerem Sprinten.
+- Umhang-Galerie: Wähle einen Umhang für das Offline-Konto, und er erscheint im Spiel.
+- Neuer Startbildschirm und neuer Installationsbildschirm für die Komponenten, im Stil des Spiels.
+- Bebilderte Hinweise auf leeren Seiten: Konten (Steves Kopf), Instanzen (ein Block) und Verbindungsfehler (Signalbalken).
+- NeoForge 26.x lässt sich wieder installieren; fehlgeschlagene Loader zeigen ein "!" zum erneuten Versuch.
+- Start: größere Begrüßung und die Zeile "Zuletzt gespielt".
+- Das Launcher-Logo auf der Menütaste und der Name in der Minecraft-Schrift, wenn das Menü aufgeht.
+
+[VERBESSERUNGEN]
+- Deutlich zuverlässigere Downloads: automatische Wiederholungen, Fortsetzen an der Abbruchstelle, Warten bei Internetausfall und Dateiprüfung.
+- Fortschrittsbalken mit dem tatsächlichen Download-Prozentsatz.
+- Erfolgsmeldung, wenn der Download einer Version abgeschlossen ist.
+- Präziseres Touchpad und genauere Gesten: Das Scrollen schießt nicht mehr über das Ziel hinaus, ein kurzes Ziehen wird beim Loslassen nicht mehr zum Klick, und der Beginn eines Zwei-Finger-Scrollens klickt nicht mehr versehentlich.
+- Fehlerbildschirme mit der vollständigen Meldung und Kopieroption.
+- Echter Ladebildschirm des Spiels: Er verschwindet, sobald das Spiel fertig geladen ist, statt nach fester Zeit.
+- Neues Spielmenü und neues Popup, schöner gestaltet.
+- Bildschirm „Spielordner“ neu gestaltet.
+- Startseite neu gestaltet: BrasilLauncher-Logo, zentrierte Marke und zentriertes Seitenmenü.
+- Einstellungen neu geordnet, mit dem Bereich Berechtigungen (Mikrofon mit Test und Benachrichtigungen).
+- Mitten im Download abgebrochene Versionen erscheinen nicht mehr als installiert.
+- Link zur Unterstützung des Projekts (buymeacoffee.com/matheustgp).
+- Der Launcher ist jetzt neben Portugiesisch auch auf Englisch, Arabisch, Deutsch, Französisch, Russisch, Vietnamesisch und Chinesisch verfügbar.
+- Fertig beim ersten Start: Klassik-Design, LAN aus, Horizon-Touch sowie Cursor und Steuerungslayouts, die beim Start angelegt werden.
+- Auto-Renderer: Krypton bis 1.12.2 und MobileGlues ab 1.13.
+- VSync bei Vulkan Zink ist standardmäßig an (die 60-FPS-Grenze entfällt bei ausgeschaltetem VSync im Spiel).
+- Überarbeitete Dialoge mit dunklen Kästen; das Offline-Konto-Fenster lässt sich verschieben.
+- Der eigene Code des Launchers wird im Release verschleiert.
+- Die alten Renderer (Vulkan Zink und Kopper Zink Legacy) und MobileGlues Light wurden entfernt: die App ist kleiner.
+
+[KORREKTUREN]
+- Forge 1.2.5 und andere alte Forge-Versionen ließen sich mangels Installer nicht öffnen und starteten danach als Vanilla; sie öffnen jetzt mit dem echten Forge.
+- Der Ton alter Versionen (1.5.2 und älter), der stumm blieb.
+- Minecraft 1.6 bis 1.7.2 schloss sich beim Öffnen (Fehler im Grafiktreiber); sie öffnen jetzt.
+- Tastatur und Einfügen funktionieren in den LAN-Dialogen; „Ungültige Sitzung“ und das Trennen direkt nach dem Beitritt behoben.
+- Endloser Ladebildschirm bei Versionen, die Vulkan nutzen.
+- Instanzbild in der Verknüpfung, auch mit transparentem Hintergrund.
+- Die Kategorie-Filter im Server-Bildschirm (Pvp, Skyblock...) änderten die Liste nicht.
+- Der Umhang des Offline-Kontos erschien nicht im Spiel.
+- Fertige Cursor und Steuerungslayouts erschienen beim ersten Start nicht im Spiel.
+
+[SONSTIGES]
+- Vorbereitung der Architektur für zukünftige Versionen.

@@ -1,0 +1,72 @@
+# Nhật ký thay đổi của BrasilLauncher (Tiếng Việt). Cùng định dạng với Changelog.txt (tệp chính, bằng tiếng Bồ Đào Nha).
+
+versao: 1.0.0
+data: 4 tháng 11, 2026
+titulo: BrasilLauncher 1.0.0
+
+[MỚI]
+- Chơi với bạn bè (LAN): "Gần đây" (cùng Wi-Fi) và "Từ xa" (bằng mã hoặc địa chỉ), không cần mở cổng.
+- Modpack: cài các gói từ Modrinth và CurseForge, hoặc nhập tệp .mrpack / .zip, và trình khởi chạy sẽ tạo sẵn bản cài đặt (mod, cài đặt và trình nạp).
+- Máy chủ: danh sách máy chủ có tìm kiếm và bộ lọc, ping, banner, IP có thể sao chép và nút "Gửi tới bản cài đặt" để thêm máy chủ vào trò chơi.
+- Trình kết xuất Kopper Zink.
+- Độ phân giải tùy chỉnh (thử nghiệm), với các lối tắt 4:3, 3:4 và màn rộng.
+- Chế độ tiết kiệm: trò chơi ít nóng hơn và tốn ít pin hơn (giới hạn độ phân giải, FPS và khoảng cách hiển thị).
+- Tab Hiệu năng trong bản cài đặt (Thấp, Trung bình và Cao) với các điều chỉnh OptiFine.
+- Lối tắt trên màn hình chính Android để mở thẳng một bản cài đặt, kèm biểu tượng của nó.
+- Chạy .jar: mở các trình cài đặt (OptiFine, Forge, Fabric...) ngay trên điện thoại.
+- Nút bàn phím kiểu Bedrock trong phần điều khiển, có khóa để cố định kích thước, và bố cục "Bedrock" dùng ngay.
+- Kiểu nút "Bedrock" chỉ vẽ bằng XML (không dùng ảnh): nút vát cạnh có hiệu ứng nhấn và biểu tượng (tấn công, nhảy, cúi, chạy nhanh...), ở tab mới trong bộ chọn kiểu, cạnh các phím PNG.
+- Trình chỉnh sửa điều khiển được làm mới: cửa sổ bật lên chia theo mục, chỉnh sửa nhiều nút (nhấn giữ để chọn nhiều nút, đổi kích thước và độ mờ, căn chỉnh, phân bố, đồng bộ kích thước hoặc xóa, và kéo tất cả cùng lúc) và sao chép/dán kiểu của nút.
+- Trình chỉnh sửa điều khiển: hoàn tác và làm lại (nút ↶ ↷ hoặc Ctrl+Z / Ctrl+Y) và di chuyển chính xác bằng − và + (bước từ 1 đến 25 px; cũng áp dụng cho nhiều nút đã chọn).
+- Forge cũ (Minecraft 1.0 đến 1.6) giờ đã cài và mở được, như Forge 1.2.5.
+- Khi tải một mod cần các mod khác (phụ thuộc), trình khởi chạy sẽ hỏi có được tải luôn không.
+- Tìm skin (tab Tài khoản): tra skin của bất kỳ người chơi nào theo tên, xem mặt trước và mặt sau, tải PNG hoặc dùng cho tài khoản ngoại tuyến của bạn.
+- Thông báo khi tải xong một phiên bản (Cài đặt › Quyền, cạnh micro).
+- 13 màu giao diện để chọn trong phần cài đặt.
+- Giao diện Đen trắng (AMOLED) mới: nền đen thuần với màu nhấn trắng, tiết kiệm pin trên màn hình AMOLED (Cài đặt › Chung › Màu nhấn).
+- Lệnh nhanh trong menu game: các nút gửi lệnh như /gamemode, /time và /weather vào khung chat, đã viết sẵn cho phiên bản Minecraft của bạn (cú pháp thay đổi giữa các phiên bản), và bạn có thể lưu lệnh riêng.
+- Tab "Đặc biệt" mới trong danh sách phiên bản, gồm các bản đùa của Mojang (Potato, Craftmine, Infinite...).
+- Màn hình "Phiên bản đã tạo" mới trong menu bên: các phiên bản đã cài được tách khỏi danh sách phiên bản.
+- Skin cũng hoạt động với tài khoản ngoại tuyến trong thế giới LAN và trên máy chủ không xác minh.
+- Điều khiển cảm ứng Horizon nay là mặc định, với joystick ổn định (không rung) và chạy nhanh chắc hơn.
+- Thư viện áo choàng: chọn áo choàng cho tài khoản offline và nó sẽ hiện trong game.
+- Màn hình khởi động mới và màn hình cài đặt thành phần mới, theo phong cách của game.
+- Thông báo có hình ở các màn hình trống: tài khoản (đầu Steve), phiên bản/instance (một khối) và lỗi kết nối (thanh sóng).
+- NeoForge 26.x cài lại được; loader bị lỗi sẽ hiện dấu "!" để thử lại.
+- Trang chủ: lời chào lớn hơn và dòng "Lần chơi gần nhất".
+- Logo launcher trên nút menu, và tên bằng phông Minecraft khi mở menu.
+
+[CẢI THIỆN]
+- Tải xuống đáng tin cậy hơn nhiều: tự động thử lại, tiếp tục từ chỗ đã dừng, chờ khi mất Internet và xác minh tệp.
+- Thanh tiến trình hiển thị phần trăm tải thực tế.
+- Thông báo thành công khi một phiên bản tải xong.
+- Touchpad và cử chỉ chính xác hơn: cuộn không còn vượt quá, kéo ngắn không còn bị tính là nhấp khi thả tay, và khi bắt đầu cuộn bằng hai ngón sẽ không nhấp nhầm.
+- Màn hình lỗi hiển thị đầy đủ thông báo và có tùy chọn sao chép.
+- Màn hình tải trò chơi thực sự: biến mất khi trò chơi tải xong, thay vì sau một khoảng thời gian cố định.
+- Menu trong trò chơi và cửa sổ bật lên mới, đẹp hơn.
+- Màn hình "Thư mục trò chơi" được thiết kế lại.
+- Màn hình chính được thiết kế lại: logo BrasilLauncher, thương hiệu căn giữa và menu bên căn giữa.
+- Cài đặt được sắp xếp lại, có mục Quyền (micro có kiểm tra và thông báo).
+- Các phiên bản bị gián đoạn giữa lúc tải không còn hiện là đã cài.
+- Liên kết ủng hộ dự án (buymeacoffee.com/matheustgp).
+- Trình khởi chạy giờ có bản dịch tiếng Anh, Ả Rập, Đức, Pháp, Nga, Việt và Trung, ngoài tiếng Bồ Đào Nha.
+- Sẵn sàng ngay lần đầu: giao diện Cổ điển, tắt LAN, điều khiển Horizon, con trỏ và bố cục điều khiển được tạo khi khởi động.
+- Renderer Auto: Krypton đến 1.12.2 và MobileGlues từ 1.13 trở đi.
+- VSync của Vulkan Zink bật mặc định (giới hạn 60 FPS biến mất khi tắt VSync trong game).
+- Hộp thoại được thiết kế lại với khung tối; có thể kéo hộp thoại tài khoản offline.
+- Mã của chính launcher được làm rối trong bản release.
+- Đã gỡ các renderer cũ (Vulkan Zink và Kopper Zink Legacy) và MobileGlues Light: ứng dụng nhẹ hơn.
+
+[SỬA LỖI]
+- Forge 1.2.5 và các bản Forge cũ khác không mở được vì thiếu trình cài đặt, sau đó lại mở thành bản vanilla; giờ chúng mở bằng Forge thật.
+- Âm thanh của các phiên bản cũ (1.5.2 trở xuống) bị mất tiếng.
+- Minecraft 1.6 đến 1.7.2 bị đóng khi mở (lỗi trình điều khiển đồ họa); giờ đã mở được.
+- Bàn phím và dán hoạt động trong các hộp thoại LAN; đã sửa "Phiên không hợp lệ" và việc bị ngắt ngay sau khi vào.
+- Màn hình tải vô tận ở các phiên bản dùng Vulkan.
+- Ảnh của bản cài đặt trong lối tắt, kể cả với nền trong suốt.
+- Bộ lọc danh mục ở màn hình Máy chủ (Pvp, Skyblock...) không đổi danh sách.
+- Áo choàng của tài khoản offline không hiện trong game.
+- Con trỏ và bố cục điều khiển có sẵn không hiện trong game ở lần đầu.
+
+[KHÁC]
+- Chuẩn bị kiến trúc cho các phiên bản sau.

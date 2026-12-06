@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tema Clássico: botão verde com relevo (claro em cima, escuro embaixo), que afunda ao apertar -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_enabled="false">
+        <layer-list>
+            <item><shape><solid android:color="#0E0F10" /><corners android:radius="3dp" /></shape></item>
+            <item android:left="2dp" android:top="2dp" android:right="2dp" android:bottom="2dp"><shape><solid android:color="#26272A" /><corners android:radius="1dp" /></shape></item>
+            <item android:left="2dp" android:top="2dp" android:right="2dp" android:bottom="5dp"><shape><solid android:color="#4A4B50" /><corners android:radius="1dp" /></shape></item>
+            <item android:left="2dp" android:top="5dp" android:right="2dp" android:bottom="5dp"><shape><solid android:color="#36373B" /></shape></item>
+        </layer-list>
+    </item>
+    <item android:state_pressed="true">
+        <layer-list>
+            <item><shape><solid android:color="#0E0F10" /><corners android:radius="3dp" /></shape></item>
+            <item android:left="2dp" android:top="2dp" android:right="2dp" android:bottom="2dp"><shape><solid android:color="#24521A" /><corners android:radius="1dp" /></shape></item>
+            <item android:left="2dp" android:top="5dp" android:right="2dp" android:bottom="2dp"><shape><solid android:color="#3C8A2B" /></shape></item>
+        </layer-list>
+    </item>
+    <item>
+        <layer-list>
+            <item><shape><solid android:color="#0E0F10" /><corners android:radius="3dp" /></shape></item>
+            <item android:left="2dp" android:top="2dp" android:right="2dp" android:bottom="2dp"><shape><solid android:color="#2E6B21" /><corners android:radius="1dp" /></shape></item>
+            <item android:left="2dp" android:top="2dp" android:right="2dp" android:bottom="5dp"><shape><solid android:color="#7BC95F" /><corners android:radius="1dp" /></shape></item>
+            <item android:left="2dp" android:top="5dp" android:right="2dp" android:bottom="5dp"><shape><solid android:color="#4FA83A" /></shape></item>
+        </layer-list>
+    </item>
+</selector>

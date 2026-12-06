@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black_or_white">#000000</color>
+
+    <color name="background_app_error">#DDBDBD</color>
+    <color name="background_status_bar">#EDEDED</color>
+    <color name="background_menu_top_error">#9C2D2D</color>
+
+
+    <color name="menu_bar_text">#F8EFE6</color>
+
+
+
+
+
+    <color name="favorite_color">#FA7C7C</color>
+
+    <color name="icon_color">#151515</color>
+
+    <color name="primary_text">#0E0E0E</color>
+    <color name="scrollbar_thumb">#26160A</color>
+    <!-- Fundo atrás do mapa do mundo (onde ainda não há terreno) -->
+    <color name="map_background">#FF0E1116</color>
+</resources>

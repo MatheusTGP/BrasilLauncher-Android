@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Textos explicativos da tela "Renderizador". -->
+<resources>
+    <string name="bl_rinfo_more">Saiba mais</string>
+    <string name="bl_rinfo_less">Mostrar menos</string>
+    <string name="bl_rinfo_how">Como funciona</string>
+    <string name="bl_rinfo_best">Melhor para</string>
+    <string name="bl_rinfo_watch">Fique atento</string>
+    <string name="bl_rinfo_badge_recommended">Recomendado</string>
+    <string name="bl_rinfo_badge_experimental">Experimental</string>
+    <string name="bl_rinfo_badge_extra">Extra</string>
+    <string name="bl_rinfo_intro_title">O que é um renderizador?</string>
+    <string name="bl_rinfo_intro_body">O Minecraft desenha o jogo usando OpenGL, uma linguagem que o celular não fala de fábrica. O renderizador é o tradutor que faz os gráficos do jogo rodarem na GPU do seu celular. Trocar de tradutor pode dar mais FPS ou resolver travamentos e falhas visuais. Na dúvida, deixe no Auto.</string>
+
+    <string name="bl_rinfo_range_all">Todas as versões</string>
+    <string name="bl_rinfo_range_117">1.17 ou mais nova</string>
+    <string name="bl_rinfo_range_old">Até a 1.16</string>
+    <string name="bl_rinfo_range_auto">Escolhido por versão</string>
+    <string name="bl_rinfo_range_extra">Depende do plugin</string>
+
+    <string name="bl_rinfo_auto_how">O launcher olha a versão do Minecraft que você vai abrir e escolhe sozinho o melhor renderizador para ela: GL4ES para as mais antigas, Krypton para a maioria e MobileGlues para as mais novas.</string>
+    <string name="bl_rinfo_auto_best">Quem não quer se preocupar com isso. É a escolha mais segura.</string>
+    <string name="bl_rinfo_auto_watch">Se uma versão específica der problema, escolha outro renderizador para ela.</string>
+
+    <string name="bl_rinfo_krypton_how">Traduz os gráficos de estilo antigo do jogo para o estilo moderno que o celular entende (OpenGL ES 3). É o coringa: funciona em quase tudo.</string>
+    <string name="bl_rinfo_krypton_best">A maioria dos celulares e das versões, da 1.13 em diante. Um bom padrão para jogar com mods, sem shaders.</string>
+    <string name="bl_rinfo_krypton_watch">Não é o mais rápido em versões muito novas e os shaders podem não funcionar.</string>
+
+    <string name="bl_rinfo_ltw_how">Um tradutor bem fininho: faz o mínimo de trabalho entre o jogo e a GPU, por isso é leve e rápido.</string>
+    <string name="bl_rinfo_ltw_best">Celulares com boa GPU rodando o Minecraft 1.17 ou mais novo.</string>
+    <string name="bl_rinfo_ltw_watch">Mais novo e menos testado que os outros. Não roda versões antigas.</string>
+
+    <string name="bl_rinfo_mg_how">Ensina o celular a entender o OpenGL 4.0, que o Minecraft recente exige. É o que suporta as versões mais novas e muitos shaders.</string>
+    <string name="bl_rinfo_mg_best">Minecraft da 1.17 até os snapshots mais recentes. Obrigatório na 26.2 e nas mais novas.</string>
+    <string name="bl_rinfo_mg_watch">Não roda no emulador. Funciona melhor em celulares recentes.</string>
+
+    <string name="bl_rinfo_mgl_how">Uma versão mais leve do MobileGlues. Guarda um cache de efeitos já montados (shaders), então o jogo trava menos quando algo novo aparece na tela.</string>
+    <string name="bl_rinfo_mgl_best">Versões antigas (até a 1.16) em que você quer OpenGL 4.0 com mais fluidez.</string>
+    <string name="bl_rinfo_mgl_watch">Ainda é experimental: se o jogo fechar, volte para o Krypton ou o MobileGlues.</string>
+
+    <string name="bl_rinfo_gl4es_how">O tradutor clássico do OpenGL de computador para o OpenGL ES do celular. Simples e pequeno, pede pouco do aparelho.</string>
+    <string name="bl_rinfo_gl4es_best">Celulares fracos e versões antigas, até a 1.12.2 (a escolha do Auto nelas).</string>
+    <string name="bl_rinfo_gl4es_watch">Não roda o Minecraft 1.17 ou mais novo e não tem suporte a shaders modernos.</string>
+
+    <string name="bl_rinfo_zink_how">Desenha o jogo pelo Vulkan, a forma mais nova e direta de falar com a GPU, usando o Zink como tradutor.</string>
+    <string name="bl_rinfo_zink_best">Celulares com bom driver Vulkan, onde pode ganhar dos outros em FPS.</string>
+    <string name="bl_rinfo_zink_watch">Depende do driver Vulkan do seu aparelho. Alguns drivers causam falhas visuais ou fechamentos.</string>
+
+    <string name="bl_rinfo_kopper_how">O Zink com Kopper, um jeito mais novo de mostrar a imagem na tela direto pelo Vulkan. Entrega OpenGL 4.6, o mais completo.</string>
+    <string name="bl_rinfo_kopper_best">Todas as versões em celulares com Vulkan. Rápido e compatível.</string>
+    <string name="bl_rinfo_kopper_watch">Também depende do driver Vulkan. Se a tela ficar preta, teste outro renderizador.</string>
+
+    <string name="bl_rinfo_virgl_how">Cria uma pequena \"GPU virtual\" dentro do app e manda o desenho para a sua GPU de verdade. É um caminho alternativo para quando os outros falham.</string>
+    <string name="bl_rinfo_virgl_best">Um plano B quando os renderizadores principais dão falhas visuais no seu celular.</string>
+    <string name="bl_rinfo_virgl_watch">Costuma ser mais lento que os outros por causa da etapa extra.</string>
+
+    <string name="bl_rinfo_extra_how">Um renderizador extra instalado no launcher por um plugin.</string>
+    <string name="bl_rinfo_extra_best">O que o autor do plugin desenhou para ele.</string>
+    <string name="bl_rinfo_extra_watch">Não testado pelo launcher. Veja as notas do próprio plugin.</string>
+</resources>

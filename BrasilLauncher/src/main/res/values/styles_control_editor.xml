@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Estilos do popup de edição de botão (dialog_control_button_setting.xml) -->
+<resources>
+    <style name="ControlEditorCard">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">@dimen/_6sdp</item>
+        <item name="android:background">@drawable/bg_editor_section</item>
+        <item name="android:padding">@dimen/_8sdp</item>
+    </style>
+
+    <!-- Título de uma seção (letras pequenas na cor de destaque) -->
+    <style name="ControlEditorHeader">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginBottom">@dimen/_3sdp</item>
+        <item name="android:textColor">?attr/themeAccent</item>
+        <item name="android:textSize">@dimen/_9ssp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:letterSpacing">0.06</item>
+    </style>
+
+    <!-- Rótulo de um campo -->
+    <style name="ControlEditorLabel">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">@dimen/_4sdp</item>
+        <item name="android:layout_marginBottom">@dimen/_2sdp</item>
+        <item name="android:alpha">0.8</item>
+        <item name="android:textSize">@dimen/_10ssp</item>
+    </style>
+
+    <!-- Tecla do mapeamento (clicável) -->
+    <style name="ControlEditorKey">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">@dimen/_30sdp</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:background">@drawable/background_edit_box</item>
+        <item name="android:ellipsize">marquee</item>
+        <item name="android:gravity">center</item>
+        <item name="android:singleLine">true</item>
+        <item name="android:textSize">@dimen/_10ssp</item>
+    </style>
+
+    <!-- Linha que abre outra tela (estilo, cores) -->
+    <style name="ControlEditorRow">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">@dimen/_32sdp</item>
+        <item name="android:background">?attr/selectableItemBackground</item>
+        <item name="android:drawableEnd">@drawable/ic_spinner_arrow_right</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:paddingEnd">@dimen/_3sdp</item>
+    </style>
+
+    <!-- Botão − / + do mover aos poucos -->
+    <style name="ControlEditorStep">
+        <item name="android:layout_width">@dimen/_34sdp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">@dimen/_30sdp</item>
+        <item name="android:background">@drawable/background_edit_box</item>
+        <item name="android:gravity">center</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:textColor">#FFFFFFFF</item>
+        <item name="android:textSize">@dimen/_12ssp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+    </style>
+
+    <!-- Botãozinho de ação (copiar/colar estilo) -->
+    <style name="ControlEditorChip">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:background">@drawable/background_edit_box</item>
+        <item name="android:gravity">center</item>
+        <item name="android:paddingVertical">@dimen/_6sdp</item>
+        <item name="android:textSize">@dimen/_10ssp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+    </style>
+</resources>

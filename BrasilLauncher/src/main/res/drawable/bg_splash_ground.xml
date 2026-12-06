@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Chão de grama da splash: terra escura com a faixa de grama em cima -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item><shape android:shape="rectangle"><solid android:color="#0B3D0B" /></shape></item>
+    <item android:gravity="top" android:height="6dp"><shape android:shape="rectangle"><solid android:color="#2E8B2E" /></shape></item>
+</layer-list>

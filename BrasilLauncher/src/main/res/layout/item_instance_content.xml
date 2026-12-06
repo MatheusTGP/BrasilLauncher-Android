@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Um mod, resource pack ou shader instalado: nome, tamanho/estado, ligar/desligar e apagar. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="@dimen/_5sdp"
+    android:background="@drawable/bg_game_tile"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingHorizontal="@dimen/_10sdp"
+    android:paddingVertical="@dimen/_6sdp">
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/content_name"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="middle"
+            android:maxLines="1"
+            android:textColor="@color/black_or_white"
+            android:textSize="@dimen/_11ssp"
+            android:textStyle="bold"
+            tools:text="ComplementaryUnbound_r5.10.zip" />
+
+        <TextView
+            android:id="@+id/content_info"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:alpha="0.65"
+            android:maxLines="1"
+            android:textColor="@color/black_or_white"
+            android:textSize="@dimen/_9ssp"
+            tools:text="12,3 MB · Em uso" />
+    </LinearLayout>
+
+    <androidx.appcompat.widget.SwitchCompat
+        android:id="@+id/content_enabled"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/_6sdp" />
+
+    <ImageView
+        android:id="@+id/content_delete"
+        android:layout_width="@dimen/_28sdp"
+        android:layout_height="@dimen/_28sdp"
+        android:layout_marginStart="@dimen/_6sdp"
+        android:background="@drawable/bg_game_step"
+        android:contentDescription="@string/bl_apagar"
+        android:padding="@dimen/_6sdp"
+        android:src="@drawable/ic_gm_trash"
+        android:tint="#FFE05A4A" />
+</LinearLayout>

@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/control_row"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginVertical="@dimen/_3sdp"
+    android:background="@drawable/bg_selectable_card"
+    android:clickable="true"
+    android:focusable="true"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:padding="@dimen/_6sdp">
+
+    <!-- Miniatura do layout -->
+    <FrameLayout
+        android:id="@+id/control_preview_frame"
+        android:layout_width="@dimen/_90sdp"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_search_box"
+        android:padding="@dimen/_2sdp">
+
+        <com.matheustgp.brasillauncher.controls.ControlsPreviewView
+            android:id="@+id/control_preview"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+    </FrameLayout>
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/_10sdp"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/control_title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textSize="@dimen/_11ssp"
+            android:textStyle="bold"
+            tools:text="Clássico" />
+
+        <TextView
+            android:id="@+id/control_description"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_1sdp"
+            android:alpha="0.7"
+            android:textSize="@dimen/_9ssp"
+            tools:text="Direcional à esquerda e ações à direita." />
+    </LinearLayout>
+
+    <RadioButton
+        android:id="@+id/control_radio"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:buttonTint="@color/accent_primary"
+        android:clickable="false"
+        android:focusable="false" />
+</LinearLayout>

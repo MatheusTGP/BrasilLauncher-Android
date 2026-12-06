@@ -1,0 +1,18 @@
+# Motor próprio do Minecraft em Rust (BrasilLauncher / RustEngine). Cada versão do jogo é um crate (mcr-v1_0, no futuro
+# mcr-v1_7_10, mcr-v1_12_2...) que implementa os traits de mcr-core; o resto do motor não sabe qual versão está rodando.
+[workspace]
+resolver = "2"
+members = ["mcr-core", "mcr-v1_0", "mcr-render", "mcr-app"]
+
+[workspace.package]
+edition = "2024"
+license = "GPL-3.0-or-later"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 4
+strip = "symbols"
+
+[profile.dev]
+opt-level = 1

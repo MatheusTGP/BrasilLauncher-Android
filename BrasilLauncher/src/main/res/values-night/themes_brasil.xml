@@ -1,0 +1,328 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Gerado: paletas do tema ESCURO, um overlay por cor de destaque. -->
+    <style name="ThemeOverlay.Brasil.Orange" parent="">
+        <item name="themeAccent">#FF9A3D</item>
+        <item name="themeAccentDark">#E8751A</item>
+        <item name="themeAccentSoft">#4A2B13</item>
+        <item name="themeAccentA22">#22FF9A3D</item>
+        <item name="themeAccentA33">#33FF9A3D</item>
+        <item name="themeAccentA55">#55FF9A3D</item>
+        <item name="themeBackground">#140C06</item>
+        <item name="themeBackgroundDeep">#1A0F07</item>
+        <item name="themeSurface">#1C120A</item>
+        <item name="themeSurfaceHigh">#3A2211</item>
+        <item name="themeSurfaceRaised">#2C1B0E</item>
+        <item name="themeSurfaceSelected">#2A180B</item>
+        <item name="themeStroke">#4A3320</item>
+        <item name="themeStrokeSoft">#3A2A1C</item>
+        <item name="themeSurfaceA80">#CC1C120A</item>
+        <item name="themeSurfaceA85">#D91C120A</item>
+        <item name="themeOverlayA">#F20E0805</item>
+        <item name="themeOverlayB">#B3140C06</item>
+        <item name="themeOverlayC">#590E0805</item>
+        <item name="themeNavSelected">#5A2E0C</item>
+    </style>
+
+    <style name="ThemeOverlay.Brasil.Purple" parent="">
+        <item name="themeAccent">#983DFF</item>
+        <item name="themeAccentDark">#7A1AE8</item>
+        <item name="themeAccentSoft">#2D134A</item>
+        <item name="themeAccentA22">#22983DFF</item>
+        <item name="themeAccentA33">#33983DFF</item>
+        <item name="themeAccentA55">#55983DFF</item>
+        <item name="themeBackground">#0D0614</item>
+        <item name="themeBackgroundDeep">#10071A</item>
+        <item name="themeSurface">#120A1C</item>
+        <item name="themeSurfaceHigh">#24113A</item>
+        <item name="themeSurfaceRaised">#1C0E2C</item>
+        <item name="themeSurfaceSelected">#190B2A</item>
+        <item name="themeStroke">#34204A</item>
+        <item name="themeStrokeSoft">#2A1C3A</item>
+        <item name="themeSurfaceA80">#CC120A1C</item>
+        <item name="themeSurfaceA85">#D9120A1C</item>
+        <item name="themeOverlayA">#F209050E</item>
+        <item name="themeOverlayB">#B30D0614</item>
+        <item name="themeOverlayC">#5909050E</item>
+        <item name="themeNavSelected">#300C5A</item>
+    </style>
+
+    <style name="ThemeOverlay.Brasil.Blue" parent="">
+        <item name="themeAccent">#3D91FF</item>
+        <item name="themeAccentDark">#1A73E8</item>
+        <item name="themeAccentSoft">#132B4A</item>
+        <item name="themeAccentA22">#223D91FF</item>
+        <item name="themeAccentA33">#333D91FF</item>
+        <item name="themeAccentA55">#553D91FF</item>
+        <item name="themeBackground">#060C14</item>
+        <item name="themeBackgroundDeep">#070F1A</item>
+        <item name="themeSurface">#0A121C</item>
+        <item name="themeSurfaceHigh">#11233A</item>
+        <item name="themeSurfaceRaised">#0E1B2C</item>
+        <item name="themeSurfaceSelected">#0B182A</item>
+        <item name="themeStroke">#20324A</item>
+        <item name="themeStrokeSoft">#1C293A</item>
+        <item name="themeSurfaceA80">#CC0A121C</item>
+        <item name="themeSurfaceA85">#D90A121C</item>
+        <item name="themeOverlayA">#F205090E</item>
+        <item name="themeOverlayB">#B3060C14</item>
+        <item name="themeOverlayC">#5905090E</item>
+        <item name="themeNavSelected">#0C2E5A</item>
+    </style>
+
+    <style name="ThemeOverlay.Brasil.Green" parent="">
+        <item name="themeAccent">#3DFF84</item>
+        <item name="themeAccentDark">#1AE866</item>
+        <item name="themeAccentSoft">#134A27</item>
+        <item name="themeAccentA22">#223DFF84</item>
+        <item name="themeAccentA33">#333DFF84</item>
+        <item name="themeAccentA55">#553DFF84</item>
+        <item name="themeBackground">#06140B</item>
+        <item name="themeBackgroundDeep">#071A0E</item>
+        <item name="themeSurface">#0A1C11</item>
+        <item name="themeSurfaceHigh">#113A20</item>
+        <item name="themeSurfaceRaised">#0E2C19</item>
+        <item name="themeSurfaceSelected">#0B2A16</item>
+        <item name="themeStroke">#204A2F</item>
+        <item name="themeStrokeSoft">#1C3A27</item>
+        <item name="themeSurfaceA80">#CC0A1C11</item>
+        <item name="themeSurfaceA85">#D90A1C11</item>
+        <item name="themeOverlayA">#F2050E08</item>
+        <item name="themeOverlayB">#B306140B</item>
+        <item name="themeOverlayC">#59050E08</item>
+        <item name="themeNavSelected">#0C5A29</item>
+    </style>
+
+    <style name="ThemeOverlay.Brasil.Red" parent="">
+        <item name="themeAccent">#FF3D4D</item>
+        <item name="themeAccentDark">#E81A2B</item>
+        <item name="themeAccentSoft">#4A1318</item>
+        <item name="themeAccentA22">#22FF3D4D</item>
+        <item name="themeAccentA33">#33FF3D4D</item>
+        <item name="themeAccentA55">#55FF3D4D</item>
+        <item name="themeBackground">#140607</item>
+        <item name="themeBackgroundDeep">#1A0709</item>
+        <item name="themeSurface">#1C0A0B</item>
+        <item name="themeSurfaceHigh">#3A1114</item>
+        <item name="themeSurfaceRaised">#2C0E10</item>
+        <item name="themeSurfaceSelected">#2A0B0E</item>
+        <item name="themeStroke">#4A2023</item>
+        <item name="themeStrokeSoft">#3A1C1E</item>
+        <item name="themeSurfaceA80">#CC1C0A0B</item>
+        <item name="themeSurfaceA85">#D91C0A0B</item>
+        <item name="themeOverlayA">#F20E0506</item>
+        <item name="themeOverlayB">#B3140607</item>
+        <item name="themeOverlayC">#590E0506</item>
+        <item name="themeNavSelected">#5A0C12</item>
+    </style>
+
+    <style name="ThemeOverlay.Brasil.Pink" parent="">
+        <item name="themeAccent">#FF3D8E</item>
+        <item name="themeAccentDark">#E8176E</item>
+        <item name="themeAccentSoft">#451127</item>
+        <item name="themeAccentA22">#22FF3D8E</item>
+        <item name="themeAccentA33">#33FF3D8E</item>
+        <item name="themeAccentA55">#55FF3D8E</item>
+        <item name="themeBackground">#15040B</item>
+        <item name="themeBackgroundDeep">#1A050E</item>
+        <item name="themeSurface">#1E0510</item>
+        <item name="themeSurfaceHigh">#3B0C20</item>
+        <item name="themeSurfaceRaised">#2E0A19</item>
+        <item name="themeSurfaceSelected">#270714</item>
+        <item name="themeStroke">#471F30</item>
+        <item name="themeStrokeSoft">#3B1C29</item>
+        <item name="themeSurfaceA80">#CC1E0510</item>
+        <item name="themeSurfaceA85">#D91E0510</item>
+        <item name="themeOverlayA">#F2110309</item>
+        <item name="themeOverlayB">#B315040B</item>
+        <item name="themeOverlayC">#59110309</item>
+        <item name="themeNavSelected">#570A2A</item>
+    </style>
+
+    <style name="ThemeOverlay.Brasil.Magenta" parent="">
+        <item name="themeAccent">#FF3DFF</item>
+        <item name="themeAccentDark">#E817E8</item>
+        <item name="themeAccentSoft">#451145</item>
+        <item name="themeAccentA22">#22FF3DFF</item>
+        <item name="themeAccentA33">#33FF3DFF</item>
+        <item name="themeAccentA55">#55FF3DFF</item>
+        <item name="themeBackground">#150415</item>
+        <item name="themeBackgroundDeep">#1A051A</item>
+        <item name="themeSurface">#1E051E</item>
+        <item name="themeSurfaceHigh">#3B0C3B</item>
+        <item name="themeSurfaceRaised">#2E0A2E</item>
+        <item name="themeSurfaceSelected">#270727</item>
+        <item name="themeStroke">#471F47</item>
+        <item name="themeStrokeSoft">#3B1C3B</item>
+        <item name="themeSurfaceA80">#CC1E051E</item>
+        <item name="themeSurfaceA85">#D91E051E</item>
+        <item name="themeOverlayA">#F2110311</item>
+        <item name="themeOverlayB">#B3150415</item>
+        <item name="themeOverlayC">#59110311</item>
+        <item name="themeNavSelected">#570A57</item>
+    </style>
+
+    <style name="ThemeOverlay.Brasil.Indigo" parent="">
+        <item name="themeAccent">#7A7AFF</item>
+        <item name="themeAccentDark">#1717E8</item>
+        <item name="themeAccentSoft">#111145</item>
+        <item name="themeAccentA22">#227A7AFF</item>
+        <item name="themeAccentA33">#337A7AFF</item>
+        <item name="themeAccentA55">#557A7AFF</item>
+        <item name="themeBackground">#040415</item>
+        <item name="themeBackgroundDeep">#05051A</item>
+        <item name="themeSurface">#05051E</item>
+        <item name="themeSurfaceHigh">#0C0C3B</item>
+        <item name="themeSurfaceRaised">#0A0A2E</item>
+        <item name="themeSurfaceSelected">#070727</item>
+        <item name="themeStroke">#1F1F47</item>
+        <item name="themeStrokeSoft">#1C1C3B</item>
+        <item name="themeSurfaceA80">#CC05051E</item>
+        <item name="themeSurfaceA85">#D905051E</item>
+        <item name="themeOverlayA">#F2030311</item>
+        <item name="themeOverlayB">#B3040415</item>
+        <item name="themeOverlayC">#59030311</item>
+        <item name="themeNavSelected">#0A0A57</item>
+    </style>
+
+    <style name="ThemeOverlay.Brasil.Cyan" parent="">
+        <item name="themeAccent">#3DD8FF</item>
+        <item name="themeAccentDark">#17BEE8</item>
+        <item name="themeAccentSoft">#113B45</item>
+        <item name="themeAccentA22">#223DD8FF</item>
+        <item name="themeAccentA33">#333DD8FF</item>
+        <item name="themeAccentA55">#553DD8FF</item>
+        <item name="themeBackground">#041215</item>
+        <item name="themeBackgroundDeep">#05161A</item>
+        <item name="themeSurface">#05191E</item>
+        <item name="themeSurfaceHigh">#0C323B</item>
+        <item name="themeSurfaceRaised">#0A272E</item>
+        <item name="themeSurfaceSelected">#072127</item>
+        <item name="themeStroke">#1F3F47</item>
+        <item name="themeStrokeSoft">#1C343B</item>
+        <item name="themeSurfaceA80">#CC05191E</item>
+        <item name="themeSurfaceA85">#D905191E</item>
+        <item name="themeOverlayA">#F2030E11</item>
+        <item name="themeOverlayB">#B3041215</item>
+        <item name="themeOverlayC">#59030E11</item>
+        <item name="themeNavSelected">#0A4857</item>
+    </style>
+
+    <style name="ThemeOverlay.Brasil.Teal" parent="">
+        <item name="themeAccent">#3DFFD8</item>
+        <item name="themeAccentDark">#17E8BE</item>
+        <item name="themeAccentSoft">#11453B</item>
+        <item name="themeAccentA22">#223DFFD8</item>
+        <item name="themeAccentA33">#333DFFD8</item>
+        <item name="themeAccentA55">#553DFFD8</item>
+        <item name="themeBackground">#041512</item>
+        <item name="themeBackgroundDeep">#051A16</item>
+        <item name="themeSurface">#051E19</item>
+        <item name="themeSurfaceHigh">#0C3B32</item>
+        <item name="themeSurfaceRaised">#0A2E27</item>
+        <item name="themeSurfaceSelected">#072721</item>
+        <item name="themeStroke">#1F473F</item>
+        <item name="themeStrokeSoft">#1C3B34</item>
+        <item name="themeSurfaceA80">#CC051E19</item>
+        <item name="themeSurfaceA85">#D9051E19</item>
+        <item name="themeOverlayA">#F203110E</item>
+        <item name="themeOverlayB">#B3041512</item>
+        <item name="themeOverlayC">#5903110E</item>
+        <item name="themeNavSelected">#0A5748</item>
+    </style>
+
+    <style name="ThemeOverlay.Brasil.Lime" parent="">
+        <item name="themeAccent">#A5FF3D</item>
+        <item name="themeAccentDark">#86E817</item>
+        <item name="themeAccentSoft">#2D4511</item>
+        <item name="themeAccentA22">#22A5FF3D</item>
+        <item name="themeAccentA33">#33A5FF3D</item>
+        <item name="themeAccentA55">#55A5FF3D</item>
+        <item name="themeBackground">#0D1504</item>
+        <item name="themeBackgroundDeep">#101A05</item>
+        <item name="themeSurface">#131E05</item>
+        <item name="themeSurfaceHigh">#253B0C</item>
+        <item name="themeSurfaceRaised">#1D2E0A</item>
+        <item name="themeSurfaceSelected">#182707</item>
+        <item name="themeStroke">#34471F</item>
+        <item name="themeStrokeSoft">#2C3B1C</item>
+        <item name="themeSurfaceA80">#CC131E05</item>
+        <item name="themeSurfaceA85">#D9131E05</item>
+        <item name="themeOverlayA">#F20B1103</item>
+        <item name="themeOverlayB">#B30D1504</item>
+        <item name="themeOverlayC">#590B1103</item>
+        <item name="themeNavSelected">#33570A</item>
+    </style>
+
+    <style name="ThemeOverlay.Brasil.Yellow" parent="">
+        <item name="themeAccent">#FFCF3D</item>
+        <item name="themeAccentDark">#E8B417</item>
+        <item name="themeAccentSoft">#453811</item>
+        <item name="themeAccentA22">#22FFCF3D</item>
+        <item name="themeAccentA33">#33FFCF3D</item>
+        <item name="themeAccentA55">#55FFCF3D</item>
+        <item name="themeBackground">#151104</item>
+        <item name="themeBackgroundDeep">#1A1505</item>
+        <item name="themeSurface">#1E1805</item>
+        <item name="themeSurfaceHigh">#3B2F0C</item>
+        <item name="themeSurfaceRaised">#2E250A</item>
+        <item name="themeSurfaceSelected">#271F07</item>
+        <item name="themeStroke">#473D1F</item>
+        <item name="themeStrokeSoft">#3B331C</item>
+        <item name="themeSurfaceA80">#CC1E1805</item>
+        <item name="themeSurfaceA85">#D91E1805</item>
+        <item name="themeOverlayA">#F2110E03</item>
+        <item name="themeOverlayB">#B3151104</item>
+        <item name="themeOverlayC">#59110E03</item>
+        <item name="themeNavSelected">#57440A</item>
+    </style>
+
+    <style name="ThemeOverlay.Brasil.Graphite" parent="">
+        <item name="themeAccent">#929AAA</item>
+        <item name="themeAccentDark">#737B8C</item>
+        <item name="themeAccentSoft">#282A2E</item>
+        <item name="themeAccentA22">#22929AAA</item>
+        <item name="themeAccentA33">#33929AAA</item>
+        <item name="themeAccentA55">#55929AAA</item>
+        <item name="themeBackground">#0C0C0E</item>
+        <item name="themeBackgroundDeep">#0E0F11</item>
+        <item name="themeSurface">#101113</item>
+        <item name="themeSurfaceHigh">#212326</item>
+        <item name="themeSurfaceRaised">#1A1B1E</item>
+        <item name="themeSurfaceSelected">#151619</item>
+        <item name="themeStroke">#313235</item>
+        <item name="themeStrokeSoft">#2A2B2D</item>
+        <item name="themeSurfaceA80">#CC101113</item>
+        <item name="themeSurfaceA85">#D9101113</item>
+        <item name="themeOverlayA">#F2090A0B</item>
+        <item name="themeOverlayB">#B30C0C0E</item>
+        <item name="themeOverlayC">#59090A0B</item>
+        <item name="themeNavSelected">#2C2F35</item>
+    </style>
+
+
+    <!-- Preto e branco (AMOLED): fundo preto puro, destaque branco. Sempre usa o modo escuro (ThemeManager). -->
+    <style name="ThemeOverlay.Brasil.Amoled" parent="">
+        <item name="themeAccent">#FFFFFF</item>
+        <!-- fundo dos botões de destaque (o texto deles é branco): cinza bem escuro com o contorno claro do tema -->
+        <item name="themeAccentDark">#2E2E2E</item>
+        <item name="themeAccentSoft">#1C1C1C</item>
+        <item name="themeAccentA22">#22FFFFFF</item>
+        <item name="themeAccentA33">#33FFFFFF</item>
+        <item name="themeAccentA55">#55FFFFFF</item>
+        <item name="themeBackground">#000000</item>
+        <item name="themeBackgroundDeep">#000000</item>
+        <item name="themeSurface">#0A0A0A</item>
+        <item name="themeSurfaceHigh">#1A1A1A</item>
+        <item name="themeSurfaceRaised">#121212</item>
+        <item name="themeSurfaceSelected">#161616</item>
+        <item name="themeStroke">#3A3A3A</item>
+        <item name="themeStrokeSoft">#262626</item>
+        <item name="themeSurfaceA80">#CC0A0A0A</item>
+        <item name="themeSurfaceA85">#D90A0A0A</item>
+        <item name="themeOverlayA">#F2000000</item>
+        <item name="themeOverlayB">#B3000000</item>
+        <item name="themeOverlayC">#59000000</item>
+        <item name="themeNavSelected">#262626</item>
+    </style>
+</resources>

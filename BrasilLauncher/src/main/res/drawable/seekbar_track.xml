@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Trilho completo -->
+    <item android:id="@android:id/background">
+        <shape android:shape="rectangle">
+            <size android:height="5dp" />
+            <solid android:color="?attr/themeStrokeSoft" />
+            <corners android:radius="8dp" />
+        </shape>
+    </item>
+
+    <!-- Progresso secundário -->
+    <item android:id="@android:id/secondaryProgress">
+        <clip android:gravity="left">
+            <shape android:shape="rectangle">
+                <size android:height="5dp" />
+                <solid android:color="?attr/themeAccentSoft" />
+                <corners android:radius="8dp" />
+            </shape>
+        </clip>
+    </item>
+
+    <!-- Progresso principal -->
+    <item android:id="@android:id/progress">
+        <clip android:gravity="left">
+            <shape android:shape="rectangle">
+                <size android:height="5dp" />
+                <solid android:color="?attr/themeAccent" />
+                <corners android:radius="8dp" />
+            </shape>
+        </clip>
+    </item>
+
+</layer-list>

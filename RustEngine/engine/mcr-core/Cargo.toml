@@ -1,0 +1,13 @@
+[package]
+name = "mcr-core"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+description = "Núcleo do motor: independente de versão do jogo, de GPU e de plataforma"
+
+[dependencies]
+glam = "0.34.3"
+log = "0.4.35"
+zip = { version = "9.5.1", default-features = false, features = ["deflate"] }
+image = { version = "0.25.10", default-features = false, features = ["png"] }
+bytemuck = { version = "1.25.2", features = ["derive"] }

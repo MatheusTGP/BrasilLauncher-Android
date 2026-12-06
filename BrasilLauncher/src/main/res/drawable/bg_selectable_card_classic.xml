@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tema Clássico: cartão que pode ser escolhido (o escolhido ganha contorno verde) -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_selected="true">
+        <shape android:shape="rectangle">
+            <solid android:color="?attr/themeSurfaceSelected" />
+            <corners android:radius="4dp" />
+            <stroke android:width="2dp" android:color="?attr/themeAccent" />
+        </shape>
+    </item>
+    <item>
+        <ripple android:color="?attr/themeAccentA33">
+            <item>
+                <shape android:shape="rectangle">
+                    <solid android:color="?attr/themeSurface" />
+                    <corners android:radius="4dp" />
+                    <stroke android:width="2dp" android:color="#0E0F10" />
+                </shape>
+            </item>
+        </ripple>
+    </item>
+</selector>

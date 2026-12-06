@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="@dimen/_14sdp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:layout_width="@dimen/_28sdp"
+            android:layout_height="@dimen/_28sdp"
+            android:background="@drawable/bg_error_badge"
+            android:gravity="center"
+            android:text="!"
+            android:textColor="#FFFFFF"
+            android:textSize="@dimen/_16ssp"
+            android:textStyle="bold"
+            tools:ignore="HardcodedText" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_10sdp"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/error_title"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/black_or_white"
+                android:textSize="@dimen/_14ssp"
+                android:textStyle="bold"
+                tools:text="Erro" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:alpha="0.65"
+                android:text="@string/bl_algo_deu_errado_os_detalhes_completos"
+                android:textColor="@color/black_or_white"
+                android:textSize="@dimen/_9ssp"
+                tools:ignore="HardcodedText" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/error_message"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/_10sdp"
+        android:textColor="@color/black_or_white"
+        android:textIsSelectable="true"
+        android:textSize="@dimen/_11ssp"
+        android:textStyle="bold"
+        tools:text="Não foi possível baixar o arquivo." />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/_10sdp"
+        android:alpha="0.6"
+        android:letterSpacing="0.08"
+        android:text="@string/bl_detalhes_completos"
+        android:textColor="@color/black_or_white"
+        android:textSize="@dimen/_8ssp"
+        android:textStyle="bold"
+        tools:ignore="HardcodedText" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/_130sdp"
+        android:layout_marginTop="@dimen/_4sdp"
+        android:background="@drawable/bg_value_pill"
+        android:fadeScrollbars="false"
+        android:padding="@dimen/_8sdp">
+
+        <HorizontalScrollView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:scrollbars="none">
+
+            <TextView
+                android:id="@+id/error_details"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="monospace"
+                android:textColor="@color/black_or_white"
+                android:textIsSelectable="true"
+                android:textSize="@dimen/_8ssp"
+                tools:text="java.io.IOException: ..." />
+        </HorizontalScrollView>
+    </ScrollView>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/_12sdp"
+        android:gravity="end"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/error_copy"
+            style="@style/GameDirButton"
+            android:background="@drawable/bg_button_neutral"
+            android:drawableStart="@drawable/ic_copy"
+            android:drawablePadding="@dimen/_5sdp"
+            android:text="@string/bl_copiar_erro"
+            tools:ignore="HardcodedText" />
+
+        <TextView
+            android:id="@+id/error_ok"
+            style="@style/GameDirButton"
+            android:layout_marginStart="@dimen/_6sdp"
+            android:background="@drawable/bg_button_accent"
+            android:text="OK"
+            android:textColor="#FFFFFF"
+            tools:ignore="HardcodedText" />
+    </LinearLayout>
+</LinearLayout>

@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginVertical="@dimen/_3sdp"
+    android:background="@drawable/bg_selectable_card"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:padding="@dimen/_8sdp">
+
+    <ImageView
+        android:id="@+id/installed_icon"
+        android:layout_width="@dimen/_34sdp"
+        android:layout_height="@dimen/_34sdp"
+        android:contentDescription="@null"
+        android:scaleType="fitCenter"
+        tools:src="@drawable/ic_minecraft" />
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/_10sdp"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/installed_name"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textSize="@dimen/_12ssp"
+            android:textStyle="bold"
+            tools:text="1.12.2 Com Mods" />
+
+        <TextView
+            android:id="@+id/installed_info"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_1sdp"
+            android:alpha="0.7"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textSize="@dimen/_10ssp"
+            tools:text="1.12.2, Forge - 14.23.5.2860" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/installed_content"
+        android:layout_width="wrap_content"
+        android:layout_height="@dimen/_26sdp"
+        android:layout_marginEnd="@dimen/_6sdp"
+        android:background="@drawable/bg_game_tile"
+        android:drawablePadding="@dimen/_4sdp"
+        android:drawableStart="@drawable/ic_gm_layers"
+        android:drawableTint="?attr/themeAccent"
+        android:gravity="center"
+        android:paddingHorizontal="@dimen/_10sdp"
+        android:text="@string/bl_conteudo"
+        android:textColor="@color/primary_text"
+        android:textSize="@dimen/_10ssp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/installed_worlds"
+        android:layout_width="wrap_content"
+        android:layout_height="@dimen/_26sdp"
+        android:layout_marginEnd="@dimen/_6sdp"
+        android:background="@drawable/bg_game_tile"
+        android:drawablePadding="@dimen/_4sdp"
+        android:drawableStart="@drawable/ic_gm_world"
+        android:drawableTint="?attr/themeAccent"
+        android:gravity="center"
+        android:paddingHorizontal="@dimen/_10sdp"
+        android:text="@string/bl_mundos"
+        android:textColor="@color/primary_text"
+        android:textSize="@dimen/_10ssp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/installed_edit"
+        android:layout_width="wrap_content"
+        android:layout_height="@dimen/_26sdp"
+        android:background="@drawable/bg_button_accent"
+        android:drawableStart="@drawable/ic_edit"
+        android:drawablePadding="@dimen/_4sdp"
+        android:drawableTint="#FFFFFF"
+        android:gravity="center"
+        android:paddingHorizontal="@dimen/_10sdp"
+        android:text="@string/bl_editar"
+        android:textColor="#FFFFFF"
+        android:textSize="@dimen/_10ssp"
+        android:textStyle="bold"
+        tools:ignore="HardcodedText" />
+</LinearLayout>

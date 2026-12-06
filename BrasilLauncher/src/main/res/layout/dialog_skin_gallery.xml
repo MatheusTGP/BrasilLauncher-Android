@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="@dimen/_12sdp">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/bl_galeria_titulo"
+        android:textSize="@dimen/_13ssp"
+        android:textStyle="bold" />
+
+    <!-- Crédito da fonte: skins e capas pertencem a quem enviou -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/_1sdp"
+        android:alpha="0.7"
+        android:text="@string/bl_galeria_credito"
+        android:textSize="@dimen/_8ssp" />
+
+    <com.google.android.material.tabs.TabLayout
+        android:id="@+id/gallery_tabs"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/_8sdp"
+        android:background="@drawable/background_tab_bar"
+        android:padding="@dimen/_3sdp"
+        app:tabGravity="fill"
+        app:tabIndicatorColor="@color/accent_primary"
+        app:tabIndicatorHeight="@dimen/_2sdp"
+        app:tabMode="fixed"
+        app:tabRippleColor="@android:color/transparent"
+        app:tabSelectedTextColor="@color/accent_primary"
+        app:tabTextAppearance="@style/TextAppearance.Brasil.Tab"
+        app:tabTextColor="@color/primary_text" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/_8sdp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <EditText
+            android:id="@+id/gallery_search_input"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/_34sdp"
+            android:layout_weight="1"
+            android:autofillHints="@null"
+            android:background="@drawable/bg_search_box"
+            android:drawableStart="@drawable/ic_search"
+            android:drawablePadding="@dimen/_8sdp"
+            android:drawableTint="@color/accent_primary"
+            android:hint="@string/bl_galeria_buscar"
+            android:imeOptions="actionSearch"
+            android:importantForAutofill="no"
+            android:inputType="text"
+            android:maxLength="40"
+            android:maxLines="1"
+            android:paddingHorizontal="@dimen/_10sdp"
+            android:textSize="@dimen/_10ssp" />
+
+        <Button
+            android:id="@+id/gallery_sort_button"
+            android:layout_width="wrap_content"
+            android:layout_height="@dimen/_34sdp"
+            android:layout_marginStart="@dimen/_8sdp"
+            android:background="@drawable/bg_button_neutral"
+            android:paddingHorizontal="@dimen/_10sdp"
+            android:textAllCaps="false"
+            android:textSize="@dimen/_9ssp"
+            tools:text="Mais curtidas" />
+    </LinearLayout>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/_170sdp"
+        android:layout_marginTop="@dimen/_6sdp">
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/gallery_list"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false" />
+
+        <TextView
+            android:id="@+id/gallery_status"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:alpha="0.8"
+            android:gravity="center"
+            android:padding="@dimen/_6sdp"
+            android:textSize="@dimen/_10ssp"
+            android:visibility="gone"
+            tools:text="Carregando…"
+            tools:visibility="visible" />
+    </FrameLayout>
+
+    <!-- Escolhido: nome, autor e ações -->
+    <TextView
+        android:id="@+id/gallery_selected_info"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/_6sdp"
+        android:alpha="0.8"
+        android:ellipsize="end"
+        android:maxLines="2"
+        android:textSize="@dimen/_9ssp"
+        tools:text="Cute · por ROY1994 · 73672 curtidas" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/_6sdp"
+        android:orientation="horizontal">
+
+        <Button
+            android:id="@+id/gallery_save_button"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/_32sdp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_button_neutral"
+            android:enabled="false"
+            android:paddingHorizontal="@dimen/_8sdp"
+            android:text="@string/bl_galeria_salvar"
+            android:textAllCaps="false"
+            android:textSize="@dimen/_10ssp"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/gallery_use_button"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/_32sdp"
+            android:layout_marginStart="@dimen/_8sdp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_button_accent"
+            android:enabled="false"
+            android:paddingHorizontal="@dimen/_8sdp"
+            android:text="@string/bl_usar_na_conta_offline"
+            android:textAllCaps="false"
+            android:textColor="#FFFFFF"
+            android:textSize="@dimen/_10ssp"
+            android:textStyle="bold" />
+    </LinearLayout>
+</LinearLayout>

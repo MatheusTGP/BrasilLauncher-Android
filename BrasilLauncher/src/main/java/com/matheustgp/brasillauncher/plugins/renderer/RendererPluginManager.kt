@@ -1,0 +1,231 @@
+package com.matheustgp.brasillauncher.plugins.renderer
+
+import android.content.Context
+import android.content.pm.ApplicationInfo
+import com.matheustgp.brasillauncher.R
+import com.matheustgp.brasillauncher.utils.Logging
+import com.matheustgp.brasillauncher.renderer.Renderers
+import com.matheustgp.brasillauncher.utils.path.PathManager
+import com.matheustgp.brasillauncher.utils.stringutils.StringUtilsKt
+import net.kdt.pojavlaunch.Architecture
+import net.kdt.pojavlaunch.Tools
+import net.kdt.pojavlaunch.utils.ZipUtils
+import java.io.DataInputStream
+import java.io.File
+import java.io.FileInputStream
+import java.util.zip.ZipFile
+
+/**
+ * Plugins de renderer do FCL e do ZalithLauncher, e também os plugins locais.
+ * [FCL Renderer Plugin](https://github.com/FCL-Team/FCLRendererPlugin)
+ */
+object RendererPluginManager {
+    private val rendererPluginList: MutableList<RendererPlugin> = mutableListOf()
+    private val apkRendererPluginList: MutableList<ApkRendererPlugin> = mutableListOf()
+    private val localRendererPluginList: MutableList<LocalRendererPlugin> = mutableListOf()
+
+    @JvmStatic
+    fun getRendererList() = rendererPluginList
+
+    @JvmStatic
+    fun removeRenderer(rendererPlugins: Collection<RendererPlugin>) {
+        rendererPluginList.removeAll(rendererPlugins)
+    }
+
+    @JvmStatic
+    fun getAllLocalRendererList() = localRendererPluginList
+
+    @JvmStatic
+    fun isAvailable(): Boolean {
+        return rendererPluginList.isNotEmpty()
+    }
+
+    @JvmStatic
+    val selectedRendererPlugin: RendererPlugin?
+        get() {
+            val currentRenderer = runCatching {
+                Renderers.getCurrentRenderer().getUniqueIdentifier()
+            }.getOrNull()
+            return rendererPluginList.find { it.uniqueIdentifier == currentRenderer }
+        }
+
+    fun clearPlugin() {
+        rendererPluginList.clear()
+        apkRendererPluginList.clear()
+        localRendererPluginList.clear()
+    }
+
+    fun parseApkPlugin(context: Context, info: ApplicationInfo) {
+        if (info.flags and ApplicationInfo.FLAG_SYSTEM == 0) {
+            val metaData = info.metaData ?: return
+            if (
+                metaData.getBoolean("fclPlugin", false) ||
+                metaData.getBoolean("zalithRendererPlugin", false)
+            ) {
+                val rendererString = metaData.getString("renderer") ?: return
+                val des = metaData.getString("des") ?: return
+                val pojavEnvString = metaData.getString("pojavEnv") ?: return
+                val nativeLibraryDir = info.nativeLibraryDir
+                val renderer = rendererString.split(":")
+
+                var rendererId: String = renderer[0]
+                val envList = mutableMapOf<String, String>()
+                val dlopenList = mutableListOf<String>()
+                pojavEnvString.split(":").forEach { envString ->
+                    if (envString.contains("=")) {
+                        val stringList = envString.split("=")
+                        val key = stringList[0]
+                        val value = stringList[1]
+                        when (key) {
+                            "POJAV_RENDERER" -> rendererId = value
+                            "DLOPEN" -> {
+                                value.split(",").forEach { lib ->
+                                    dlopenList.add(lib)
+                                }
+                            }
+                            "LIB_MESA_NAME", "MESA_LIBRARY" -> envList[key] = "$nativeLibraryDir/$value"
+                            else -> envList[key] = value
+                        }
+                    }
+                }
+
+                val packageName = info.packageName
+
+                val plugin = ApkRendererPlugin(
+                    rendererId,
+                    "$des (${
+                        context.getString(
+                            R.string.setting_renderer_from_plugins,
+                            runCatching {
+                                context.packageManager.getApplicationLabel(info)
+                            }.getOrElse {
+                                context.getString(R.string.generic_unknown)
+                            }
+                        )
+                    })",
+                    packageName,
+                    renderer[1],
+                    renderer[2].progressEglName(nativeLibraryDir),
+                    nativeLibraryDir,
+                    envList,
+                    dlopenList,
+                    packageName
+                )
+
+                rendererPluginList.add(plugin)
+                apkRendererPluginList.add(plugin)
+            }
+        }
+    }
+
+    /** Pasta de bibliotecas do plugin para a arquitetura do aparelho (`libs/<abi>`), ou `null` se não houver. */
+    private fun abiFolderName(arch: Int): String? = when (arch) {
+        Architecture.ARCH_ARM64 -> "arm64-v8a"
+        Architecture.ARCH_ARM -> "armeabi-v7a"
+        Architecture.ARCH_X86_64 -> "x86_64"
+        Architecture.ARCH_X86 -> "x86"
+        else -> null
+    }
+
+    /**
+     * Tenta ler um plugin local em `/files/renderer_plugins/`.
+     * @return se o plugin é válido
+     *
+     * Formato da pasta:
+     * renderer_plugins/
+     * ----nome/
+     * --------renderer_config.json (dados do renderer)
+     * --------libs/ (os `.so` do renderer)
+     * ------------arm64-v8a/
+     * ------------armeabi-v7a/
+     * ------------x86/
+     * ------------x86_64/
+     */
+    fun parseLocalPlugin(context: Context, directory: File): Boolean {
+        val archModel: String = abiFolderName(Architecture.getDeviceArchitecture()) ?: return false
+        val libsDirectory: File = File(directory, "libs/$archModel").takeIf { it.exists() && it.isDirectory } ?: return false
+        val rendererConfigFile: File = File(directory, "config").takeIf { it.exists() && it.isFile } ?: return false
+        val rendererConfig: RendererConfig = runCatching {
+            Tools.GLOBAL_GSON.fromJson(readLocalRendererPluginConfig(rendererConfigFile), RendererConfig::class.java)
+        }.getOrElse { e ->
+            Logging.e("LocalRendererPlugin", "Failed to parse the configuration file", e)
+            return false
+        }
+        val uniqueIdentifier = directory.name
+        rendererConfig.run {
+            val libPath = libsDirectory.absolutePath
+
+            val plugin = LocalRendererPlugin(
+                rendererId,
+                "$rendererDisplayName (${
+                    context.getString(
+                        R.string.setting_renderer_from_plugins,
+                        uniqueIdentifier
+                    )
+                })",
+                uniqueIdentifier,
+                glName,
+                eglName.progressEglName(libPath),
+                libPath,
+                pojavEnv.filter { it.key != "POJAV_RENDERER" },
+                dlopenList ?: emptyList(),
+                directory
+            )
+
+            rendererPluginList.add(plugin)
+            localRendererPluginList.add(plugin)
+        }
+        return true
+    }
+
+    private fun String.progressEglName(libPath: String): String =
+        if (startsWith("/")) "$libPath$this"
+        else this
+
+    private fun readLocalRendererPluginConfig(configFile: File): String {
+        return FileInputStream(configFile).use { fileInputStream ->
+            DataInputStream(fileInputStream).use { dataInputStream ->
+                dataInputStream.readUTF()
+            }
+        }
+    }
+
+    fun importLocalRendererPlugin(pluginFile: File): Boolean {
+        if (!pluginFile.exists() || !pluginFile.isFile) {
+            Logging.i("importLocalRendererPlugin", "The compressed file does not exist or is not a valid file.")
+            return false
+        }
+
+        return try {
+            ZipFile(pluginFile).use { pluginZip ->
+                val configEntry = pluginZip.entries().asSequence().find { it.name == "config" }
+                    ?: throw IllegalArgumentException("The plugin package does not meet the requirements!")
+
+                pluginZip.getInputStream(configEntry).use { inputStream ->
+                    DataInputStream(inputStream).use { dataInputStream ->
+                        val configContent = dataInputStream.readUTF()
+                        Tools.GLOBAL_GSON.fromJson(configContent, RendererConfig::class.java)
+                    }
+                }
+
+                val pluginFolder = File(
+                    PathManager.DIR_INSTALLED_RENDERER_PLUGIN,
+                    StringUtilsKt.generateUniqueUUID(
+                        { string ->
+                            string.replace("-", "").substring(0, 8)
+                        },
+                        { uuid ->
+                            File(PathManager.DIR_INSTALLED_RENDERER_PLUGIN, uuid).exists()
+                        }
+                    )
+                )
+
+                ZipUtils.zipExtract(pluginZip, "", pluginFolder)
+            }
+            true
+        } catch (e: Exception) {
+            Logging.i("importLocalRendererPlugin", "Error: ${e.message}")
+            false
+        }
+    }
+}

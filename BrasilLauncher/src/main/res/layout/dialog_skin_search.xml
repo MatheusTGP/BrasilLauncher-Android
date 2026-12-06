@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="@dimen/_12sdp">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/bl_buscar_skin"
+        android:textSize="@dimen/_13ssp"
+        android:textStyle="bold"
+        tools:ignore="HardcodedText" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/_1sdp"
+        android:alpha="0.7"
+        android:text="@string/bl_digite_o_nome_de_um_jogador"
+        android:textSize="@dimen/_9ssp"
+        tools:ignore="HardcodedText" />
+
+    <!-- Pesquisa -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/_8sdp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <EditText
+            android:id="@+id/skin_search_input"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/_34sdp"
+            android:layout_weight="1"
+            android:autofillHints="@null"
+            android:background="@drawable/bg_search_box"
+            android:drawableStart="@drawable/ic_search"
+            android:drawablePadding="@dimen/_8sdp"
+            android:drawableTint="@color/accent_primary"
+            android:hint="@string/bl_nome_do_jogador"
+            android:imeOptions="actionSearch"
+            android:importantForAutofill="no"
+            android:inputType="textNoSuggestions"
+            android:maxLength="40"
+            android:maxLines="1"
+            android:paddingHorizontal="@dimen/_10sdp"
+            android:textSize="@dimen/_10ssp"
+            tools:ignore="HardcodedText" />
+
+        <Button
+            android:id="@+id/skin_search_button"
+            android:layout_width="wrap_content"
+            android:layout_height="@dimen/_34sdp"
+            android:layout_marginStart="@dimen/_8sdp"
+            android:background="@drawable/bg_button_accent"
+            android:paddingHorizontal="@dimen/_14sdp"
+            android:text="@string/bl_buscar"
+            android:textAllCaps="false"
+            android:textColor="#FFFFFF"
+            android:textSize="@dimen/_10ssp"
+            android:textStyle="bold"
+            tools:ignore="HardcodedText" />
+    </LinearLayout>
+
+    <!-- Galeria de skins e capas (LittleSkin) -->
+    <Button
+        android:id="@+id/skin_gallery_button"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/_32sdp"
+        android:layout_marginTop="@dimen/_8sdp"
+        android:background="@drawable/bg_button_neutral"
+        android:paddingHorizontal="@dimen/_12sdp"
+        android:text="@string/bl_galeria_abrir"
+        android:textAllCaps="false"
+        android:textSize="@dimen/_10ssp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/skin_search_status"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/_8sdp"
+        android:alpha="0.8"
+        android:gravity="center"
+        android:padding="@dimen/_6sdp"
+        android:textSize="@dimen/_10ssp"
+        android:visibility="gone"
+        tools:text="Buscando…"
+        tools:visibility="visible" />
+
+    <!-- Resultado: prévia de frente e de costas + dados e ações -->
+    <LinearLayout
+        android:id="@+id/skin_result"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/_10sdp"
+        android:background="@drawable/bg_search_box"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:padding="@dimen/_10sdp"
+        android:visibility="gone"
+        tools:visibility="visible">
+
+        <ImageView
+            android:id="@+id/skin_preview_front"
+            android:layout_width="@dimen/_52sdp"
+            android:layout_height="@dimen/_104sdp"
+            android:contentDescription="@null"
+            android:scaleType="fitCenter" />
+
+        <ImageView
+            android:id="@+id/skin_preview_back"
+            android:layout_width="@dimen/_52sdp"
+            android:layout_height="@dimen/_104sdp"
+            android:layout_marginStart="@dimen/_6sdp"
+            android:contentDescription="@null"
+            android:scaleType="fitCenter" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_12sdp"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/skin_result_name"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:textSize="@dimen/_13ssp"
+                android:textStyle="bold"
+                tools:text="Notch" />
+
+            <TextView
+                android:id="@+id/skin_result_info"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_2sdp"
+                android:alpha="0.7"
+                android:textSize="@dimen/_9ssp"
+                tools:text="Modelo clássico · 64×64" />
+
+            <Button
+                android:id="@+id/skin_download_button"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/_32sdp"
+                android:layout_marginTop="@dimen/_8sdp"
+                android:background="@drawable/bg_button_accent"
+                android:drawableStart="@drawable/ic_download"
+                android:drawableTint="#FFFFFF"
+                android:paddingHorizontal="@dimen/_12sdp"
+                android:text="@string/bl_baixar_png"
+                android:textAllCaps="false"
+                android:textColor="#FFFFFF"
+                android:textSize="@dimen/_10ssp"
+                android:textStyle="bold"
+                tools:ignore="HardcodedText" />
+
+            <Button
+                android:id="@+id/skin_use_button"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/_32sdp"
+                android:layout_marginTop="@dimen/_6sdp"
+                android:background="@drawable/bg_button_neutral"
+                android:paddingHorizontal="@dimen/_12sdp"
+                android:text="@string/bl_usar_na_conta_offline"
+                android:textAllCaps="false"
+                android:textSize="@dimen/_10ssp"
+                android:textStyle="bold"
+                tools:ignore="HardcodedText" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

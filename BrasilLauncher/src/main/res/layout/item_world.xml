@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginVertical="@dimen/_3sdp"
+    android:background="@drawable/bg_game_card"
+    android:orientation="vertical"
+    android:padding="@dimen/_8sdp">
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+
+    <ImageView
+        android:id="@+id/world_icon"
+        android:layout_width="@dimen/_44sdp"
+        android:layout_height="@dimen/_44sdp"
+        android:background="@drawable/bg_game_chip"
+        android:contentDescription="@null"
+        android:padding="@dimen/_2sdp"
+        android:scaleType="fitCenter"
+        tools:src="@drawable/ic_old_grass_block" />
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/_10sdp"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/world_name"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textColor="@color/black_or_white"
+            android:textSize="@dimen/_12ssp"
+            android:textStyle="bold"
+            tools:text="Novo Mundo" />
+
+        <TextView
+            android:id="@+id/world_info"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_1sdp"
+            android:alpha="0.75"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textColor="@color/black_or_white"
+            android:textSize="@dimen/_9ssp"
+            tools:text="Criativo · 1.20.1" />
+
+        <TextView
+            android:id="@+id/world_extra"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:alpha="0.55"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textColor="@color/black_or_white"
+            android:textSize="@dimen/_9ssp"
+            tools:text="Último acesso: há 2 dias · 3,8 MB" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/world_view"
+        android:layout_width="wrap_content"
+        android:layout_height="@dimen/_28sdp"
+        android:layout_marginStart="@dimen/_6sdp"
+        android:background="@drawable/bg_game_tile"
+        android:drawablePadding="@dimen/_4sdp"
+        android:drawableStart="@drawable/ic_gm_world"
+        android:drawableTint="?attr/themeAccent"
+        android:gravity="center"
+        android:paddingHorizontal="@dimen/_10sdp"
+        android:text="@string/bl_mapa"
+        android:textColor="@color/black_or_white"
+        android:textSize="@dimen/_10ssp"
+        android:textStyle="bold" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/_6sdp"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/world_player"
+            style="@style/GameFilesChip"
+            android:text="@string/bl_inventario" />
+
+        <TextView
+            android:id="@+id/world_settings"
+            style="@style/GameFilesChip"
+            android:text="@string/bl_mundo_info" />
+
+        <TextView
+            android:id="@+id/world_advancements"
+            style="@style/GameFilesChip"
+            android:layout_marginEnd="0dp"
+            android:text="@string/bl_conquistas" />
+    </LinearLayout>
+</LinearLayout>

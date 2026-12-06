@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ícone temático (Android 13+): o sistema pinta com a cor do tema. Gerado por tools/logo/build-logo.mjs (projeto do PC); edite lá e gere de novo. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <group android:scaleX="0.0577" android:scaleY="0.0577" android:translateX="9.7015" android:translateY="24.612">
+        <path android:pathData="M355 186L355 832A110 110 0 0 0 520.7 926.85L1070.7 603.85A110 110 0 0 0 1070.7 414.15L520.7 91.15A110 110 0 0 0 355 186Z M540 372h100v100h-100z M738 372h100v100h-100z M640 472h98v63h57v125h-60v-55h-90v55h-60v-125h55z" android:fillColor="#FFFFFFFF" android:fillAlpha="0.6" android:fillType="evenOdd"/>
+        <path android:pathData="M688 272L688 160M685 752L685 880L1132 575" android:strokeColor="#FFFFFFFF" android:strokeWidth="95" android:strokeLineCap="round" android:strokeLineJoin="round"/>
+        <path android:pathData="M690 157L1132 500" android:strokeColor="#FFFFFFFF" android:strokeWidth="95" android:strokeLineCap="round"/>
+    </group>
+</vector>

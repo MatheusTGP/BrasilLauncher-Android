@@ -1,0 +1,26 @@
+# Mods que precisam de bibliotecas nativas (.so/.dll) e por isso podem falhar no Android.
+# Formato:  id_do_mod | nome | motivo | situacao | fonte
+# situacao: CONFIRMADO = visto no log/jar deste projeto; RELATADO = vem de relato/descrição pública, não testado aqui;
+#           SUSPEITO = dedução, sem prova.
+# Esta lista NAO é completa: Modrinth e CurseForge não informam "tem biblioteca nativa", então não dá para gerá-la só por
+# consulta. Para achar mais, o caminho é olhar dentro dos jars (ver "Como detectar" no fim).
+
+sable | Sable (base do Create Aeronautics) | Motor de física Rapier em Rust, compilado para glibc (aarch64_linux). Guarda as bibliotecas em natives/sable_rapier/sable_rapier_binaries.zip.l4z e as extrai para <instância>/.sable/natives/. No Android o carregamento é recusado (namespace do linker) e, mesmo liberado, a lib pede libc.so.6 | CONFIRMADO | log do Create+ no Poco X3 Pro; github.com/ryanhcode/sable/issues/1530
+aeronautics_bundled | Create Aeronautics (pacote "bundled": Aeronautics + Simulated + Offroad) | Depende do Sable (declarado nos mods embutidos, não no jar de fora) | CONFIRMADO | metadados em META-INF/jarjar do jar
+sable_beyond | Sable Beyond | Exige o Sable (dependência obrigatória) | CONFIRMADO | neoforge.mods.toml do jar
+progresspeek | Progress Peek | Carrega libdbus-1.so.3 do sistema (D-Bus do Linux) para mostrar progresso na barra de tarefas; UnsatisfiedLinkError antes de abrir a janela | CONFIRMADO | log do Create+ (NeoForge 1.21.1)
+
+physicsmod | Physics Mod (Pro) | Usa PhysX (biblioteca nativa) para a física | RELATADO | o analisador de crash do launcher já cita "Physics Mod / PhysX"; página em modrinth.com/mod/physicsmod
+axiom | Axiom | Fabric 1.21.1: imgui-java sem a biblioteca nativa arm64 (UnsatisfiedLinkError) | RELATADO | github.com/PojavLauncherTeam/PojavLauncher/issues/6921
+blockfront | BlockFront 1.21.1 (Corpse Physics) | Física de cadáveres em Rust (RustCorpsePhysics) trava no Android; existe o mod "blockfrontfix" para trocar esse código | RELATADO | modrinth.com/mod/blockfrontfix
+nativeloader | Native Loader (Fabric) | Feito para rodar código nativo (C++/C# NativeAOT) dentro do jogo | SUSPEITO | modrinth.com/mod/nativeloader
+
+# Mods que exigem o Sable e, por isso, caem junto (dependentes; não conferi um por um):
+#   create-aeronautics (pacote), simulated, offroad, sable_beyond, ssrd, carryon-aeronautics-compat
+
+# Como detectar (o que a varredura deste projeto usou)
+#  1. Entradas .so/.dll/.dylib dentro do jar e dos jars embutidos (META-INF/jarjar/*.jar).
+#  2. Pastas natives/ ou jni/ e arquivos "binaries" (.zip/.l4z/.lz4/.zst): o Sable não tem .so solto, as libs vêm compactadas.
+#  3. Mod que usa biblioteca do SISTEMA (ex.: libdbus) não aparece em varredura de arquivos: só o log de crash mostra
+#     (UnsatisfiedLinkError ... library "libXXX" not found).
+#  Varredura dos 149 mods do Create+ (1.21.1 NeoForge): só o Sable traz biblioteca nativa embutida.

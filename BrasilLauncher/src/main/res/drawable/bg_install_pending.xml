@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Quadradinho vazio: componente ainda não instalado -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="#2A2F2A" />
+    <stroke android:width="2dp" android:color="#3C443C" />
+</shape>

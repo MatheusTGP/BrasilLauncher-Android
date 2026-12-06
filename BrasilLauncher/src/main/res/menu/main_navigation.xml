@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:tools="http://schemas.android.com/tools"
+    xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/homeFragment"
+        android:icon="@drawable/ic_minecraft"
+        tools:ignore="HardcodedText"
+        android:checkable="true"
+        android:title="@string/bl_inicio" />
+
+    <item
+        android:id="@+id/versionsFragment"
+        android:icon="@drawable/ic_setting_game"
+        android:title="@string/bl_versoes_2"
+        android:checkable="true"
+        tools:ignore="HardcodedText" />
+
+    <item
+        android:id="@+id/instancesFragment"
+        android:icon="@drawable/ic_folder"
+        android:title="@string/bl_instancias"
+        android:checkable="true"
+        tools:ignore="HardcodedText" />
+
+    <item
+        android:id="@+id/modsFragment"
+        android:icon="@drawable/ic_profile_mods"
+        android:title="@string/bl_mods"
+        android:checkable="true"
+        tools:ignore="HardcodedText" />
+
+    <item
+        android:id="@+id/textureViewerFragment"
+        android:icon="@drawable/ic_texture_cube"
+        android:title="@string/bl_tex_title"
+        android:checkable="true"
+        tools:ignore="HardcodedText" />
+
+    <item
+        android:id="@+id/skinStudioFragment"
+        android:icon="@drawable/ic_skin_brush"
+        android:title="@string/bl_skin_title"
+        android:checkable="true"
+        tools:ignore="HardcodedText" />
+
+    <item
+        android:id="@+id/serversFragment"
+        android:icon="@drawable/ic_servers"
+        android:title="@string/bl_servidores"
+        android:checkable="true"
+        tools:ignore="HardcodedText" />
+
+    <item
+        android:id="@+id/accountsFragment"
+        android:icon="@drawable/ic_profile_saves"
+        tools:ignore="HardcodedText"
+        android:checkable="true"
+        android:title="@string/bl_contas" />
+
+    <item
+        android:id="@+id/rendererFragment"
+        android:icon="@drawable/ic_quilt"
+        tools:ignore="HardcodedText"
+        android:checkable="true"
+        android:title="@string/bl_renderizador" />
+
+    <item
+        android:id="@+id/settingsFragment"
+        android:icon="@drawable/ic_setting"
+        tools:ignore="HardcodedText"
+        android:checkable="true"
+        android:title="@string/bl_configuracoes" />
+
+    <item
+        android:id="@+id/aboutFragment"
+        android:icon="@drawable/ic_about"
+        tools:ignore="HardcodedText"
+        android:checkable="true"
+        android:title="@string/bl_sobre" />
+</menu>

@@ -1,0 +1,5 @@
+name New World
+seed 2644555660245026580
+mode 1
+features 1
+played 1794759503

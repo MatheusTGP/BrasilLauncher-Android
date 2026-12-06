@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Botão de toque "estilo Bedrock" feito só com XML: contorno escuro, luz em cima/esquerda, sombra embaixo/direita. -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_pressed="true" android:drawable="@drawable/bg_touch_key_down" />
+    <item android:state_activated="true" android:drawable="@drawable/bg_touch_key_down" />
+    <item android:drawable="@drawable/bg_touch_key_up" />
+</selector>

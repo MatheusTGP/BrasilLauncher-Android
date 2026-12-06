@@ -1,0 +1,93 @@
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background_navigation_bar">
+
+    <LinearLayout
+        android:id="@+id/navigation_container"
+        android:layout_width="wrap_content"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:gravity="center"
+        app:layout_constraintStart_toStartOf="parent">
+
+        <!-- Recolhe o menu (só os ícones) ou expande de volta; a escolha fica salva -->
+        <LinearLayout
+            android:id="@+id/navigation_header"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="start"
+            android:layout_marginTop="8dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ImageButton
+                android:id="@+id/navigation_toggle"
+                android:layout_width="56dp"
+                android:layout_height="40dp"
+                android:layout_marginStart="4dp"
+                android:background="@drawable/background_navigation_item"
+                android:contentDescription="@string/bl_menu_recolher"
+                android:padding="4dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/ic_brasil_logo" />
+
+            <!-- Nome ao lado da logo, só com o menu expandido (a fonte do Minecraft) -->
+            <TextView
+                android:id="@+id/navigation_title"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="6dp"
+                android:layout_marginEnd="8dp"
+                android:fontFamily="@font/minecraft"
+                android:maxLines="1"
+                android:text="BrasilLauncher"
+                android:textColor="@color/menu_bar_text"
+                android:textSize="12sp"
+                tools:ignore="HardcodedText" />
+        </LinearLayout>
+
+        <com.google.android.material.navigation.NavigationView
+            android:id="@+id/navigationView"
+            android:theme="@style/ThemeOverlay.Brasil.NavigationItems"
+            android:layout_width="180dp"
+            android:layout_height="wrap_content"
+            android:background="@android:color/transparent"
+            android:layout_marginTop="4dp"
+            android:layout_marginBottom="12dp"
+            android:layout_marginHorizontal="4dp"
+            app:itemRippleColor="@android:color/transparent"
+            app:itemBackground="@drawable/background_navigation_item"
+            app:itemHorizontalPadding="16dp"
+            app:itemIconSize="24dp"
+            app:itemIconPadding="12dp"
+            app:itemIconTint="@color/navigation_item_color"
+            app:itemTextColor="@color/navigation_item_color"
+            app:itemVerticalPadding="12dp"
+            app:menu="@menu/main_navigation" />
+    </LinearLayout>
+
+    <androidx.fragment.app.FragmentContainerView
+        android:id="@+id/navHost"
+        android:name="androidx.navigation.fragment.NavHostFragment"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:background="@color/background_app"
+        app:defaultNavHost="true"
+        app:layout_constraintBottom_toTopOf="@+id/progress_layout"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@id/navigation_container"
+        app:layout_constraintTop_toTopOf="parent"
+        app:navGraph="@navigation/nav_graph" />
+
+    <com.kdt.ProgressLayout
+        android:id="@+id/progress_layout"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@+id/navigation_container" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

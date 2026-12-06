@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/skin_card"
+    android:layout_width="match_parent"
+    android:layout_height="@dimen/_96sdp"
+    android:layout_margin="@dimen/_3sdp"
+    android:background="@drawable/bg_selectable_card"
+    android:clickable="true"
+    android:focusable="true"
+    android:padding="@dimen/_4sdp">
+
+    <ImageView
+        android:id="@+id/skin_thumb"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_marginBottom="@dimen/_14sdp"
+        android:contentDescription="@null"
+        android:importantForAccessibility="no"
+        android:scaleType="fitCenter" />
+
+    <!-- Texto no lugar da imagem (ex.: "Sem capa") -->
+    <TextView
+        android:id="@+id/skin_thumb_text"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_marginBottom="@dimen/_14sdp"
+        android:alpha="0.7"
+        android:gravity="center"
+        android:textSize="@dimen/_10ssp"
+        android:visibility="gone"
+        tools:text="Sem capa" />
+
+    <TextView
+        android:id="@+id/skin_label"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:ellipsize="end"
+        android:gravity="center"
+        android:maxLines="1"
+        android:textSize="@dimen/_9ssp"
+        tools:text="Conta-1a2b3c4d" />
+
+    <!-- Marca da skin/capa que está ativa na conta -->
+    <TextView
+        android:id="@+id/skin_active"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|end"
+        android:background="@drawable/bg_pill_accent"
+        android:paddingHorizontal="@dimen/_5sdp"
+        android:paddingVertical="@dimen/_1sdp"
+        android:text="@string/bl_ativa"
+        android:textColor="@color/accent_primary"
+        android:textSize="@dimen/_8ssp"
+        android:textStyle="bold"
+        android:visibility="gone"
+        tools:ignore="HardcodedText" />
+</FrameLayout>

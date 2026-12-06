@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="@dimen/_12sdp">
+
+    <TextView
+        android:id="@+id/files_title"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:ellipsize="end"
+        android:maxLines="1"
+        android:textSize="@dimen/_13ssp"
+        android:textStyle="bold"
+        tools:text="Sodium" />
+
+    <TextView
+        android:id="@+id/files_subtitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/_1sdp"
+        android:alpha="0.7"
+        android:textSize="@dimen/_9ssp"
+        tools:text="Para a instância 1.21.1 (Fabric)" />
+
+    <TextView
+        android:id="@+id/files_status"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/_10sdp"
+        android:alpha="0.8"
+        android:gravity="center"
+        android:padding="@dimen/_8sdp"
+        android:textSize="@dimen/_10ssp"
+        tools:text="Procurando arquivos…" />
+
+    <ProgressBar
+        android:id="@+id/files_progress"
+        style="?android:attr/progressBarStyleHorizontal"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/_6sdp"
+        android:max="100"
+        android:visibility="gone" />
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/files_list"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/_150sdp"
+        android:layout_marginTop="@dimen/_8sdp"
+        android:clipToPadding="false"
+        android:visibility="gone"
+        tools:listitem="@layout/item_mod_file" />
+</LinearLayout>

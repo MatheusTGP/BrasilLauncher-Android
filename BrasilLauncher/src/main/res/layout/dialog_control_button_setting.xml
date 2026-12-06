@@ -1,0 +1,504 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Popup de edição de um botão/joystick/gaveta do editor de controles. Os ids são usados por EditControlPopup. -->
+<com.kdt.DefocusableScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="@dimen/_280sdp"
+    android:layout_height="wrap_content"
+    android:layout_gravity="center_vertical"
+    android:layout_marginVertical="@dimen/padding_heavy"
+    android:background="@drawable/background_control_editor"
+    android:scrollbars="none"
+    tools:ignore="HardcodedText,Rtlsymmetry">
+
+    <LinearLayout
+        android:id="@+id/edit_layout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingHorizontal="@dimen/_8sdp"
+        android:paddingVertical="@dimen/_8sdp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingHorizontal="@dimen/_2sdp"
+            android:text="@string/bl_edit_button_title"
+            android:textSize="@dimen/_13ssp"
+            android:textStyle="bold" />
+
+        <!-- GERAL: nome, orientação (gavetas) e tamanho -->
+        <LinearLayout
+            android:id="@+id/card_general"
+            style="@style/ControlEditorCard"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/editName_textView"
+                style="@style/ControlEditorLabel"
+                android:text="@string/generic_name" />
+
+            <com.matheustgp.brasillauncher.ui.view.AnimEditText
+                android:id="@+id/editName_editText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/background_edit_box"
+                android:gravity="center"
+                android:hint="Button Name"
+                android:imeOptions="flagNoExtractUi"
+                android:maxLines="1" />
+
+            <TextView
+                android:id="@+id/editOrientation_textView"
+                style="@style/ControlEditorLabel"
+                android:text="@string/customctrl_orientation" />
+
+            <Spinner
+                android:id="@+id/editOrientation_spinner"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/_30sdp"
+                android:background="@android:color/transparent" />
+
+            <TextView
+                android:id="@+id/editSize_textView"
+                style="@style/ControlEditorLabel"
+                android:text="@string/customctrl_size" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <com.matheustgp.brasillauncher.ui.view.AnimEditText
+                    android:id="@+id/editSize_editTextX"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:background="@drawable/background_edit_box"
+                    android:gravity="center"
+                    android:imeOptions="flagNoExtractUi"
+                    android:inputType="numberDecimal" />
+
+                <TextView
+                    android:id="@+id/editSize_x_textView"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:paddingHorizontal="@dimen/_4sdp"
+                    android:text="x" />
+
+                <com.matheustgp.brasillauncher.ui.view.AnimEditText
+                    android:id="@+id/editSize_editTextY"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:background="@drawable/background_edit_box"
+                    android:gravity="center"
+                    android:imeOptions="flagNoExtractUi"
+                    android:inputType="numberDecimal" />
+
+                <!-- Cadeado: com ele fechado, largura e altura (e a alça de arrastar) mantêm a proporção -->
+                <CheckBox
+                    android:id="@+id/editSize_lock"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:button="@drawable/sel_size_lock"
+                    android:paddingStart="@dimen/_6sdp"
+                    android:text=""
+                    tools:ignore="RtlSymmetry" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/editSize_lock_hint"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:alpha="0.6"
+                android:text="@string/bl_travar_proporcao_largura_e_altura_juntas"
+                android:textSize="@dimen/_9ssp" />
+
+            <!-- Posição: − e + movem aos poucos (toque longo repete); o passo muda no último botão -->
+            <TextView
+                android:id="@+id/editPos_textView"
+                style="@style/ControlEditorLabel"
+                android:text="@string/bl_position" />
+
+            <LinearLayout
+                android:id="@+id/editPos_row"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/editPos_xMinus"
+                    style="@style/ControlEditorStep"
+                    android:text="−" />
+
+                <TextView
+                    android:id="@+id/editPos_x"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:textSize="@dimen/_10ssp"
+                    tools:text="X 120" />
+
+                <TextView
+                    android:id="@+id/editPos_xPlus"
+                    style="@style/ControlEditorStep"
+                    android:text="+" />
+
+                <View
+                    android:layout_width="@dimen/_6sdp"
+                    android:layout_height="1dp" />
+
+                <TextView
+                    android:id="@+id/editPos_yMinus"
+                    style="@style/ControlEditorStep"
+                    android:text="−" />
+
+                <TextView
+                    android:id="@+id/editPos_y"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:textSize="@dimen/_10ssp"
+                    tools:text="Y 80" />
+
+                <TextView
+                    android:id="@+id/editPos_yPlus"
+                    style="@style/ControlEditorStep"
+                    android:text="+" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/editPos_step"
+                style="@style/ControlEditorChip"
+                android:layout_width="match_parent"
+                android:layout_marginTop="@dimen/_3sdp"
+                tools:text="Passo: 2 px" />
+        </LinearLayout>
+
+        <!-- MAPEAMENTO -->
+        <LinearLayout
+            android:id="@+id/card_mapping"
+            style="@style/ControlEditorCard"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/editMapping_textView"
+                style="@style/ControlEditorHeader"
+                android:text="@string/customctrl_mapping" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/mapping_1_textview"
+                    style="@style/ControlEditorKey"
+                    tools:text="HELLO" />
+
+                <TextView
+                    android:id="@+id/editMapping_plus_1"
+                    android:layout_width="wrap_content"
+                    android:layout_height="@dimen/_30sdp"
+                    android:gravity="center"
+                    android:paddingHorizontal="@dimen/_3sdp"
+                    android:text="+" />
+
+                <TextView
+                    android:id="@+id/mapping_2_textview"
+                    style="@style/ControlEditorKey"
+                    tools:text="HELLO" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_3sdp"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/mapping_3_textview"
+                    style="@style/ControlEditorKey"
+                    tools:text="HELLO" />
+
+                <TextView
+                    android:id="@+id/editMapping_plus_3"
+                    android:layout_width="wrap_content"
+                    android:layout_height="@dimen/_30sdp"
+                    android:gravity="center"
+                    android:paddingHorizontal="@dimen/_3sdp"
+                    android:text="+" />
+
+                <TextView
+                    android:id="@+id/mapping_4_textview"
+                    style="@style/ControlEditorKey"
+                    tools:text="HELLO" />
+            </LinearLayout>
+
+            <!-- Os spinners só guardam o valor (a escolha é feita pelos textos acima): 1dp e invisíveis -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:orientation="horizontal">
+
+                <Spinner
+                    android:id="@+id/editMapping_spinner_1"
+                    android:layout_width="0dp"
+                    android:layout_height="1dp"
+                    android:layout_weight="1"
+                    android:background="@android:color/transparent"
+                    android:visibility="invisible" />
+
+                <Spinner
+                    android:id="@+id/editMapping_spinner_2"
+                    android:layout_width="0dp"
+                    android:layout_height="1dp"
+                    android:layout_weight="1"
+                    android:background="@android:color/transparent"
+                    android:visibility="invisible" />
+
+                <Spinner
+                    android:id="@+id/editMapping_spinner_3"
+                    android:layout_width="0dp"
+                    android:layout_height="1dp"
+                    android:layout_weight="1"
+                    android:background="@android:color/transparent"
+                    android:visibility="invisible" />
+
+                <Spinner
+                    android:id="@+id/editMapping_spinner_4"
+                    android:layout_width="0dp"
+                    android:layout_height="1dp"
+                    android:layout_weight="1"
+                    android:background="@android:color/transparent"
+                    android:visibility="invisible" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- COMPORTAMENTO -->
+        <LinearLayout
+            android:id="@+id/card_behavior"
+            style="@style/ControlEditorCard"
+            android:orientation="vertical">
+
+            <TextView
+                style="@style/ControlEditorHeader"
+                android:tag="header"
+                android:text="@string/bl_sec_behavior" />
+
+            <Switch
+                android:id="@+id/checkboxToggle"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/_34sdp"
+                android:text="@string/customctrl_toggle"
+                tools:ignore="UseSwitchCompatOrMaterialXml" />
+
+            <Switch
+                android:id="@+id/checkboxPassThrough"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/_34sdp"
+                android:text="@string/customctrl_passthru"
+                tools:ignore="UseSwitchCompatOrMaterialXml" />
+
+            <Switch
+                android:id="@+id/checkboxSwipeable"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/_34sdp"
+                android:text="@string/customctrl_swipeable"
+                tools:ignore="UseSwitchCompatOrMaterialXml" />
+
+            <Switch
+                android:id="@+id/checkboxAutoClick"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/_34sdp"
+                android:text="@string/bl_autoclick"
+                tools:ignore="UseSwitchCompatOrMaterialXml" />
+
+            <LinearLayout
+                android:id="@+id/editAutoClick_row"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:visibility="gone">
+
+                <SeekBar
+                    android:id="@+id/editAutoClick_seekbar"
+                    android:layout_width="0dp"
+                    android:layout_height="@dimen/_30sdp"
+                    android:layout_weight="1"
+                    android:max="19" />
+
+                <TextView
+                    android:id="@+id/editAutoClick_textView"
+                    style="@style/ControlEditorLabel"
+                    android:text="10 CPS" />
+            </LinearLayout>
+
+            <Switch
+                android:id="@+id/checkboxForwardLock"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/_34sdp"
+                android:text="@string/customctrl_forward_lock"
+                tools:ignore="UseSwitchCompatOrMaterialXml" />
+
+            <Switch
+                android:id="@+id/checkboxAbsoluteFingerTracking"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/_34sdp"
+                android:text="@string/customctrl_absolute_tracking"
+                tools:ignore="UseSwitchCompatOrMaterialXml" />
+        </LinearLayout>
+
+        <!-- APARÊNCIA -->
+        <LinearLayout
+            android:id="@+id/card_appearance"
+            style="@style/ControlEditorCard"
+            android:orientation="vertical">
+
+            <TextView
+                style="@style/ControlEditorHeader"
+                android:tag="header"
+                android:text="@string/bl_sec_appearance" />
+
+            <fr.spse.extended_view.ExtendedTextView
+                android:id="@+id/editKeySkin_textView"
+                style="@style/ControlEditorRow"
+                android:text="@string/bl_estilo_da_tecla"
+                app:drawableEndIntegerScaling="true"
+                app:drawableEndSize="@dimen/_20sdp"
+                xmlns:app="http://schemas.android.com/apk/res-auto" />
+
+            <fr.spse.extended_view.ExtendedTextView
+                android:id="@+id/editBackgroundColor_textView"
+                style="@style/ControlEditorRow"
+                android:text="@string/customctrl_background_color"
+                app:drawableEndIntegerScaling="true"
+                app:drawableEndSize="@dimen/_20sdp"
+                xmlns:app="http://schemas.android.com/apk/res-auto" />
+
+            <fr.spse.extended_view.ExtendedTextView
+                android:id="@+id/editStrokeColor_textView"
+                style="@style/ControlEditorRow"
+                android:text="@string/customctrl_stroke_color"
+                app:drawableEndIntegerScaling="true"
+                app:drawableEndSize="@dimen/_20sdp"
+                xmlns:app="http://schemas.android.com/apk/res-auto" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/editStrokeWidth_textView"
+                    style="@style/ControlEditorLabel"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:text="@string/customctrl_stroke_width" />
+
+                <TextView
+                    android:id="@+id/editStrokeWidth_textView_percent"
+                    style="@style/ControlEditorLabel"
+                    android:text="100%" />
+            </LinearLayout>
+
+            <SeekBar
+                android:id="@+id/editStrokeWidth_seekbar"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/_30sdp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/editCornerRadius_textView"
+                    style="@style/ControlEditorLabel"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:text="@string/customctrl_corner_radius" />
+
+                <TextView
+                    android:id="@+id/editCornerRadius_textView_percent"
+                    style="@style/ControlEditorLabel"
+                    android:text="100%" />
+            </LinearLayout>
+
+            <SeekBar
+                android:id="@+id/editCornerRadius_seekbar"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/_30sdp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/editButtonOpacity_textView"
+                    style="@style/ControlEditorLabel"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:text="@string/customctrl_button_opacity" />
+
+                <TextView
+                    android:id="@+id/editButtonOpacity_textView_percent"
+                    style="@style/ControlEditorLabel"
+                    android:text="100%" />
+            </LinearLayout>
+
+            <SeekBar
+                android:id="@+id/editButtonOpacity_seekbar"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/_30sdp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_4sdp"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/editCopyStyle_textView"
+                    style="@style/ControlEditorChip"
+                    android:text="@string/bl_copy_style" />
+
+                <TextView
+                    android:id="@+id/editPasteStyle_textView"
+                    style="@style/ControlEditorChip"
+                    android:layout_marginStart="@dimen/_4sdp"
+                    android:text="@string/bl_paste_style" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- VISIBILIDADE -->
+        <LinearLayout
+            android:id="@+id/card_visibility"
+            style="@style/ControlEditorCard"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/visibility_textview"
+                style="@style/ControlEditorHeader"
+                android:text="@string/controls_visibility" />
+
+            <CheckBox
+                android:id="@+id/visibility_game_checkbox"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/controls_in_game" />
+
+            <CheckBox
+                android:id="@+id/visibility_menu_checkbox"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/controls_in_menu" />
+        </LinearLayout>
+    </LinearLayout>
+
+</com.kdt.DefocusableScrollView>

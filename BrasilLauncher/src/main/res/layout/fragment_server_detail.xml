@@ -1,0 +1,421 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <!-- Banner grande com ícone e nome por cima -->
+            <FrameLayout
+                android:id="@+id/detail_banner_box"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/_150sdp"
+                android:background="@drawable/bg_banner_placeholder">
+
+                <ImageView
+                    android:id="@+id/detail_banner"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:contentDescription="@null"
+                    android:scaleType="centerCrop" />
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="@drawable/bg_banner_fade" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="bottom"
+                    android:gravity="bottom"
+                    android:orientation="horizontal"
+                    android:paddingStart="@dimen/_14sdp"
+                    android:paddingEnd="@dimen/_14sdp"
+                    android:paddingBottom="@dimen/_10sdp">
+
+                    <ImageView
+                        android:id="@+id/detail_icon"
+                        android:layout_width="@dimen/_64sdp"
+                        android:layout_height="@dimen/_64sdp"
+                        android:background="@drawable/bg_server_icon"
+                        android:contentDescription="@null"
+                        android:padding="@dimen/_3sdp"
+                        android:scaleType="centerCrop" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/_12sdp"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:id="@+id/detail_name"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:ellipsize="end"
+                                android:maxLines="1"
+                                android:shadowColor="#000000"
+                                android:shadowRadius="6"
+                                android:textColor="#FFFFFF"
+                                android:textSize="@dimen/_18ssp"
+                                android:textStyle="bold"
+                                tools:text="Akuma Network" />
+
+                            <ImageView
+                                android:id="@+id/detail_verified"
+                                android:layout_width="@dimen/_16sdp"
+                                android:layout_height="@dimen/_16sdp"
+                                android:layout_marginStart="@dimen/_6sdp"
+                                android:contentDescription="@string/bl_verificado"
+                                android:src="@drawable/ic_verified"
+                                tools:ignore="HardcodedText" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/_3sdp"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:id="@+id/detail_status"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:background="@drawable/bg_pill_accent"
+                                android:paddingHorizontal="@dimen/_8sdp"
+                                android:paddingVertical="@dimen/_2sdp"
+                                android:textColor="@color/accent_primary"
+                                android:textSize="@dimen/_9ssp"
+                                android:textStyle="bold"
+                                tools:text="● Online" />
+
+                            <TextView
+                                android:id="@+id/detail_address"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="@dimen/_8sdp"
+                                android:background="?attr/selectableItemBackground"
+                                android:clickable="true"
+                                android:ellipsize="end"
+                                android:focusable="true"
+                                android:maxLines="1"
+                                android:shadowColor="#000000"
+                                android:shadowRadius="4"
+                                android:textColor="#E6FFFFFF"
+                                android:textSize="@dimen/_10ssp"
+                                tools:text="mc.akumamc.net" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </LinearLayout>
+            </FrameLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="@dimen/_14sdp">
+
+                <!-- Números principais -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <LinearLayout
+                        android:id="@+id/card_ping"
+                        style="@style/ServerStatCard"
+                        android:clickable="true"
+                        android:focusable="true">
+
+                        <TextView
+                            style="@style/ServerStatLabel"
+                            android:text="@string/bl_ping"
+                            tools:ignore="HardcodedText" />
+
+                        <TextView
+                            android:id="@+id/value_ping"
+                            style="@style/ServerStatValue"
+                            tools:text="42 ms" />
+
+                        <TextView
+                            android:id="@+id/hint_ping"
+                            style="@style/ServerStatHint"
+                            tools:text="Toque para medir de novo" />
+                    </LinearLayout>
+
+                    <LinearLayout style="@style/ServerStatCard">
+
+                        <TextView
+                            style="@style/ServerStatLabel"
+                            android:text="@string/bl_jogadores"
+                            tools:ignore="HardcodedText" />
+
+                        <TextView
+                            android:id="@+id/value_players"
+                            style="@style/ServerStatValue"
+                            tools:text="69.530" />
+
+                        <TextView
+                            android:id="@+id/hint_players"
+                            style="@style/ServerStatHint"
+                            tools:text="de 1.519.500" />
+                    </LinearLayout>
+
+                    <LinearLayout style="@style/ServerStatCard">
+
+                        <TextView
+                            style="@style/ServerStatLabel"
+                            android:text="@string/bl_versao"
+                            tools:ignore="HardcodedText" />
+
+                        <TextView
+                            android:id="@+id/value_version"
+                            style="@style/ServerStatValue"
+                            tools:text="26.3" />
+
+                        <TextView
+                            android:id="@+id/hint_version"
+                            style="@style/ServerStatHint"
+                            tools:text="Java" />
+                    </LinearLayout>
+
+                    <LinearLayout style="@style/ServerStatCard">
+
+                        <TextView
+                            style="@style/ServerStatLabel"
+                            android:text="@string/bl_votos_no_mes"
+                            tools:ignore="HardcodedText" />
+
+                        <TextView
+                            android:id="@+id/value_votes"
+                            style="@style/ServerStatValue"
+                            tools:text="0" />
+
+                        <TextView
+                            android:id="@+id/hint_votes"
+                            style="@style/ServerStatHint"
+                            tools:text="0 no total" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_6sdp"
+                    android:orientation="horizontal">
+
+                    <LinearLayout style="@style/ServerStatCard">
+
+                        <TextView
+                            style="@style/ServerStatLabel"
+                            android:text="@string/bl_avaliacao"
+                            tools:ignore="HardcodedText" />
+
+                        <TextView
+                            android:id="@+id/value_rating"
+                            style="@style/ServerStatValue"
+                            tools:text="4,5 ★" />
+
+                        <TextView
+                            android:id="@+id/hint_rating"
+                            style="@style/ServerStatHint"
+                            tools:text="12 avaliações" />
+                    </LinearLayout>
+
+                    <LinearLayout style="@style/ServerStatCard">
+
+                        <TextView
+                            style="@style/ServerStatLabel"
+                            android:text="@string/bl_criado_em"
+                            tools:ignore="HardcodedText" />
+
+                        <TextView
+                            android:id="@+id/value_created"
+                            style="@style/ServerStatValue"
+                            tools:text="01/09/2026" />
+
+                        <TextView
+                            android:id="@+id/hint_created"
+                            style="@style/ServerStatHint"
+                            tools:text="há 62 dias" />
+                    </LinearLayout>
+
+                    <LinearLayout style="@style/ServerStatCard">
+
+                        <TextView
+                            style="@style/ServerStatLabel"
+                            android:text="@string/bl_verificacao"
+                            tools:ignore="HardcodedText" />
+
+                        <TextView
+                            android:id="@+id/value_verified"
+                            style="@style/ServerStatValue"
+                            android:drawablePadding="@dimen/_4sdp"
+                            tools:text="Verificado" />
+
+                        <TextView
+                            android:id="@+id/hint_verified"
+                            style="@style/ServerStatHint"
+                            tools:text="pelo minecraftserve.rs" />
+                    </LinearLayout>
+
+                    <LinearLayout style="@style/ServerStatCard">
+
+                        <TextView
+                            style="@style/ServerStatLabel"
+                            android:text="@string/bl_edicao"
+                            tools:ignore="HardcodedText" />
+
+                        <TextView
+                            android:id="@+id/value_edition"
+                            style="@style/ServerStatValue"
+                            tools:text="Java" />
+
+                        <TextView
+                            android:id="@+id/hint_edition"
+                            style="@style/ServerStatHint"
+                            tools:text="porta 25565" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- Sobre -->
+                <TextView
+                    android:id="@+id/detail_about_title"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_12sdp"
+                    android:text="@string/bl_sobre_o_servidor"
+                    android:textColor="@color/accent_primary"
+                    android:textSize="@dimen/_11ssp"
+                    android:textStyle="bold"
+                    tools:ignore="HardcodedText" />
+
+                <TextView
+                    android:id="@+id/detail_tagline"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_4sdp"
+                    android:alpha="0.9"
+                    android:lineSpacingMultiplier="1.1"
+                    android:textIsSelectable="true"
+                    android:textSize="@dimen/_10ssp"
+                    tools:text="Akuma is the #1 Minecraft Server." />
+
+                <TextView
+                    android:id="@+id/detail_motd"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_4sdp"
+                    android:alpha="0.6"
+                    android:fontFamily="monospace"
+                    android:textSize="@dimen/_9ssp"
+                    tools:text="MOTD: 1.8-26.3" />
+
+                <HorizontalScrollView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_6sdp"
+                    android:scrollbars="none">
+
+                    <LinearLayout
+                        android:id="@+id/detail_tags"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal" />
+                </HorizontalScrollView>
+
+                <!-- Imagens -->
+                <TextView
+                    android:id="@+id/detail_images_title"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_12sdp"
+                    android:text="@string/bl_imagens"
+                    android:textColor="@color/accent_primary"
+                    android:textSize="@dimen/_11ssp"
+                    android:textStyle="bold"
+                    tools:ignore="HardcodedText" />
+
+                <HorizontalScrollView
+                    android:id="@+id/detail_images_scroll"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_4sdp"
+                    android:scrollbars="none">
+
+                    <LinearLayout
+                        android:id="@+id/detail_images"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal" />
+                </HorizontalScrollView>
+
+                <!-- Ações -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_14sdp"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/action_copy"
+                        style="@style/ServerAction"
+                        android:background="@drawable/bg_button_accent"
+                        android:drawableStart="@drawable/ic_copy"
+                        android:drawableTint="#FFFFFF"
+                        android:text="@string/bl_copiar_endereco"
+                        android:textColor="#FFFFFF"
+                        tools:ignore="HardcodedText" />
+
+                    <TextView
+                        android:id="@+id/action_send"
+                        style="@style/ServerAction"
+                        android:layout_marginStart="@dimen/_8sdp"
+                        android:background="@drawable/bg_button_accent"
+                        android:text="@string/bl_enviar_para_instancia"
+                        android:textColor="#FFFFFF"
+                        tools:ignore="HardcodedText" />
+
+                    <TextView
+                        android:id="@+id/action_site"
+                        style="@style/ServerAction"
+                        android:layout_marginStart="@dimen/_8sdp"
+                        android:background="@drawable/bg_button_neutral"
+                        android:text="@string/bl_abrir_no_site"
+                        tools:ignore="HardcodedText" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- Voltar -->
+    <ImageView
+        android:id="@+id/detail_back"
+        android:layout_width="@dimen/_30sdp"
+        android:layout_height="@dimen/_30sdp"
+        android:layout_margin="@dimen/_10sdp"
+        android:background="@drawable/bg_back_circle"
+        android:contentDescription="@string/bl_voltar"
+        android:padding="@dimen/_7sdp"
+        android:src="@drawable/ic_arrow_back"
+        tools:ignore="HardcodedText" />
+</FrameLayout>

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- O desenho de verdade vem do tema: bg_button_neutral_modern no visual padrão, bg_button_neutral_classic no Clássico (ThemeManager) -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android" android:paddingMode="stack">
+    <item android:drawable="?attr/themeButtonNeutralBg" />
+</layer-list>

@@ -1,0 +1,240 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F20C0B10"
+    android:clipToPadding="false">
+
+    <!-- Cabeçalho -->
+    <View
+        android:id="@+id/top_log_view"
+        android:layout_width="0dp"
+        android:layout_height="@dimen/_44sdp"
+        android:background="#191820"
+        android:clickable="true"
+        android:focusable="true"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- Indicador: verde com o log correndo, âmbar pausado, cinza com a saída desligada -->
+    <View
+        android:id="@+id/log_status_indicator"
+        android:layout_width="@dimen/_8sdp"
+        android:layout_height="@dimen/_8sdp"
+        android:layout_marginStart="@dimen/_14sdp"
+        android:background="@drawable/bg_log_dot"
+        android:backgroundTint="#26EB26"
+        app:layout_constraintBottom_toBottomOf="@id/top_log_view"
+        app:layout_constraintStart_toStartOf="@id/top_log_view"
+        app:layout_constraintTop_toTopOf="@id/top_log_view" />
+
+    <LinearLayout
+        android:id="@+id/log_title_box"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/_9sdp"
+        android:orientation="vertical"
+        app:layout_constraintBottom_toBottomOf="@id/top_log_view"
+        app:layout_constraintStart_toEndOf="@id/log_status_indicator"
+        app:layout_constraintTop_toTopOf="@id/top_log_view">
+
+        <TextView
+            android:id="@+id/log_title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="monospace"
+            android:letterSpacing="0.04"
+            android:maxLines="1"
+            android:text="@string/log_view_label_log_output"
+            android:textColor="#F1F0F7"
+            android:textSize="@dimen/_10ssp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/log_count"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="monospace"
+            android:maxLines="1"
+            android:textColor="#8E8AA0"
+            android:textSize="@dimen/_8ssp" />
+    </LinearLayout>
+
+    <!-- Ações -->
+    <LinearLayout
+        android:id="@+id/log_actions"
+        android:layout_width="wrap_content"
+        android:layout_height="0dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        app:layout_constraintBottom_toBottomOf="@id/top_log_view"
+        app:layout_constraintEnd_toEndOf="@id/top_log_view"
+        app:layout_constraintTop_toTopOf="@id/top_log_view">
+
+        <TextView
+            android:id="@+id/log_btn_pause"
+            style="@style/LogButton"
+            android:text="@string/bl_log_pause" />
+
+        <TextView
+            android:id="@+id/log_btn_copy"
+            style="@style/LogButton"
+            android:text="@string/bl_log_copy" />
+
+        <TextView
+            android:id="@+id/log_btn_clear"
+            style="@style/LogButton"
+            android:text="@string/bl_log_clear" />
+
+        <ToggleButton
+            android:id="@+id/toggle_log"
+            style="@style/LogButton"
+            android:background="@drawable/bg_toggle_button"
+            android:stateListAnimator="@null"
+            android:textAllCaps="false"
+            android:textOff="@string/log_view_button_output_off"
+            android:textOn="@string/log_view_button_output_on" />
+
+        <ImageButton
+            android:id="@+id/cancel"
+            android:layout_width="@dimen/_30sdp"
+            android:layout_height="@dimen/_30sdp"
+            android:layout_marginHorizontal="@dimen/_6sdp"
+            android:background="@drawable/background_card"
+            android:contentDescription="@string/generic_close"
+            android:padding="@dimen/_8sdp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_close"
+            android:stateListAnimator="@null"
+            app:tint="#D1A7B0" />
+    </LinearLayout>
+
+    <!-- Barra de busca e filtros -->
+    <LinearLayout
+        android:id="@+id/log_toolbar"
+        android:layout_width="0dp"
+        android:layout_height="@dimen/_38sdp"
+        android:background="#14131A"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="@dimen/_10sdp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/top_log_view">
+
+        <EditText
+            android:id="@+id/log_search"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/_28sdp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_log_btn"
+            android:hint="@string/bl_log_search_hint"
+            android:imeOptions="actionDone|flagNoExtractUi"
+            android:importantForAutofill="no"
+            android:inputType="text"
+            android:maxLines="1"
+            android:paddingHorizontal="@dimen/_10sdp"
+            android:singleLine="true"
+            android:textColor="#F1F0F7"
+            android:textColorHint="#7C7990"
+            android:textSize="@dimen/_9ssp" />
+
+        <TextView
+            android:id="@+id/log_chip_all"
+            style="@style/LogChip"
+            android:text="@string/bl_log_all" />
+
+        <TextView
+            android:id="@+id/log_chip_info"
+            style="@style/LogChip"
+            android:text="@string/bl_log_info" />
+
+        <TextView
+            android:id="@+id/log_chip_warn"
+            style="@style/LogChip"
+            android:text="@string/bl_log_warn" />
+
+        <TextView
+            android:id="@+id/log_chip_error"
+            style="@style/LogChip"
+            android:text="@string/bl_log_error" />
+
+        <TextView
+            android:id="@+id/log_btn_last_error"
+            style="@style/LogButton"
+            android:text="@string/bl_log_last_error" />
+
+        <TextView
+            android:id="@+id/log_btn_size_down"
+            style="@style/LogButton"
+            android:minWidth="@dimen/_26sdp"
+            android:text="A−" />
+
+        <TextView
+            android:id="@+id/log_btn_size_up"
+            style="@style/LogButton"
+            android:minWidth="@dimen/_26sdp"
+            android:text="A+" />
+    </LinearLayout>
+
+    <View
+        android:id="@+id/log_header_divider"
+        android:layout_width="0dp"
+        android:layout_height="1dp"
+        android:background="#30283E"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/log_toolbar" />
+
+    <!-- Lista de linhas: só as visíveis são desenhadas (o TextView único antigo refazia o layout do log inteiro a cada linha) -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/log_list"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:background="#880D0D11"
+        android:clipToPadding="false"
+        android:overScrollMode="never"
+        android:paddingHorizontal="@dimen/_10sdp"
+        android:paddingVertical="@dimen/_6sdp"
+        android:scrollbars="vertical"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/log_header_divider" />
+
+    <TextView
+        android:id="@+id/log_empty"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:fontFamily="monospace"
+        android:text="@string/bl_log_empty"
+        android:textColor="#6C697C"
+        android:textSize="@dimen/_10ssp"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="@id/log_list"
+        app:layout_constraintEnd_toEndOf="@id/log_list"
+        app:layout_constraintStart_toStartOf="@id/log_list"
+        app:layout_constraintTop_toTopOf="@id/log_list" />
+
+    <!-- Aparece quando há linhas novas fora da tela (ou o log está pausado) -->
+    <TextView
+        android:id="@+id/log_new_pill"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="@dimen/_14sdp"
+        android:background="@drawable/bg_log_pill"
+        android:elevation="@dimen/_4sdp"
+        android:fontFamily="sans-serif-medium"
+        android:paddingHorizontal="@dimen/_14sdp"
+        android:paddingVertical="@dimen/_6sdp"
+        android:textColor="#0B0B10"
+        android:textSize="@dimen/_9ssp"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="@id/log_list"
+        app:layout_constraintEnd_toEndOf="@id/log_list"
+        app:layout_constraintStart_toStartOf="@id/log_list" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

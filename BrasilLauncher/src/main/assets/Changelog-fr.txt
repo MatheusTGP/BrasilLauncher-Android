@@ -1,0 +1,72 @@
+# Journal des modifications de BrasilLauncher (français). Même format que Changelog.txt (le fichier maître, en portugais).
+
+versao: 1.0.0
+data: 4 novembre 2026
+titulo: BrasilLauncher 1.0.0
+
+[NOUVEAU]
+- Jouer avec des amis (LAN) : « À proximité » (même Wi-Fi) et « À distance » (par code ou adresse), sans avoir à ouvrir de ports.
+- Modpacks : installez des packs depuis Modrinth et CurseForge, ou importez un fichier .mrpack / .zip, et le launcher crée l'instance prête à jouer (mods, paramètres et chargeur).
+- Serveurs : liste de serveurs avec recherche et filtres, ping, bannière, IP copiable et bouton « Envoyer vers une instance » qui ajoute le serveur au jeu.
+- Moteur de rendu Kopper Zink.
+- Résolution personnalisée (expérimental), avec des raccourcis 4:3, 3:4 et grand écran.
+- Mode économie : le jeu chauffe moins et consomme moins de batterie (limite la résolution, les FPS et la distance d'affichage).
+- Onglet Performances dans l'instance (Faible, Moyenne et Élevée) avec des réglages OptiFine.
+- Raccourci sur l'écran d'accueil d'Android pour ouvrir directement une instance, avec son icône.
+- Exécuter un .jar : ouvrez des installateurs (OptiFine, Forge, Fabric...) directement depuis votre téléphone.
+- Boutons de clavier de style Bedrock dans les commandes, avec un cadenas pour verrouiller la taille, et une disposition « Bedrock » prête à l'emploi.
+- Style de bouton « Bedrock » dessiné uniquement en XML (sans image) : bouton biseauté avec effet d'appui et icônes (attaque, saut, accroupi, sprint…), dans un nouvel onglet du sélecteur de style à côté des touches PNG.
+- Éditeur de contrôles remanié : popup redessiné en sections, édition multiple (appui long pour sélectionner plusieurs boutons et changer taille et opacité, aligner, répartir, uniformiser la taille ou supprimer, et les déplacer ensemble) et copier/coller le style d'un bouton.
+- Éditeur de contrôles : annuler et rétablir (boutons ↶ ↷ ou Ctrl+Z / Ctrl+Y) et déplacement précis avec − et + (pas de 1 à 25 px ; aussi pour plusieurs boutons sélectionnés).
+- L'ancien Forge (Minecraft 1.0 à 1.6) s'installe et s'ouvre désormais, comme Forge 1.2.5.
+- Lorsque vous téléchargez un mod qui a besoin d'autres mods (dépendances), le launcher demande s'il peut aussi les télécharger.
+- Rechercher un skin (onglet Comptes) : cherchez le skin de n'importe quel joueur par son nom, voyez-le de face et de dos, téléchargez le PNG ou utilisez-le sur votre compte hors ligne.
+- Notification à la fin du téléchargement d'une version (Paramètres › Autorisations, à côté du microphone).
+- 13 couleurs de thème à choisir dans les paramètres.
+- Nouveau thème Noir et blanc (AMOLED) : fond noir pur avec accent blanc, qui économise la batterie sur les écrans AMOLED (Paramètres › Général › Couleur d'accent).
+- Commandes rapides dans le menu du jeu : des boutons qui envoient au chat des commandes comme /gamemode, /time et /weather, déjà écrites pour votre version de Minecraft (la syntaxe change selon les versions), et vous pouvez aussi enregistrer vos propres commandes.
+- Nouvel onglet « Spéciales » dans la liste des versions, avec les éditions blague de Mojang (Potato, Craftmine, Infinite...).
+- Nouvel écran « Instances » dans le menu latéral : vos versions installées quittent la liste des versions pour avoir leur propre écran.
+- Les skins fonctionnent aussi pour les comptes hors ligne dans les mondes LAN et sur les serveurs sans vérification.
+- Le contrôle tactile Horizon est désormais celui par défaut, avec un joystick stable (sans tremblement) et une course plus ferme.
+- Galerie de capes : choisissez une cape pour le compte hors ligne et elle apparaît en jeu.
+- Nouvel écran de démarrage et nouvel écran d'installation des composants, dans le style du jeu.
+- Avis illustrés sur les écrans vides : comptes (tête de Steve), instances (un bloc) et échec de connexion (barres de signal).
+- NeoForge 26.x s'installe de nouveau ; les loaders en échec affichent un "!" pour réessayer.
+- Accueil : salutation plus grande et ligne "Dernière partie".
+- Le logo du launcher sur le bouton du menu, et le nom dans la police de Minecraft quand le menu s'ouvre.
+
+[AMÉLIORATIONS]
+- Téléchargements bien plus fiables : nouvelles tentatives automatiques, reprise là où ils se sont arrêtés, attente quand Internet coupe et vérification des fichiers.
+- Barre de progression indiquant le pourcentage réel du téléchargement.
+- Message de réussite lorsqu'une version a fini de se télécharger.
+- Pavé tactile et gestes plus précis : le défilement ne dépasse plus la cible, un court glissement ne devient plus un clic au relâchement, et le début d'un défilement à deux doigts ne clique plus par erreur.
+- Écrans d'erreur avec le message complet et une option de copie.
+- Véritable écran de chargement du jeu : il disparaît quand le jeu a fini de charger, au lieu d'un délai fixe.
+- Nouveau menu en jeu et nouvelle fenêtre contextuelle, plus jolis.
+- Écran « Dossier du jeu » redessiné.
+- Accueil redessiné : logo BrasilLauncher, marque centrée et menu latéral centré.
+- Paramètres réorganisés, avec la section Autorisations (microphone avec test et notifications).
+- Les versions interrompues en plein téléchargement n'apparaissent plus comme installées.
+- Lien pour soutenir le projet (buymeacoffee.com/matheustgp).
+- Le launcher est désormais traduit en anglais, arabe, allemand, français, russe, vietnamien et chinois, en plus du portugais.
+- Prêt dès le premier lancement : thème Classique, LAN désactivé, contrôle Horizon, curseurs et dispositions de contrôle créés au démarrage.
+- Moteur Auto : Krypton jusqu'à la 1.12.2 et MobileGlues à partir de la 1.13.
+- Le VSync de Vulkan Zink est activé par défaut (la limite de 60 FPS disparaît quand le VSync est coupé en jeu).
+- Boîtes de dialogue redessinées, avec des cadres sombres ; la fenêtre du compte hors ligne peut être déplacée.
+- Le code propre du launcher est obfusqué dans la version release.
+- Anciens moteurs retirés (Vulkan Zink et Kopper Zink Legacy) ainsi que MobileGlues Light : l'application est plus légère.
+
+[CORRECTIONS]
+- Forge 1.2.5 et les autres anciens Forge ne s'ouvraient pas faute d'installateur, puis s'ouvraient en vanilla ; ils s'ouvrent maintenant avec le vrai Forge.
+- Le son des anciennes versions (1.5.2 et antérieures), qui restait muet.
+- Minecraft 1.6 à 1.7.2 se fermait à l'ouverture (panne du pilote graphique) ; ils s'ouvrent maintenant.
+- Clavier et collage fonctionnels dans les boîtes de dialogue LAN ; corrections de « Session invalide » et de la déconnexion juste après l'entrée.
+- Écran de chargement infini sur les versions qui utilisent Vulkan.
+- Image de l'instance dans le raccourci, y compris avec un fond transparent.
+- Les filtres de catégorie de l'écran Serveurs (Pvp, Skyblock...) ne changeaient pas la liste.
+- La cape du compte hors ligne n'apparaissait pas en jeu.
+- Les curseurs et dispositions de contrôle prêts à l'emploi n'apparaissaient pas en jeu au premier lancement.
+
+[AUTRES]
+- Préparation de l'architecture pour les versions futures.

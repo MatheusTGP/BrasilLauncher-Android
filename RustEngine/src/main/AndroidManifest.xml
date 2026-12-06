@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- RustEngine: o Minecraft em Rust (Starling/Horizon) rodando dentro do BrasilLauncher, sem o APK externo.
+     Adaptado de packaging/android/AndroidManifest.xml do Starling (MIT). Diferenças:
+       - o jogo roda no processo ":rustengine": o Starling encerra o processo junto com a Activity, e isso não pode derrubar o launcher;
+       - sem intent-filters (.zip/.starling/.hmod) nem activity-alias de MAIN/LAUNCHER: quem abre o motor é RustEngine.launch();
+       - os serviços e providers usam ${applicationId}, que é o do launcher. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE" tools:ignore="ScopedStorage" />
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="29" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+
+    <!-- Obrigatório no Starling; "false" aqui para o launcher continuar instalável em aparelhos sem Vulkan
+         (só o motor Rust fica indisponível neles: veja RustEngine.isSupported). -->
+    <uses-feature android:name="android.hardware.vulkan.version" android:version="0x400003" android:required="false" />
+    <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
+
+    <application>
+        <!-- Porta de entrada: confere se a última partida travou, abre o diagnóstico ou segue para o jogo. -->
+        <activity
+            android:name="io.github.juanluci.starling.LauncherActivity"
+            android:exported="false"
+            android:process=":rustengine_launcher"
+            android:taskAffinity="${applicationId}.rustengine.launcher"
+            android:excludeFromRecents="true"
+            android:noHistory="true"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+
+        <activity
+            android:name="io.github.juanluci.starling.GameActivity"
+            android:exported="false"
+            android:process=":rustengine"
+            android:taskAffinity="${applicationId}.rustengine"
+            android:launchMode="singleTask"
+            android:screenOrientation="sensorLandscape"
+            android:resizeableActivity="false"
+            android:theme="@style/Starling.Game"
+            android:configChanges="mcc|mnc|locale|touchscreen|keyboard|keyboardHidden|navigation|screenLayout|fontScale|uiMode|orientation|density|screenSize|smallestScreenSize|layoutDirection|colorMode|fontWeightAdjustment|grammaticalGender">
+            <meta-data android:name="android.app.lib_name" android:value="horizon_android" />
+            <meta-data android:name="android.app.func_name" android:value="starling_on_create" />
+        </activity>
+
+        <!-- Motor próprio em Rust (engine/): Minecraft 1.0 e, no futuro, outras versões. Processo separado do Starling. -->
+        <activity
+            android:name="com.matheustgp.rustengine.McRustActivity"
+            android:exported="false"
+            android:process=":mcrust"
+            android:taskAffinity="${applicationId}.mcrust"
+            android:launchMode="singleTask"
+            android:screenOrientation="sensorLandscape"
+            android:theme="@style/Starling.Game"
+            android:configChanges="orientation|keyboardHidden|keyboard|screenSize|smallestScreenSize|screenLayout|uiMode|density|navigation|touchscreen">
+            <meta-data android:name="android.app.lib_name" android:value="mcrust" />
+        </activity>
+
+        <activity
+            android:name="io.github.juanluci.starling.DiagnosticsActivity"
+            android:exported="false"
+            android:process=":rustengine_diagnostics"
+            android:theme="@style/Starling.Game"
+            android:hardwareAccelerated="false" />
+
+        <service
+            android:name="io.github.juanluci.starling.WorkService"
+            android:exported="false"
+            android:process=":rustengine"
+            android:foregroundServiceType="dataSync" />
+
+        <provider
+            android:name="io.github.juanluci.starling.UpdateProvider"
+            android:authorities="${applicationId}.updates"
+            android:exported="false"
+            android:process=":rustengine"
+            android:grantUriPermissions="true" />
+
+        <provider
+            android:name="io.github.juanluci.starling.GameFolderProvider"
+            android:authorities="${applicationId}.documents"
+            android:exported="true"
+            android:process=":rustengine_documents"
+            android:grantUriPermissions="true"
+            android:permission="android.permission.MANAGE_DOCUMENTS">
+            <intent-filter>
+                <action android:name="android.content.action.DOCUMENTS_PROVIDER" />
+            </intent-filter>
+        </provider>
+    </application>
+</manifest>

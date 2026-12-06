@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Uma pasta do jogo na lista do diálogo "Pasta do jogo": toque usa a pasta; o ⋮ renomeia ou tira da lista. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginVertical="@dimen/_2sdp"
+    android:background="@drawable/bg_selectable_card"
+    android:clickable="true"
+    android:focusable="true"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingVertical="@dimen/_6sdp"
+    android:paddingStart="@dimen/_8sdp"
+    android:paddingEnd="@dimen/_2sdp">
+
+    <ImageView
+        android:id="@+id/gdf_icon"
+        android:layout_width="@dimen/_16sdp"
+        android:layout_height="@dimen/_16sdp"
+        android:contentDescription="@null"
+        android:src="@drawable/ic_folder"
+        app:tint="@color/accent_primary" />
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/_8sdp"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/gdf_title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textSize="@dimen/_10ssp"
+            android:textStyle="bold"
+            tools:text="Modpacks" />
+
+        <TextView
+            android:id="@+id/gdf_path"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:alpha="0.65"
+            android:ellipsize="middle"
+            android:fontFamily="monospace"
+            android:maxLines="1"
+            android:textSize="@dimen/_8ssp"
+            tools:text="/storage/emulated/0/Minecraft/Modpacks/.minecraft" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/gdf_current"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/_6sdp"
+        android:background="@drawable/bg_pill_accent"
+        android:paddingHorizontal="@dimen/_6sdp"
+        android:paddingVertical="@dimen/_1sdp"
+        android:text="@string/bl_em_uso"
+        android:textSize="@dimen/_7ssp"
+        android:textStyle="bold"
+        android:visibility="gone"
+        tools:visibility="visible" />
+
+    <ImageView
+        android:id="@+id/gdf_menu"
+        android:layout_width="@dimen/_26sdp"
+        android:layout_height="@dimen/_26sdp"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="@string/bl_opcoes_da_pasta"
+        android:padding="@dimen/_5sdp"
+        android:src="@drawable/ic_more"
+        app:tint="@color/black_or_white" />
+</LinearLayout>

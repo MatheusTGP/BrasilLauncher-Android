@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- O desenho de verdade vem do tema: bg_home_glass_modern no visual padrão, bg_home_glass_classic no Clássico (ThemeManager) -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android" android:paddingMode="stack">
+    <item android:drawable="?attr/themeGlassBg" />
+</layer-list>

@@ -1,0 +1,228 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@android:color/transparent">
+
+    <!-- Cabeçalho -->
+    <LinearLayout
+        android:id="@+id/mods_header"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/_14sdp"
+        android:layout_marginTop="@dimen/_10sdp"
+        android:layout_marginEnd="@dimen/_14sdp"
+        android:orientation="vertical"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/bl_mods"
+            android:textSize="@dimen/_16ssp"
+            android:textStyle="bold"
+            tools:ignore="HardcodedText" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_1sdp"
+            android:alpha="0.65"
+            android:text="@string/bl_baixe_mods_texturas_e_shaders_direto"
+            android:textSize="@dimen/_9ssp"
+            tools:ignore="HardcodedText" />
+    </LinearLayout>
+
+    <!-- Plataforma e tipo de conteúdo -->
+    <LinearLayout
+        android:id="@+id/mods_tabs_row"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/_14sdp"
+        android:layout_marginTop="@dimen/_8sdp"
+        android:layout_marginEnd="@dimen/_14sdp"
+        android:orientation="horizontal"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/mods_header">
+
+        <com.google.android.material.tabs.TabLayout
+            android:id="@+id/mods_platform_tab"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="2"
+            android:background="@drawable/background_tab_bar"
+            android:padding="@dimen/_3sdp"
+            app:tabGravity="fill"
+            app:tabIndicatorColor="@color/accent_primary"
+            app:tabIndicatorHeight="@dimen/_2sdp"
+            app:tabMode="fixed"
+            app:tabRippleColor="@android:color/transparent"
+            app:tabSelectedTextColor="@color/accent_primary"
+            app:tabTextAppearance="@style/TextAppearance.Brasil.Tab"
+            app:tabTextColor="@color/primary_text" />
+
+        <com.google.android.material.tabs.TabLayout
+            android:id="@+id/mods_kind_tab"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_8sdp"
+            android:layout_weight="3"
+            android:background="@drawable/background_tab_bar"
+            android:padding="@dimen/_3sdp"
+            app:tabGravity="fill"
+            app:tabIndicatorColor="@color/accent_primary"
+            app:tabIndicatorHeight="@dimen/_2sdp"
+            app:tabMode="fixed"
+            app:tabRippleColor="@android:color/transparent"
+            app:tabSelectedTextColor="@color/accent_primary"
+            app:tabTextAppearance="@style/TextAppearance.Brasil.Tab"
+            app:tabTextColor="@color/primary_text" />
+    </LinearLayout>
+
+    <!-- Filtros: instância, loader e ordenação -->
+    <LinearLayout
+        android:id="@+id/mods_filters_row"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/_14sdp"
+        android:layout_marginTop="@dimen/_8sdp"
+        android:layout_marginEnd="@dimen/_14sdp"
+        android:orientation="horizontal"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/mods_tabs_row">
+
+        <TextView
+            android:id="@+id/mods_instance"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/_30sdp"
+            android:layout_weight="3"
+            android:background="@drawable/bg_button_neutral"
+            android:drawableEnd="@drawable/ic_expand_more"
+            android:ellipsize="end"
+            android:gravity="center_vertical"
+            android:maxLines="1"
+            android:paddingHorizontal="@dimen/_10sdp"
+            android:textSize="@dimen/_10ssp"
+            tools:text="Instância: 1.21.1 Fabric" />
+
+        <TextView
+            android:id="@+id/mods_loader"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/_30sdp"
+            android:layout_marginStart="@dimen/_8sdp"
+            android:layout_weight="2"
+            android:background="@drawable/bg_button_neutral"
+            android:drawableEnd="@drawable/ic_expand_more"
+            android:ellipsize="end"
+            android:gravity="center_vertical"
+            android:maxLines="1"
+            android:paddingHorizontal="@dimen/_10sdp"
+            android:textSize="@dimen/_10ssp"
+            tools:text="Loader: Fabric" />
+
+        <TextView
+            android:id="@+id/mods_sort"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/_30sdp"
+            android:layout_marginStart="@dimen/_8sdp"
+            android:layout_weight="2"
+            android:background="@drawable/bg_button_neutral"
+            android:drawableEnd="@drawable/ic_expand_more"
+            android:ellipsize="end"
+            android:gravity="center_vertical"
+            android:maxLines="1"
+            android:paddingHorizontal="@dimen/_10sdp"
+            android:textSize="@dimen/_10ssp"
+            tools:text="Mais baixados" />
+    </LinearLayout>
+
+    <!-- Pesquisa -->
+    <EditText
+        android:id="@+id/mods_search"
+        android:layout_width="0dp"
+        android:layout_height="@dimen/_34sdp"
+        android:layout_marginStart="@dimen/_14sdp"
+        android:layout_marginTop="@dimen/_8sdp"
+        android:layout_marginEnd="@dimen/_14sdp"
+        android:autofillHints="@null"
+        android:background="@drawable/bg_search_box"
+        android:drawableStart="@drawable/ic_search"
+        android:drawablePadding="@dimen/_8sdp"
+        android:drawableTint="@color/accent_primary"
+        android:hint="@string/bl_pesquisar"
+        android:imeOptions="actionSearch"
+        android:importantForAutofill="no"
+        android:inputType="text"
+        android:maxLines="1"
+        android:paddingHorizontal="@dimen/_10sdp"
+        android:textColor="@color/primary_text"
+        android:textColorHint="#80BCA998"
+        android:textSize="@dimen/_10ssp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/mods_filters_row"
+        tools:ignore="HardcodedText" />
+
+    <!-- Resultados -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/mods_list"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginStart="@dimen/_14sdp"
+        android:layout_marginTop="@dimen/_6sdp"
+        android:layout_marginEnd="@dimen/_14sdp"
+        android:layout_marginBottom="@dimen/_10sdp"
+        android:clipToPadding="false"
+        android:scrollbars="none"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/mods_search"
+        tools:listitem="@layout/item_mod_project" />
+
+    <!-- Página de um projeto (ModPage): cobre a tela de mods enquanto está aberta -->
+    <FrameLayout
+        android:id="@+id/mods_page_host"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:elevation="@dimen/_4sdp"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- Estado vazio / carregando / erro -->
+    <TextView
+        android:id="@+id/mods_status"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:alpha="0.7"
+        android:gravity="center"
+        android:paddingHorizontal="@dimen/_20sdp"
+        android:textSize="@dimen/_10ssp"
+        app:layout_constraintBottom_toBottomOf="@id/mods_list"
+        app:layout_constraintEnd_toEndOf="@id/mods_list"
+        app:layout_constraintStart_toStartOf="@id/mods_list"
+        app:layout_constraintTop_toTopOf="@id/mods_list"
+        tools:text="Carregando…" />
+<!-- Falha de conexão -->
+<com.matheustgp.brasillauncher.ui.view.EmptyStateView
+        android:id="@+id/mods_error"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="@id/mods_list"
+        app:layout_constraintEnd_toEndOf="@id/mods_list"
+        app:layout_constraintStart_toStartOf="@id/mods_list"
+        app:layout_constraintTop_toTopOf="@id/mods_list"
+        app:art="signal"
+        app:title="@string/bl_empty_signal_title"
+        app:subtitle="@string/bl_empty_signal_sub" />
+</androidx.constraintlayout.widget.ConstraintLayout>

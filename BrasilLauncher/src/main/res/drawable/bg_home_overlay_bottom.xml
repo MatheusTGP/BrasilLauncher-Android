@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Escurece o pé da tela inicial (cartões e botão Jogar legíveis em qualquer fundo) e deixa o topo limpo -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <gradient
+        android:angle="90"
+        android:centerColor="?attr/themeOverlayB"
+        android:endColor="@android:color/transparent"
+        android:startColor="?attr/themeOverlayA" />
+</shape>

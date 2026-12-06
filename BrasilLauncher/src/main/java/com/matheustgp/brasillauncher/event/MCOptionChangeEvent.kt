@@ -1,0 +1,3 @@
+package com.matheustgp.brasillauncher.event
+
+class MCOptionChangeEvent

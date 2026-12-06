@@ -1,0 +1,451 @@
+{
+  "attackButtonLook": true,
+  "buttonPassThrough": [
+    false,
+    false,
+    true,
+    false,
+    false,
+    true,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    true
+  ],
+  "buttonScale": 1.09,
+  "buttonVisibility": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "crosshairGestures": false,
+  "customButtons": [
+    {
+      "autoClickCps": 0,
+      "bgColor": 1291845632,
+      "cornerRadius": 0.0,
+      "displayInGame": true,
+      "displayInMenu": true,
+      "keySkin": "xml_jump",
+      "keycodes": [
+        81,
+        0,
+        0,
+        0
+      ],
+      "label": "Q",
+      "passThrough": false,
+      "place": {
+        "opacity": 0.65,
+        "size": 0.1,
+        "x": 0.27062497,
+        "y": 0.88027775
+      },
+      "strokeColor": -1,
+      "strokeWidth": 0.0,
+      "style": 0,
+      "swipeable": false,
+      "toggle": false,
+      "widthScale": 1.0
+    },
+    {
+      "autoClickCps": 0,
+      "bgColor": 1291845632,
+      "cornerRadius": 0.0,
+      "displayInGame": false,
+      "displayInMenu": true,
+      "keycodes": [
+        -3,
+        0,
+        0,
+        0
+      ],
+      "label": "PRI",
+      "passThrough": false,
+      "place": {
+        "opacity": 0.65,
+        "size": 0.123,
+        "x": 0.16582598,
+        "y": 0.24334595
+      },
+      "strokeColor": -1,
+      "strokeWidth": 0.0,
+      "style": 0,
+      "swipeable": false,
+      "toggle": false,
+      "widthScale": 1.0
+    },
+    {
+      "autoClickCps": 0,
+      "bgColor": 1291845632,
+      "cornerRadius": 0.0,
+      "displayInGame": false,
+      "displayInMenu": true,
+      "keycodes": [
+        -4,
+        0,
+        0,
+        0
+      ],
+      "label": "SEC",
+      "passThrough": false,
+      "place": {
+        "opacity": 0.65,
+        "size": 0.1,
+        "x": 0.24228258,
+        "y": 0.3116666
+      },
+      "strokeColor": -1,
+      "strokeWidth": 0.0,
+      "style": 0,
+      "swipeable": false,
+      "toggle": false,
+      "widthScale": 1.0
+    },
+    {
+      "autoClickCps": 0,
+      "bgColor": 1291845632,
+      "cornerRadius": 0.0,
+      "displayInGame": false,
+      "displayInMenu": true,
+      "keycodes": [
+        -5,
+        0,
+        0,
+        0
+      ],
+      "label": "M",
+      "passThrough": false,
+      "place": {
+        "opacity": 0.65,
+        "size": 0.1,
+        "x": 0.074182115,
+        "y": 0.08468786
+      },
+      "strokeColor": -1,
+      "strokeWidth": 0.0,
+      "style": 0,
+      "swipeable": false,
+      "toggle": false,
+      "widthScale": 1.0
+    },
+    {
+      "autoClickCps": 0,
+      "bgColor": 1291845632,
+      "cornerRadius": 0.0,
+      "displayInGame": false,
+      "displayInMenu": true,
+      "keycodes": [
+        340,
+        0,
+        0,
+        0
+      ],
+      "label": "SHIFT",
+      "passThrough": false,
+      "place": {
+        "opacity": 0.65,
+        "size": 0.1,
+        "x": 0.175,
+        "y": 0.43703705
+      },
+      "strokeColor": -1,
+      "strokeWidth": 0.0,
+      "style": 0,
+      "swipeable": false,
+      "toggle": true,
+      "widthScale": 1.0
+    }
+  ],
+  "dynamicAreaX": 0.25,
+  "dynamicAreaY": 1.0,
+  "dynamicJoystick": false,
+  "layouts": [
+    [
+      {
+        "opacity": 0.65,
+        "size": 0.32,
+        "x": 0.13,
+        "y": 0.76
+      },
+      {
+        "opacity": 0.65,
+        "size": 0.105,
+        "x": 0.72,
+        "y": 0.78
+      },
+      {
+        "opacity": 0.65,
+        "size": 0.16,
+        "x": 0.92,
+        "y": 0.78
+      },
+      {
+        "opacity": 0.65,
+        "size": 0.115,
+        "x": 0.81,
+        "y": 0.86
+      },
+      {
+        "opacity": 0.65,
+        "size": 0.16,
+        "x": 0.8,
+        "y": 0.64
+      },
+      {
+        "opacity": 0.65,
+        "size": 0.16,
+        "x": 0.92,
+        "y": 0.52
+      },
+      {
+        "opacity": 0.65,
+        "size": 0.075,
+        "x": 0.46,
+        "y": 0.055
+      },
+      {
+        "opacity": 0.65,
+        "size": 0.075,
+        "x": 0.5,
+        "y": 0.055
+      },
+      {
+        "opacity": 0.65,
+        "size": 0.075,
+        "x": 0.54,
+        "y": 0.055
+      },
+      {
+        "opacity": 0.65,
+        "size": 0.075,
+        "x": 0.73,
+        "y": 0.95
+      },
+      {
+        "opacity": 0.65,
+        "size": 0.075,
+        "x": 0.42,
+        "y": 0.055
+      },
+      {
+        "opacity": 0.65,
+        "size": 0.075,
+        "x": 0.58,
+        "y": 0.055
+      },
+      {
+        "opacity": 0.65,
+        "size": 0.075,
+        "x": 0.8,
+        "y": 0.96
+      },
+      {
+        "opacity": 0.65,
+        "size": 0.12,
+        "x": 0.91833335,
+        "y": 0.3192593
+      }
+    ],
+    [
+      {
+        "opacity": 0.65,
+        "size": 0.32,
+        "x": 0.13,
+        "y": 0.76
+      },
+      {
+        "opacity": 0.65,
+        "size": 0.105,
+        "x": 0.72,
+        "y": 0.78
+      },
+      {
+        "opacity": 0.65,
+        "size": 0.16,
+        "x": 0.92,
+        "y": 0.78
+      },
+      {
+        "opacity": 0.65,
+        "size": 0.115,
+        "x": 0.81,
+        "y": 0.86
+      },
+      {
+        "opacity": 0.65,
+        "size": 0.16,
+        "x": 0.8,
+        "y": 0.64
+      },
+      {
+        "opacity": 0.65,
+        "size": 0.16,
+        "x": 0.92,
+        "y": 0.52
+      },
+      {
+        "opacity": 0.65,
+        "size": 0.075,
+        "x": 0.46,
+        "y": 0.055
+      },
+      {
+        "opacity": 0.65,
+        "size": 0.075,
+        "x": 0.5,
+        "y": 0.055
+      },
+      {
+        "opacity": 0.65,
+        "size": 0.075,
+        "x": 0.54,
+        "y": 0.055
+      },
+      {
+        "opacity": 0.65,
+        "size": 0.075,
+        "x": 0.73,
+        "y": 0.95
+      },
+      {
+        "opacity": 0.65,
+        "size": 0.075,
+        "x": 0.42,
+        "y": 0.055
+      },
+      {
+        "opacity": 0.65,
+        "size": 0.075,
+        "x": 0.58,
+        "y": 0.055
+      },
+      {
+        "opacity": 0.65,
+        "size": 0.075,
+        "x": 0.8,
+        "y": 0.96
+      },
+      {
+        "opacity": 0.65,
+        "size": 0.12,
+        "x": 0.92,
+        "y": 0.36
+      }
+    ],
+    [
+      {
+        "opacity": 0.65,
+        "size": 0.32,
+        "x": 0.13,
+        "y": 0.76
+      },
+      {
+        "opacity": 0.65,
+        "size": 0.105,
+        "x": 0.72,
+        "y": 0.78
+      },
+      {
+        "opacity": 0.65,
+        "size": 0.14,
+        "x": 0.9,
+        "y": 0.78
+      },
+      {
+        "opacity": 0.65,
+        "size": 0.1,
+        "x": 0.13,
+        "y": 0.76
+      },
+      {
+        "opacity": 0.65,
+        "size": 0.16,
+        "x": 0.8,
+        "y": 0.64
+      },
+      {
+        "opacity": 0.65,
+        "size": 0.16,
+        "x": 0.92,
+        "y": 0.52
+      },
+      {
+        "opacity": 0.65,
+        "size": 0.075,
+        "x": 0.46,
+        "y": 0.055
+      },
+      {
+        "opacity": 0.65,
+        "size": 0.075,
+        "x": 0.5,
+        "y": 0.055
+      },
+      {
+        "opacity": 0.65,
+        "size": 0.075,
+        "x": 0.54,
+        "y": 0.055
+      },
+      {
+        "opacity": 0.65,
+        "size": 0.075,
+        "x": 0.73,
+        "y": 0.95
+      },
+      {
+        "opacity": 0.65,
+        "size": 0.075,
+        "x": 0.42,
+        "y": 0.055
+      },
+      {
+        "opacity": 0.65,
+        "size": 0.075,
+        "x": 0.58,
+        "y": 0.055
+      },
+      {
+        "opacity": 0.65,
+        "size": 0.075,
+        "x": 0.8,
+        "y": 0.96
+      },
+      {
+        "opacity": 0.65,
+        "size": 0.12,
+        "x": 0.92,
+        "y": 0.36
+      }
+    ]
+  ],
+  "leftHanded": false,
+  "mode": "CROSSHAIR",
+  "offhandButton": false,
+  "sensitivity": 1.0,
+  "sensitivityHorizontal": 1.0,
+  "sensitivityVertical": 1.0,
+  "shieldButton": true,
+  "sneakToggle": true,
+  "splitControls": false,
+  "sprintButton": true,
+  "sprintToggle": true,
+  "sprintWithJoystick": false,
+  "swapJumpSneak": false
+}

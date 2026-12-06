@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Só nos builds de debug: deixa o motor próprio ser aberto por `adb shell am start` (com as extras de McRustActivity) para testar
+     no emulador sem passar pela interface do launcher. O release mantém a Activity não exportada. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+    <application>
+        <activity
+            android:name="com.matheustgp.rustengine.McRustActivity"
+            android:exported="true"
+            tools:replace="android:exported" />
+    </application>
+</manifest>

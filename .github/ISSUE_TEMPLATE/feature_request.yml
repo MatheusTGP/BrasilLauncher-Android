@@ -1,0 +1,23 @@
+name: Sugerir uma ideia / Suggest a feature
+description: Tem uma ideia para melhorar o BrasilLauncher? / Have an idea to improve BrasilLauncher?
+labels: [ enhancement ]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: Qual é a ideia? / What is the idea?
+      description: Explique o que você gostaria de ter e por quê. / Explain what you would like and why.
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Que problema isso resolve? / What problem does it solve?
+      placeholder: "Hoje eu preciso ... e isso é ruim porque ..."
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternativas / Alternatives
+      description: Você já usa outro launcher ou outra solução para isso? / Do you use another launcher or workaround for this?

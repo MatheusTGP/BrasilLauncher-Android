@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <declare-styleable name="EmptyStateView">
+        <attr name="art" format="enum">
+            <enum name="steve" value="0" />
+            <enum name="block" value="1" />
+            <enum name="signal" value="2" />
+        </attr>
+        <attr name="title" format="string" />
+        <attr name="subtitle" format="string" />
+    </declare-styleable>
+    <declare-styleable name="AnimConstraintLayout">
+        <attr name="ripple_for_constraint" format="boolean"/>
+    </declare-styleable>
+    <declare-styleable name="AnimRelativeLayout">
+        <attr name="ripple_for_relative" format="boolean"/>
+    </declare-styleable>
+    <declare-styleable name="AnimTextView">
+        <attr name="ripple_for_text" format="boolean"/>
+    </declare-styleable>
+</resources>

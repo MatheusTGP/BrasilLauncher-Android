@@ -1,0 +1,72 @@
+# BrasilLauncher changelog (English). Same format as Changelog.txt (the master file, in Portuguese).
+
+versao: 1.0.0
+data: November 4, 2026
+titulo: BrasilLauncher 1.0.0
+
+[NEW]
+- Play with friends (LAN): "Nearby" (same Wi-Fi) and "Remote" (by code or address), with no need to open ports.
+- Modpacks: install packs from Modrinth and CurseForge, or import a .mrpack / .zip file, and the launcher creates the ready-to-play instance (mods, settings and loader).
+- Servers: a server list with search and filters, ping, banner, copyable IP and a "Send to instance" button that adds the server to the game.
+- Kopper Zink renderer.
+- Custom resolution (experimental), with 4:3, 3:4 and wide shortcuts.
+- Power-saving mode: the game runs cooler and uses less battery (limits resolution, FPS and render distance).
+- Performance tab in the instance (Low, Medium and High) with OptiFine adjustments.
+- Android home screen shortcut to open an instance directly, with its icon.
+- Run .jar: open installers (OptiFine, Forge, Fabric...) straight from your phone.
+- Bedrock-style keyboard buttons in the controls, with a padlock to lock the size, and a ready-to-use "Bedrock" layout.
+- "Bedrock" button style drawn purely in XML (no image): a beveled button with a pressed effect and icons (attack, jump, sneak, sprint...), in a new tab of the style picker next to the PNG keycaps.
+- Revamped controls editor: popup redesigned in sections, multi-edit (long-press to select several buttons to change size and opacity, align, distribute, match size or delete, and drag them all together) and copy/paste a button's style.
+- Controls editor: undo and redo (↶ ↷ buttons or Ctrl+Z / Ctrl+Y) and precise moving with − and + (1 to 25 px step; also for several selected buttons).
+- Old Forge (Minecraft 1.0 to 1.6) now installs and opens, like Forge 1.2.5.
+- When you download a mod that needs other mods (dependencies), the launcher asks if it can download them too.
+- Search skin (Accounts tab): look up any player's skin by name, see it from the front and back, download the PNG or use it on your offline account.
+- Notification when a version download finishes (Settings › Permissions, next to the microphone).
+- 13 theme colors to choose from in the settings.
+- New Black and white (AMOLED) theme: pure black background with a white accent, saving battery on AMOLED screens (Settings › General › Accent color).
+- Quick commands in the game menu: buttons that send commands like /gamemode, /time and /weather to the chat, already written for your Minecraft version (the syntax changes between versions), and you can save your own commands too.
+- New "Special" tab in the versions list with Mojang's joke editions (Potato, Craftmine, Infinite...).
+- New "Instances" screen in the side menu: your installed versions moved out of the versions list into their own screen.
+- Skins also work for offline accounts in LAN worlds and on servers without verification.
+- Horizon touch is now the default control, with a steady joystick (no jitter) and firmer sprinting.
+- Cape gallery: pick a cape for the offline account and it shows in game.
+- New splash screen and a new component install screen, in the game's style.
+- Illustrated notices on empty screens: accounts (Steve's head), instances (a block) and connection failure (signal bars).
+- NeoForge 26.x installs again; loaders that fail show a "!" so you can retry.
+- Home: a bigger greeting and a "Last played" line.
+- The launcher logo on the menu button, and the name in Minecraft's font when the menu opens.
+
+[IMPROVEMENTS]
+- Much more reliable downloads: automatic retries, resuming where they stopped, waiting when the internet drops and file verification.
+- Progress bar showing the real download percentage.
+- Success message when a version finishes downloading.
+- More precise touchpad and gestures: scrolling no longer overshoots, a short drag no longer turns into a click when you release, and starting a two-finger scroll no longer clicks by accident.
+- Error screens with the full message and a copy option.
+- A real game loading screen: it disappears when the game finishes loading, instead of after a fixed time.
+- New in-game menu and popup, nicer looking.
+- "Game folder" screen redesigned.
+- Home redesigned: BrasilLauncher logo, centered branding and centered side menu.
+- Settings reorganized, with the Permissions section (microphone with test and notifications).
+- Versions interrupted in the middle of a download no longer appear as installed.
+- Link to support the project (buymeacoffee.com/matheustgp).
+- The launcher is now translated into English, Arabic, German, French, Russian, Vietnamese and Chinese, besides Portuguese.
+- Ready on first run: Classic theme, LAN off, Horizon touch, and cursors and control layouts created at startup.
+- Auto renderer: Krypton up to 1.12.2 and MobileGlues from 1.13 on.
+- Vulkan Zink VSync is on by default (the 60 FPS cap goes away with in-game VSync off).
+- Redesigned dialogs with dark boxes; the offline account dialog can be dragged.
+- The launcher's own code is obfuscated in release.
+- Removed the old renderers (Vulkan Zink and Kopper Zink Legacy) and MobileGlues Light: the app is smaller.
+
+[FIXES]
+- Forge 1.2.5 and other old Forge versions didn't open for lack of an installer, and later opened as vanilla; they now open with the real Forge.
+- Sound of old versions (1.5.2 and earlier) that stayed muted.
+- Minecraft 1.6 to 1.7.2 closed when opening (graphics driver failure); they now open.
+- Keyboard and paste working in the LAN dialogs; fixed "Invalid session" and the drop right after joining.
+- Endless loading screen on versions that use Vulkan.
+- Instance image in the shortcut, including with a transparent background.
+- The category filters on the Servers screen (Pvp, Skyblock...) did not change the list.
+- The offline account's cape did not show in game.
+- Ready-made cursors and control layouts did not show inside the game on the first run.
+
+[OTHER]
+- Architecture preparation for future versions.

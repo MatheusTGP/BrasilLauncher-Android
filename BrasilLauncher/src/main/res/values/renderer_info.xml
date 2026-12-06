@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Textos explicativos da tela "Renderizador". Idiomas sem tradução própria usam este arquivo (inglês). -->
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+    <string name="bl_rinfo_more">Learn more</string>
+    <string name="bl_rinfo_less">Show less</string>
+    <string name="bl_rinfo_how">How it works</string>
+    <string name="bl_rinfo_best">Best for</string>
+    <string name="bl_rinfo_watch">Keep in mind</string>
+    <string name="bl_rinfo_badge_recommended">Recommended</string>
+    <string name="bl_rinfo_badge_experimental">Experimental</string>
+    <string name="bl_rinfo_badge_extra">Extra</string>
+    <string name="bl_rinfo_intro_title">What is a renderer?</string>
+    <string name="bl_rinfo_intro_body">Minecraft draws the game with OpenGL, a language phones do not speak natively. The renderer is the translator that makes the game\'s graphics run on your phone\'s GPU. A different translator can mean more FPS, or fix a game that crashes or shows glitches. If unsure, keep Auto.</string>
+
+    <string name="bl_rinfo_range_all">All versions</string>
+    <string name="bl_rinfo_range_117">1.17 or newer</string>
+    <string name="bl_rinfo_range_old">Up to 1.16</string>
+    <string name="bl_rinfo_range_auto">Chosen per version</string>
+    <string name="bl_rinfo_range_extra">Depends on the plugin</string>
+
+    <!-- Auto -->
+    <string name="bl_rinfo_auto_how">The launcher looks at the Minecraft version you are opening and picks the best renderer for it by itself: GL4ES for the oldest, Krypton for most, MobileGlues for the newest.</string>
+    <string name="bl_rinfo_auto_best">Anyone who does not want to think about it. It is the safest choice.</string>
+    <string name="bl_rinfo_auto_watch">If one specific version misbehaves, pick another renderer for it.</string>
+
+    <!-- Krypton -->
+    <string name="bl_rinfo_krypton_how">Translates the game\'s old-style graphics into the modern kind your phone understands (OpenGL ES 3). It is the all-rounder: works on nearly everything.</string>
+    <string name="bl_rinfo_krypton_best">Most phones and most versions, from 1.13 on. A good default for mods and shaders-free play.</string>
+    <string name="bl_rinfo_krypton_watch">Not the fastest on very new versions, and shaders may not work.</string>
+
+    <!-- LTW -->
+    <string name="bl_rinfo_ltw_how">A very thin translator: it does as little work as possible between the game and your GPU, so it is light and fast.</string>
+    <string name="bl_rinfo_ltw_best">Phones with a good GPU running Minecraft 1.17 or newer.</string>
+    <string name="bl_rinfo_ltw_watch">Newer and less tested than the others. Does not run old versions.</string>
+
+    <!-- MobileGlues -->
+    <string name="bl_rinfo_mg_how">Teaches the phone to understand OpenGL 4.0, which recent Minecraft needs. It is the one that supports the newest versions and many shaders.</string>
+    <string name="bl_rinfo_mg_best">Minecraft 1.17 up to the latest snapshots. Required by 26.2 and newer.</string>
+    <string name="bl_rinfo_mg_watch">Does not run in the emulator. Works best on recent phones.</string>
+
+    <!-- MobileGlues Light -->
+    <string name="bl_rinfo_mgl_how">A lighter cut of MobileGlues. It keeps a cache of already-built effects (shaders), so the game stutters less when something new shows up on screen.</string>
+    <string name="bl_rinfo_mgl_best">Old versions (up to 1.16) where you want OpenGL 4.0 with smoother play.</string>
+    <string name="bl_rinfo_mgl_watch">Still experimental: if the game crashes, go back to Krypton or MobileGlues.</string>
+
+    <!-- GL4ES -->
+    <string name="bl_rinfo_gl4es_how">The classic translator from desktop OpenGL to mobile OpenGL ES. Simple and tiny, so it needs little from the phone.</string>
+    <string name="bl_rinfo_gl4es_best">Old phones and old versions, up to 1.12.2 (the Auto choice there).</string>
+    <string name="bl_rinfo_gl4es_watch">Cannot run Minecraft 1.17 or newer, and has no support for modern shaders.</string>
+
+    <!-- Vulkan Zink -->
+    <string name="bl_rinfo_zink_how">Draws the game through Vulkan, the newest and most direct way to talk to your GPU, using Zink as the translator.</string>
+    <string name="bl_rinfo_zink_best">Phones with a good Vulkan driver, where it can beat the others in FPS.</string>
+    <string name="bl_rinfo_zink_watch">Depends on your phone\'s Vulkan driver. Some drivers cause glitches or crashes.</string>
+
+    <!-- Kopper Zink -->
+    <string name="bl_rinfo_kopper_how">Zink with Kopper, a newer way of showing the picture on screen directly through Vulkan. It gives you OpenGL 4.6, the most complete one.</string>
+    <string name="bl_rinfo_kopper_best">All versions on phones with Vulkan. Fast and compatible.</string>
+    <string name="bl_rinfo_kopper_watch">Also depends on the Vulkan driver. If the screen stays black, try another renderer.</string>
+
+    <!-- VirGL -->
+    <string name="bl_rinfo_virgl_how">Creates a small \"virtual GPU\" inside the app and sends the drawing to your real GPU. It is an alternative path for when others fail.</string>
+    <string name="bl_rinfo_virgl_best">A plan B when the main renderers show glitches on your phone.</string>
+    <string name="bl_rinfo_virgl_watch">Usually slower than the others because of the extra step.</string>
+
+    <!-- Plugin -->
+    <string name="bl_rinfo_extra_how">An extra renderer installed in the launcher by a plugin.</string>
+    <string name="bl_rinfo_extra_best">Whatever the plugin author designed it for.</string>
+    <string name="bl_rinfo_extra_watch">Not tested by the launcher. Check the plugin\'s own notes.</string>
+</resources>

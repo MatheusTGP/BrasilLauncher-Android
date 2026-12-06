@@ -1,0 +1,40 @@
+/.gradle
+/build
+/*/build
+local.properties
+.idea/
+.vscode/
+/curseforge_key.txt
+/BrasilLauncher/.cxx/
+/BrasilLauncher/src/main/assets/components/lwjgl3/
+/BrasilLauncher/release/
+
+# Chaves de assinatura do BrasilLauncher (nunca commitar)
+/keystore.properties
+/BrasilLauncher/brasillauncher-release.jks
+/apks/
+/*.apk
+
+
+# RustEngine: binários do motor (gerados por RustEngine/tools/sync_engine.py)
+RustEngine/src/main/jniLibs/
+RustEngine/src/main/assets/
+
+# Arquivos de trabalho locais (não vão para o repositório)
+/.kotlin/
+control.json
+/curseforge_key.txt
+*.jks
+*.keystore.bak
+!/BrasilLauncher/debug.keystore
+
+# Saídas e arquivos locais
+.local/
+**/.local/
+/mesa-out/
+/RustEngine/engine/target/
+/BrasilLauncher/.cxx/
+
+# Scripts locais
+/adb_wifi.bat
+/build_apks.bat
