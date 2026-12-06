@@ -32,6 +32,7 @@ import com.matheustgp.brasillauncher.skins.SkinLoader
 import com.matheustgp.brasillauncher.task.TaskExecutors
 import com.matheustgp.brasillauncher.utils.Logging
 import com.matheustgp.brasillauncher.utils.path.PathManager
+import com.matheustgp.meshviewer.GlMesh
 import com.matheustgp.meshviewer.MeshScene
 import com.matheustgp.meshviewer.MeshView
 import com.matheustgp.skinstudio.mesh.Poses
@@ -59,14 +60,21 @@ class HomePlayerView(context: Context) : FrameLayout(context) {
         setZOrderOnTop(true)
         holder.setFormat(PixelFormat.TRANSLUCENT)
         touchMode = MeshView.TouchMode.ORBIT
+        lockPitch = true // gira só para os lados: o boneco não sai do plano do chão
         resetView(START_YAW, START_PITCH, START_ZOOM)
         setFocus(0f, FOCUS_Y, 0f)
     }
     private val face: ImageView? = if (lite) ImageView(context).apply { scaleType = ImageView.ScaleType.FIT_CENTER } else null
 
     private var scene: PlayerScene? = null
-    private val ground by lazy { HomeDiorama.build() }
-    private val bounds = floatArrayOf(-HomeDiorama.BLOCK * 1.5f, HomeDiorama.bounds[1], -HomeDiorama.BLOCK * 1.5f, HomeDiorama.BLOCK * 1.5f, 33f, HomeDiorama.BLOCK * 1.5f)
+
+    /** Sombra no chão (um quadrado escuro e translúcido sob os pés), para o boneco não parecer solto. */
+    private val shadow: GlMesh = run {
+        val r = 7f; val y = 0.05f
+        GlMesh(floatArrayOf(-r, y, -r, r, y, -r, r, y, r, -r, y, r), floatArrayOf(0f, 1f, 0f, 0f, 1f, 0f, 0f, 1f, 0f, 0f, 1f, 0f),
+            floatArrayOf(0f, 0f, 1f, 0f, 1f, 1f, 0f, 1f), intArrayOf(0, 3, 2, 0, 2, 1), null, 0x66000000, false)
+    }
+    private val bounds = floatArrayOf(-10f, -6f, -10f, 10f, 33f, 10f)
     private var skinKey: String? = null
 
     init {
@@ -115,7 +123,7 @@ class HomePlayerView(context: Context) : FrameLayout(context) {
     private fun show(entry: Decoded, intro: Boolean) {
         val s = PlayerScene(entry.model, entry.bitmap)
         scene = s
-        meshView?.setScene(MeshScene(s.scene.meshes + ground, bounds))
+        meshView?.setScene(MeshScene(s.scene.meshes + shadow, bounds))
         if (intro) playIntro()
     }
 
@@ -165,8 +173,8 @@ class HomePlayerView(context: Context) : FrameLayout(context) {
 
         const val INTRO_SECONDS = 2.4f
         const val START_YAW = 28f
-        const val START_PITCH = 16f
-        const val START_ZOOM = 1.08f
-        const val FOCUS_Y = -4f
+        const val START_PITCH = 10f
+        const val START_ZOOM = 1.1f
+        const val FOCUS_Y = 18.5f
     }
 }

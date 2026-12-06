@@ -122,6 +122,9 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
         binding.imageView2.setOnClickListener { navigateToTopLevel(R.id.settingsFragment) }
         binding.homeAccountChip.setOnClickListener { navigateToTopLevel(R.id.accountsFragment) }
         binding.homeRendererChip.setOnClickListener { navigateToTopLevel(R.id.rendererFragment) }
+        val scenery = AllSettings.homeScenery.getValue()
+        binding.homeGround.visibility = if (scenery) View.VISIBLE else View.GONE
+        if (scenery) binding.homeGround.addView(com.matheustgp.brasillauncher.home.HomeGroundView(requireContext()), ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
         player = HomePlayerView(requireContext()).also {
             binding.homePlayer.addView(it, ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
         }

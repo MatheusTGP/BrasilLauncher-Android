@@ -1703,4 +1703,6 @@
     <string name="bl_empty_signal_title">Weak connection</string>
     <string name="bl_empty_signal_sub">Could not reach the server. Check your internet and try again.</string>
     <string name="bl_home_last_played">Last played: %1$s</string>
+    <string name="bl_cenario_home_title">Home scenery</string>
+    <string name="bl_cenario_home_summary">Day, afternoon and night sky with a grass floor behind your skin. Turn off for a plain background (lighter on weak devices).</string>
 </resources>

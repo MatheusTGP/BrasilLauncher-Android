@@ -189,6 +189,10 @@ class AllSettings {
         @JvmStatic
         val homeBackground = StringSettingUnit("homeBackground", "")
 
+        /** Cenário da Home (céu que muda com a hora + chão de grama); desligado, volta ao fundo simples */
+        @JvmStatic
+        val homeScenery = BooleanSettingUnit("homeScenery", true)
+
         @JvmStatic
         val checkLibraries = BooleanSettingUnit("checkLibraries", true)
 

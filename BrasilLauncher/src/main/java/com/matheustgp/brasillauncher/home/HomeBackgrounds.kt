@@ -123,6 +123,22 @@ object HomeBackgrounds {
         view.colorFilter = if (isTintable(file)) themeTint() else null
     }
 
+
+    /**
+     * O fundo padrão: o cenário em pixel art da hora do dia (desenhado no código, ampliado sem suavizar) ou, com o cenário
+     * desligado nos ajustes, a imagem simples de antes.
+     */
+    fun loadDefault(view: ImageView, maxW: Int, maxH: Int) {
+        if (AllSettings.homeScenery.getValue()) {
+            view.setImageDrawable(android.graphics.drawable.BitmapDrawable(view.resources, HomeScenery.background()).apply { isFilterBitmap = false })
+        } else {
+            // A assinatura da versão do app evita reaproveitar do cache a imagem padrão antiga depois de uma atualização
+            Glide.with(view).load(R.drawable.home_background)
+                .signature(com.bumptech.glide.signature.ApplicationVersionSignature.obtain(view.context))
+                .override(maxW, maxH).centerCrop().into(view)
+        }
+    }
+
     /** Mostra o fundo escolhido (ou o padrão) na [view]. */
     fun apply(view: ImageView) {
         seedBundled(view.context.applicationContext)
@@ -130,9 +146,7 @@ object HomeBackgrounds {
         tint(view, file)
         if (file == null) {
             // A assinatura da versão do app evita reaproveitar do cache a imagem padrão antiga depois de uma atualização
-            Glide.with(view).load(R.drawable.home_background)
-                .signature(com.bumptech.glide.signature.ApplicationVersionSignature.obtain(view.context))
-                .override(MAX_W, MAX_H).centerCrop().into(view)
+            loadDefault(view, MAX_W, MAX_H)
         } else {
             // Troca o arquivo sem reaproveitar o cache de uma imagem de mesmo nome
             Glide.with(view).load(file).signature(com.bumptech.glide.signature.ObjectKey(file.lastModified()))

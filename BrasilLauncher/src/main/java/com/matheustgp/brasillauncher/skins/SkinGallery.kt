@@ -65,6 +65,7 @@ object SkinGallery {
     /** Página [page] (a partir de 1) da lista. [keyword] vazio lista tudo. */
     @Throws(SkinSearchException::class)
     fun list(kind: GalleryKind, keyword: String, sort: GallerySort, page: Int): GalleryPage {
+        if (isAdult(keyword)) return GalleryPage(emptyList(), false)
         val url = "$SITE/skinlib/list".toHttpUrl().newBuilder()
             .addQueryParameter("filter", kind.filter)
             .addQueryParameter("sort", sort.value)
@@ -72,7 +73,7 @@ object SkinGallery {
             .apply { if (keyword.isNotBlank()) addQueryParameter("keyword", keyword.trim()) }
             .build()
         val root = JsonParser.parseString(fetch(url.toString()).toString(Charsets.UTF_8)).asJsonObject
-        val items = root.getAsJsonArray("data").orEmpty().map { it.asJsonObject }.map { o ->
+        val items = root.getAsJsonArray("data").orEmpty().map { it.asJsonObject }.filterNot { isAdult(it.str("name")) }.map { o ->
             GalleryItem(
                 tid = o.get("tid").asInt,
                 name = o.str("name").ifBlank { "#" + o.get("tid").asInt },
@@ -86,6 +87,22 @@ object SkinGallery {
         val hasMore = root.get("next_page_url")?.takeIf { !it.isJsonNull } != null
         return GalleryPage(items, hasMore)
     }
+
+    /**
+     * O LittleSkin não marca conteúdo adulto na lista (a API só traz id, nome, tipo, curtidas e autor), então não dá para pedir
+     * ao servidor que esconda. O filtro é pelo NOME: esconde o que se anuncia como +18/NSFW/erótico (em português, inglês e
+     * chinês) e recusa buscas por esses termos. Não pega o que não diz no nome, mas tira o grosso.
+     */
+    fun isAdult(text: String): Boolean {
+        val t = text.lowercase()
+        return ADULT_TERMS.any { it in t } || Regex("""(^|[^a-z0-9])r-?18($|[^a-z0-9])""").containsMatchIn(t)
+    }
+
+    private val ADULT_TERMS = listOf(
+        "nsfw", "18+", "+18", "hentai", "porn", "nude", "naked", "lewd", "ecchi", "erotic", "lingerie", "underwear", "bikini", "nipple", "boob", "breast",
+        "fetish", "bdsm", "sexy", "sex", "succubus", "pelad", "erótic", "erotic", "pornô", "sensual", "calcinha", "sutiã",
+        "18禁", "r18", "里番", "涩", "色图", "色色", "裸", "内衣", "内裤", "胸", "巨乳", "爆乳", "泳装", "比基尼", "福利", "性感", "诱惑", "情趣", "丝袜", "魅魔", "走光", "春光", "成人", "本子"
+    )
 
     /** Imagem de prévia pronta (o personagem de frente, ou a capa), para as miniaturas. */
     fun previewUrl(item: GalleryItem, height: Int = 180) = "$SITE/preview/${item.tid}?height=$height"

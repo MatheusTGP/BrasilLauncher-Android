@@ -156,10 +156,7 @@ class BackgroundPickerPanel(
                     }
                     is Entry.Default -> {
                         HomeBackgrounds.tint(card.backgroundThumb, null)
-                        Glide.with(card.backgroundThumb).load(R.drawable.home_background)
-                            .signature(com.bumptech.glide.signature.ApplicationVersionSignature.obtain(context))
-                            .override(480).centerCrop()
-                            .into(card.backgroundThumb)
+                        HomeBackgrounds.loadDefault(card.backgroundThumb, 480, 480)
                         card.backgroundLabel.text = AppStrings.get(R.string.bl_padrao)
                         card.root.isSelected = selectedName.isEmpty()
                         card.root.setOnClickListener { choose(null) }

@@ -1700,4 +1700,6 @@
     <string name="bl_empty_signal_title">Conexão fraca</string>
     <string name="bl_empty_signal_sub">Não foi possível falar com o servidor. Confira sua internet e tente de novo.</string>
     <string name="bl_home_last_played">Último jogo: %1$s</string>
+    <string name="bl_cenario_home_title">Cenário da Home</string>
+    <string name="bl_cenario_home_summary">Céu de dia, de tarde e de noite com chão de grama atrás da sua skin. Desligue para um fundo simples (mais leve em aparelhos fracos).</string>
 </resources>

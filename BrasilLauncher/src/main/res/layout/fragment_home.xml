@@ -35,6 +35,15 @@
         app:layout_constraintHeight_percent="0.62"
         app:layout_constraintStart_toStartOf="parent" />
 
+    <!-- Chão de grama de ponta a ponta (HomeGroundView, em código): o boneco pisa nele e os cartões ficam em cima -->
+    <FrameLayout
+        android:id="@+id/home_ground"
+        android:layout_width="0dp"
+        android:layout_height="@dimen/_135sdp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
     <!-- ===================================================== -->
     <!-- TOPO: saudação + estado / atalhos                       -->
     <!-- ===================================================== -->

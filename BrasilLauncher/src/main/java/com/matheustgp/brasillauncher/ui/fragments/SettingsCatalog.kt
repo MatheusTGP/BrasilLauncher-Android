@@ -149,6 +149,7 @@ object SettingsCatalog {
                 listOf(AppStrings.get(R.string.bl_sistema), AppStrings.get(R.string.bl_claro), AppStrings.get(R.string.bl_escuro)), listOf("system", "light", "dark")
             ),
             SettingItem.Switch(AppStrings.get(R.string.bl_minecraft_font_title), AppStrings.get(R.string.bl_minecraft_font_summary), AllSettings.minecraftFont),
+            SettingItem.Switch(AppStrings.get(R.string.bl_cenario_home_title), AppStrings.get(R.string.bl_cenario_home_summary), AllSettings.homeScenery),
             SettingItem.Switch(AppStrings.get(R.string.bl_animacoes),AppStrings.get(R.string.bl_ativa_as_animacoes_do_launcher), AllSettings.animation),
             SettingItem.Slider(
                 AppStrings.get(R.string.bl_velocidade_das_animacoes), AppStrings.get(R.string.bl_duracao_das_animacoes_menor_e_mais),

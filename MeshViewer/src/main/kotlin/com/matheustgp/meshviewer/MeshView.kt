@@ -59,6 +59,9 @@ class MeshView @JvmOverloads constructor(context: Context, attrs: AttributeSet? 
     fun interface FrameListener { fun onFrame(seconds: Float) }
 
     var touchMode: TouchMode = TouchMode.ORBIT
+
+    /** Um dedo só gira para os lados (esquerda e direita); a inclinação para cima e para baixo fica onde está. */
+    var lockPitch: Boolean = false
     var paintListener: PaintListener? = null
     var frameListener: FrameListener? = null
 
@@ -174,7 +177,7 @@ class MeshView @JvmOverloads constructor(context: Context, attrs: AttributeSet? 
 
     private fun orbit(dx: Float, dy: Float) {
         renderer.yaw += dx * 0.5f
-        renderer.pitch = (renderer.pitch + dy * 0.5f).coerceIn(-89f, 89f)
+        if (!lockPitch) renderer.pitch = (renderer.pitch + dy * 0.5f).coerceIn(-89f, 89f)
         requestRender()
     }
 
