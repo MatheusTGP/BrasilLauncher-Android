@@ -1,0 +1,102 @@
+name: Lint (compatibilidade Android)
+
+# Roda o lint do Android no BrasilLauncher e mostra no log da execução:
+#  - um resumo de todos os avisos por tipo;
+#  - em detalhe, os problemas de compatibilidade (APIs mais novas que o minSdk, como NewApi) e todos os erros.
+# O relatório completo (HTML e XML) fica nos artefatos da execução.
+# O lint não reprova a execução: ele serve para consulta.
+
+on:
+  workflow_dispatch:
+  pull_request:
+
+concurrency:
+  group: lint-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    runs-on: ubuntu-24.04
+    env:
+      CURSEFORGE_API_KEY: ${{ secrets.CURSEFORGE_API_KEY }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Gradle (cache)
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: NDK
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "ndk;27.3.13750724"
+
+      - name: Jars do LWJGL
+        run: |
+          chmod +x gradlew
+          ./gradlew :jre_lwjgl3glfw:lwjgl-3.3.3:jar :jre_lwjgl3glfw:lwjgl-3.4.1:jar --no-daemon
+
+      - name: Lint
+        continue-on-error: true
+        run: ./gradlew :BrasilLauncher:lintDebug --continue --no-daemon
+
+      - name: Resultado do lint
+        if: always()
+        run: |
+          python3 - <<'EOF'
+          import collections, glob, os, xml.etree.ElementTree as ET
+
+          files = glob.glob("BrasilLauncher/build/reports/lint-results*.xml") + \
+                  glob.glob("BrasilLauncher/build/intermediates/lint_intermediate_text_report/**/*.xml", recursive=True)
+          files = [f for f in files if os.path.getsize(f) > 0]
+          if not files:
+              print("::warning::Nenhum relatório do lint foi gerado (veja o passo Lint).")
+              raise SystemExit(0)
+
+          compat = {"NewApi", "InlinedApi", "WrongConstant", "ObsoleteSdkInt", "UnusedAttribute",
+                    "ExportedReceiver", "UnspecifiedRegisterReceiverFlag", "ForegroundServiceType",
+                    "ForegroundServicePermission", "ScopedStorage", "Recycle", "ClassVerificationFailure"}
+          issues, seen = [], set()
+          for f in files:
+              for issue in ET.parse(f).getroot().iter("issue"):
+                  loc = issue.find("location")
+                  path = loc.get("file", "") if loc is not None else ""
+                  path = path.split("BrasilLauncher-Android/")[-1]
+                  line = loc.get("line", "") if loc is not None else ""
+                  key = (issue.get("id"), path, line, issue.get("message"))
+                  if key in seen:
+                      continue
+                  seen.add(key)
+                  issues.append((issue.get("id"), issue.get("severity"), path, line, issue.get("message")))
+
+          print(f"Total: {len(issues)} avisos\n")
+          for (iid, sev), n in collections.Counter((i[0], i[1]) for i in issues).most_common():
+              print(f"{n:5d}  {sev:12s} {iid}")
+
+          print("\n===== Compatibilidade com versões do Android e erros =====")
+          shown = 0
+          for iid, sev, path, line, msg in sorted(issues):
+              if iid in compat or sev in ("Error", "Fatal"):
+                  shown += 1
+                  print(f"[{sev}] {iid}  {path}:{line}\n    {msg}")
+                  if sev in ("Error", "Fatal") or iid == "NewApi":
+                      print(f"::warning file={path},line={line or 1}::{iid}: {msg}")
+          if shown == 0:
+              print("Nenhum problema de compatibilidade ou erro encontrado.")
+          EOF
+
+      - name: Enviar o relatório
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lint-report
+          path: BrasilLauncher/build/reports/lint-results*
+          if-no-files-found: warn
+          retention-days: 14
