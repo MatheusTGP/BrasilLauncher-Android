@@ -3,6 +3,7 @@ package com.matheustgp.brasillauncher.feature.mod.parser
 import com.google.gson.Gson
 import com.google.gson.GsonBuilder
 import com.google.gson.JsonArray
+import com.google.gson.JsonObject
 import com.google.gson.JsonParser
 import com.google.gson.reflect.TypeToken
 import com.moandjiezana.toml.Toml
@@ -146,40 +147,51 @@ class ModParser {
         }
     }
 
+    /** Texto de um campo opcional do JSON: null se faltar, for null ou não for texto. */
+    private fun JsonObject.optString(key: String): String? =
+        get(key)?.takeIf { it.isJsonPrimitive }?.asString
+
+    /** Autores do fabric.mod.json: lista de textos ou de objetos {"name": ...}; o campo é opcional. */
+    private fun JsonObject.optAuthors(key: String): Array<String> {
+        val element = get(key)
+        if (element == null || !element.isJsonArray) return emptyArray()
+        return element.asJsonArray.mapNotNull { author ->
+            when {
+                author.isJsonObject -> author.asJsonObject.optString("name")
+                author.isJsonPrimitive -> author.asString
+                else -> null
+            }
+        }.toTypedArray()
+    }
+
+    // No fabric.mod.json só "id" e "version" são obrigatórios; "name", "description" e "authors" podem faltar
+    // (o nome, nesse caso, é o próprio id). Antes, faltar qualquer um deles escondia o mod da lista.
     @Throws(Exception::class)
-    private fun parseFabricMod(modFile: File, jarStream: JarInputStream): ModInfo {
+    private fun parseFabricMod(modFile: File, jarStream: JarInputStream): ModInfo? {
         val content = jarStream.bufferedReader().use(BufferedReader::readText)
         val jsonObject = JsonParser.parseString(content).asJsonObject
+        val id = jsonObject.optString("id") ?: return null
         return ModInfo(
-            jsonObject["id"].asString,
-            jsonObject["version"].asString,
-            jsonObject["name"].asString,
-            jsonObject["description"].asString,
-            jsonObject.get("authors").asJsonArray.let { authorsArray ->
-                val authorsList = mutableListOf<String>()
-                authorsArray.forEach { authorElement ->
-                    val authorName: String = (
-                            if (authorElement.isJsonObject) authorElement.asJsonObject?.get("name")?.asString
-                            else authorElement.asString
-                            ) ?: return@forEach
-                    authorsList.add(authorName)
-                }
-                authorsList.toTypedArray()
-            }
+            id,
+            jsonObject.optString("version") ?: "",
+            jsonObject.optString("name") ?: id,
+            jsonObject.optString("description") ?: "",
+            jsonObject.optAuthors("authors")
         ).apply { file = modFile }
     }
 
     @Throws(Exception::class)
-    private fun parseQuiltMod(modFile: File, jarStream: JarInputStream): ModInfo {
+    private fun parseQuiltMod(modFile: File, jarStream: JarInputStream): ModInfo? {
         val content = jarStream.bufferedReader().use(BufferedReader::readText)
-        val quiltLoader = JsonParser.parseString(content).asJsonObject["quilt_loader"].asJsonObject
-        val metadata = quiltLoader["metadata"].asJsonObject
+        val quiltLoader = JsonParser.parseString(content).asJsonObject["quilt_loader"]?.asJsonObject ?: return null
+        val id = quiltLoader.optString("id") ?: return null
+        val metadata = quiltLoader["metadata"]?.takeIf { it.isJsonObject }?.asJsonObject
         return ModInfo(
-            quiltLoader["id"].asString,
-            quiltLoader["version"].asString,
-            metadata["name"].asString,
-            metadata["description"].asString,
-            metadata["contributors"].asJsonObject.keySet().toTypedArray()
+            id,
+            quiltLoader.optString("version") ?: "",
+            metadata?.optString("name") ?: id,
+            metadata?.optString("description") ?: "",
+            metadata?.get("contributors")?.takeIf { it.isJsonObject }?.asJsonObject?.keySet()?.toTypedArray() ?: emptyArray()
         ).apply { file = modFile }
     }
 
