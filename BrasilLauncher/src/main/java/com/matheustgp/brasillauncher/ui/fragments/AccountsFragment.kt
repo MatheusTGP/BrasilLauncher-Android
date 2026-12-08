@@ -42,6 +42,7 @@ import com.matheustgp.brasillauncher.ui.dialog.EditTextDialog
 import com.matheustgp.brasillauncher.ui.dialog.TipDialog
 import com.matheustgp.brasillauncher.utils.NetworkUtils
 import com.matheustgp.brasillauncher.utils.path.PathManager
+import net.kdt.pojavlaunch.Tools
 import net.kdt.pojavlaunch.value.MinecraftAccount
 import org.apache.commons.io.FileUtils
 import org.greenrobot.eventbus.EventBus
@@ -102,13 +103,15 @@ class AccountsFragment : Fragment(R.layout.fragment_accounts) {
                 .setConfirm(R.string.generic_delete)
                 .setWarning()
                 .setConfirmClickListener {
-                    File(PathManager.DIR_ACCOUNT_NEW, account.uniqueUUID).takeIf { it.exists() }
-                        ?.let { FileUtils.deleteQuietly(it) }
-                    File(PathManager.DIR_USER_SKIN, account.uniqueUUID + ".png").takeIf { it.exists() }
-                        ?.let { FileUtils.deleteQuietly(it) }
-                    File(PathManager.DIR_USER_SKIN, account.uniqueUUID + ".cape.png").takeIf { it.exists() }
-                        ?.let { FileUtils.deleteQuietly(it) }
-                    reloadAccounts()
+                    runCatching {
+                        File(PathManager.DIR_ACCOUNT_NEW, account.uniqueUUID).takeIf { it.exists() }
+                            ?.let { FileUtils.deleteQuietly(it) }
+                        File(PathManager.DIR_USER_SKIN, account.uniqueUUID + ".png").takeIf { it.exists() }
+                            ?.let { FileUtils.deleteQuietly(it) }
+                        File(PathManager.DIR_USER_SKIN, account.uniqueUUID + ".cape.png").takeIf { it.exists() }
+                            ?.let { FileUtils.deleteQuietly(it) }
+                    }
+                    if (_binding != null) reloadAccounts()
                 }.showDialog()
         }
     }
@@ -352,7 +355,13 @@ class AccountsFragment : Fragment(R.layout.fragment_accounts) {
             offlineAccount.username = name
             // Tipo LOCAL: o jogo entra no modo offline ("non-premium").
             offlineAccount.accountType = AccountType.LOCAL.type
-            offlineAccount.save()
+            // Falha de disco (sem espaço, armazenamento indisponível) não pode derrubar o launcher
+            try {
+                offlineAccount.save()
+            } catch (e: Exception) {
+                Tools.showError(requireActivity(), e)
+                return
+            }
             reloadAccounts()
         }
 
