@@ -4,11 +4,16 @@ name: Lint (compatibilidade Android)
 #  - um resumo de todos os avisos por tipo;
 #  - em detalhe, os problemas de compatibilidade (APIs mais novas que o minSdk, como NewApi) e todos os erros.
 # O relatório completo (HTML e XML) fica nos artefatos da execução.
+# Roda em pull request, em push que mude o código do launcher e manualmente (Actions > Lint > Run workflow).
 # O lint não reprova a execução: ele serve para consulta.
 
 on:
   workflow_dispatch:
   pull_request:
+  push:
+    paths:
+      - "BrasilLauncher/**"
+      - ".github/workflows/lint.yml"
 
 concurrency:
   group: lint-${{ github.ref }}
