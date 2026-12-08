@@ -1,0 +1,66 @@
+name: Debug APK
+
+# Gera o APK de debug de cada arquitetura (arm64, arm, x86_64, x86) e também o universal ("all").
+# Os APKs ficam como artefatos da execução (Actions > execução > Artifacts), guardados por 14 dias.
+# Assinados com a chave de debug do repositório (BrasilLauncher/debug.keystore); instalam ao lado do release
+# porque o pacote de debug termina em ".debug".
+#
+# Segredo opcional: CURSEFORGE_API_KEY (sem ele, a busca de mods do CurseForge fica desligada).
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ "**" ]
+    paths-ignore:
+      - "**.md"
+      - "docs/**"
+      - ".github/ISSUE_TEMPLATE/**"
+
+concurrency:
+  group: debug-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  debug:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        arch: [ "all", "arm64", "arm", "x86_64", "x86" ]
+
+    env:
+      CURSEFORGE_API_KEY: ${{ secrets.CURSEFORGE_API_KEY }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Gradle (cache)
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: NDK
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "ndk;27.3.13750724"
+
+      - name: Jars do LWJGL (os jars "merged-modules" que o app embute)
+        run: |
+          chmod +x gradlew
+          ./gradlew :jre_lwjgl3glfw:lwjgl-3.3.3:jar :jre_lwjgl3glfw:lwjgl-3.4.1:jar --no-daemon
+
+      - name: APK debug (${{ matrix.arch }})
+        run: ./gradlew :BrasilLauncher:assembleDebug -Darch=${{ matrix.arch }} --no-daemon
+
+      - name: Enviar o APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: BrasilLauncher-debug-${{ matrix.arch }}
+          path: BrasilLauncher/build/outputs/apk/debug/*.apk
+          retention-days: 14
+          if-no-files-found: error
