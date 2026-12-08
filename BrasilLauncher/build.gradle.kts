@@ -333,7 +333,11 @@ dependencies {
     }
 }
 
-// O lint do release lê as assets que os jars de jre_lwjgl3glfw geram: declara a dependência (o Gradle exige).
-tasks.matching { it.name.contains("LintVital", ignoreCase = true) || it.name.startsWith("lintAnalyze") }.configureEach {
+// O lint lê as assets que os jars de jre_lwjgl3glfw geram: declara a dependência (o Gradle exige).
+// Inclui o modelo do lint (generate*LintReportModel / generate*LintModel), usado pelo lintDebug.
+tasks.matching {
+    it.name.contains("LintVital", ignoreCase = true) || it.name.startsWith("lintAnalyze") ||
+        it.name.contains("LintReportModel") || it.name.contains("LintModel")
+}.configureEach {
     dependsOn(":jre_lwjgl3glfw:lwjgl-3.3.3:jar", ":jre_lwjgl3glfw:lwjgl-3.4.1:jar")
 }
