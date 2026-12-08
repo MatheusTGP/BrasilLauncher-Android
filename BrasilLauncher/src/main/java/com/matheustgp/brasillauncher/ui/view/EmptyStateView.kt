@@ -54,9 +54,13 @@ class EmptyStateView @JvmOverloads constructor(
         addView(subtitleView, LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT).apply { topMargin = dp(4f) })
         setPadding(dp(24f), 0, dp(24f), 0)
 
-        context.obtainStyledAttributes(attrs, R.styleable.EmptyStateView).use { a ->
+        // TypedArray só é AutoCloseable no Android 12+ (API 31); `.use {}` quebrava no Android 8–11.
+        val a = context.obtainStyledAttributes(attrs, R.styleable.EmptyStateView)
+        try {
             val art = a.getInt(R.styleable.EmptyStateView_art, 0)
             show(artFor(art), a.getString(R.styleable.EmptyStateView_title).orEmpty(), a.getString(R.styleable.EmptyStateView_subtitle))
+        } finally {
+            a.recycle()
         }
     }
 
