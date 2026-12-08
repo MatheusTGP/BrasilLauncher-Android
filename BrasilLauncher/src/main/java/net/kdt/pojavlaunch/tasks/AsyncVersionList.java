@@ -83,7 +83,7 @@ public class AsyncVersionList {
             Logging.i("ExtVL", "Syncing to external: " + UrlManager.URL_MINECRAFT_VERSION_REPOS);
             String jsonString = downloadString(UrlManager.URL_MINECRAFT_VERSION_REPOS);
 
-            if (jsonString.isBlank()) {
+            if (jsonString.trim().isEmpty()) {
                 throw new IOException("Received empty version list");
             }
 
