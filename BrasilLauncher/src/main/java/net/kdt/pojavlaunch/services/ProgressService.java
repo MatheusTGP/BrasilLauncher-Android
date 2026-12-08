@@ -37,7 +37,14 @@ public class ProgressService extends Service implements TaskCountListener {
 
     public static void startService(Context context) {
         Intent intent = new Intent(context, ProgressService.class);
-        ContextCompat.startForegroundService(context, intent);
+        try {
+            ContextCompat.startForegroundService(context, intent);
+        } catch (RuntimeException e) {
+            // Android 12+: com o app em segundo plano, iniciar serviço em primeiro plano lança
+            // ForegroundServiceStartNotAllowedException (e IllegalStateException em versões anteriores).
+            // O serviço só mantém o processo vivo durante as tarefas; sem ele a tarefa continua, então não pode fechar o app.
+            Logging.w("ProgressService", "Could not start foreground service: " + e);
+        }
     }
 
     private NotificationCompat.Builder mNotificationBuilder;
