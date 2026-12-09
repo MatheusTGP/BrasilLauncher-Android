@@ -42,8 +42,20 @@ class InstancesFragment : Fragment(R.layout.fragment_instances) {
         // Mundos da instância (módulo WorldManager): lista com ícone e o mapa
         onWorlds = { version -> WorldsDialog(requireContext(), version).show() },
         // Mods, resource packs e shaders da instância: ligar/desligar e apagar (um shader que trava o jogo sai por aqui)
-        onContent = { version -> com.matheustgp.brasillauncher.mods.ui.InstanceContentDialog(requireContext(), version).show() }
+        onContent = { version ->
+            com.matheustgp.brasillauncher.mods.ui.InstanceContentDialog(requireContext(), version) { onPicked ->
+                pendingPick = onPicked
+                filePicker.launch(arrayOf("*/*"))
+            }.show()
+        }
     )
+
+    /** Quem pediu o seletor de arquivos (o diálogo de conteúdo aberto). */
+    private var pendingPick: ((List<android.net.Uri>) -> Unit)? = null
+    private val filePicker = registerForActivityResult(androidx.activity.result.contract.ActivityResultContracts.OpenMultipleDocuments()) { uris ->
+        pendingPick?.invoke(uris)
+        pendingPick = null
+    }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)

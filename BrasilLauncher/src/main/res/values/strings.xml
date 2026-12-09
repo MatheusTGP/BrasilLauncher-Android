@@ -1548,6 +1548,16 @@
     <string name="bl_conteudo_apagar_msg">It will be deleted from this instance. This cannot be undone.</string>
     <string name="bl_conteudo_erro">Could not change %1$s.</string>
     <string name="bl_conteudo_shader_desligado">Shader turned off: the game will open without it.</string>
+    <string name="bl_curseforge_sem_chave">CurseForge is unavailable in this build (no API key). Use Modrinth.</string>
+    <string name="bl_mod_sem_loader">no mod loader</string>
+    <string name="bl_mod_loader_incompativel_titulo">This instance cannot load this mod</string>
+    <string name="bl_mod_loader_incompativel_msg">%1$s needs %2$s, but the instance %3$s does not have it (it has: %4$s). The game will ignore the mod. Install a %2$s version of Minecraft (or pick an instance that has it) first.</string>
+    <string name="bl_mod_instalar_mesmo_assim">Install anyway</string>
+    <string name="bl_conteudo_importar">Import from device</string>
+    <string name="bl_conteudo_importados">%1$d file(s) imported.</string>
+    <string name="bl_conteudo_importar_ignorados">Skipped (wrong type): %1$s</string>
+    <string name="bl_conteudo_fora_da_instancia">%1$d file(s) are in .minecraft/%2$s, a folder this instance does not read (version isolation is on). Tap to copy them here.</string>
+    <string name="bl_conteudo_copiados">%1$d file(s) copied to this instance.</string>
     <string name="bl_rinfo_shaders">Shaders</string>
     <string name="bl_rinfo_shaders_sim">Yes. Tested with OptiFine (BSL) and Iris (Complementary). Shaders are heavy: expect much lower FPS.</string>
     <string name="bl_rinfo_shaders_parcial">Partial: many packs fail on this older Mesa. For shaders, use the new Kopper Zink.</string>

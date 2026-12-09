@@ -21,7 +21,9 @@ package com.matheustgp.brasillauncher.mods.ui
 import android.annotation.SuppressLint
 import android.app.Dialog
 import android.content.Context
+import android.net.Uri
 import android.os.Bundle
+import android.provider.OpenableColumns
 import android.text.format.Formatter
 import android.view.LayoutInflater
 import android.view.View
@@ -36,6 +38,8 @@ import com.matheustgp.brasillauncher.databinding.ItemInstanceContentBinding
 import com.matheustgp.brasillauncher.feature.version.Version
 import com.matheustgp.brasillauncher.mods.ModInstaller
 import com.matheustgp.brasillauncher.mods.ModKind
+import com.matheustgp.brasillauncher.feature.customprofilepath.ProfilePathHome
+import com.matheustgp.brasillauncher.task.TaskExecutors
 import com.matheustgp.brasillauncher.ui.dialog.TipDialog
 import com.matheustgp.brasillauncher.ui.view.PopupOpacity
 import com.matheustgp.brasillauncher.utils.Logging
@@ -53,7 +57,12 @@ import java.io.File
  */
 class InstanceContentDialog(
     context: Context,
-    private val version: Version
+    private val version: Version,
+    /**
+     * Abre o seletor de arquivos do aparelho e devolve os escolhidos (o seletor precisa ser registrado por quem tem
+     * ciclo de vida: o fragment). null = sem botão de importar.
+     */
+    private val pickFiles: ((onPicked: (List<Uri>) -> Unit) -> Unit)? = null
 ) : Dialog(context, R.style.CustomDialogStyle) {
     private lateinit var binding: DialogInstanceContentBinding
     private val adapter = Adapter()
@@ -74,6 +83,12 @@ class InstanceContentDialog(
         PopupOpacity.apply(binding.root)
         binding.contentSubtitle.text = version.getVersionName()
         binding.contentClose.setOnClickListener { dismiss() }
+        // Antes não havia como pôr um mod baixado fora do launcher na instância: quem copiava para .minecraft/mods
+        // (pasta que a instância isolada não lê) achava que o launcher "não reconhecia" o mod
+        val picker = pickFiles
+        binding.contentImport.visibility = if (picker != null) View.VISIBLE else View.GONE
+        binding.contentImport.setOnClickListener { picker?.invoke { uris -> importFiles(uris) } }
+        binding.contentOutside.setOnClickListener { copyFromSharedFolder() }
         binding.contentList.layoutManager = LinearLayoutManager(context)
         binding.contentList.adapter = adapter
 
@@ -111,11 +126,100 @@ class InstanceContentDialog(
             .sortedWith(compareBy({ !it.enabled }, { it.name.lowercase() }))
         adapter.submit(entries)
         binding.contentEmpty.visibility = if (entries.isEmpty()) View.VISIBLE else View.GONE
+        updateOutsideBanner()
     }
 
-    private fun isContentFile(name: String): Boolean {
+    /**
+     * Pasta comum (`.minecraft/mods`, `.minecraft/resourcepacks`...) quando ela NÃO é a pasta desta instância, ou seja,
+     * com o isolamento de versão ligado. É onde o jogador costuma copiar mods pelo gerenciador de arquivos.
+     */
+    private fun sharedFolder(): File? {
+        val shared = File(ProfilePathHome.getGameHome(), kind.folder)
+        val own = folder()
+        return shared.takeIf { runCatching { it.canonicalPath != own.canonicalPath }.getOrDefault(false) }
+    }
+
+    /** Arquivos de conteúdo na pasta comum que esta instância ainda não tem. */
+    private fun filesOutside(): List<File> {
+        val shared = sharedFolder() ?: return emptyList()
+        val own = folder()
+        return (shared.listFiles() ?: emptyArray())
+            .filter { it.isFile && !it.name.startsWith(".") && isContentFile(it.name) && !File(own, it.name).exists() }
+    }
+
+    private fun updateOutsideBanner() {
+        val outside = filesOutside()
+        binding.contentOutside.visibility = if (outside.isEmpty()) View.GONE else View.VISIBLE
+        if (outside.isNotEmpty()) {
+            binding.contentOutside.text = context.getString(R.string.bl_conteudo_fora_da_instancia, outside.size, kind.folder)
+        }
+    }
+
+    /** Copia (não move: outras instâncias podem usar a pasta comum) os arquivos de fora para esta instância. */
+    private fun copyFromSharedFolder() {
+        val outside = filesOutside()
+        if (outside.isEmpty()) return
+        val dir = folder().also { it.mkdirs() }
+        TaskExecutors.getDefault().execute {
+            var copied = 0
+            outside.forEach { f ->
+                runCatching { f.copyTo(File(dir, f.name), overwrite = false); copied++ }
+                    .onFailure { Logging.e("InstanceContent", "Falha ao copiar $f: $it") }
+            }
+            TaskExecutors.runInUIThread {
+                Toast.makeText(context, context.getString(R.string.bl_conteudo_copiados, copied), Toast.LENGTH_SHORT).show()
+                if (isShowing) load()
+            }
+        }
+    }
+
+    /** Copia os arquivos escolhidos no aparelho para a pasta da aba atual, recusando os de tipo errado. */
+    private fun importFiles(uris: List<Uri>) {
+        if (uris.isEmpty()) return
+        val targetKind = kind
+        val dir = folder().also { it.mkdirs() }
+        val resolver = context.contentResolver
+        TaskExecutors.getDefault().execute {
+            var imported = 0
+            val skipped = ArrayList<String>()
+            uris.forEach { uri ->
+                val name = displayName(uri)?.let { File(it).name }?.takeIf { it.isNotBlank() } ?: return@forEach
+                if (!isContentFile(name, targetKind)) {
+                    skipped += name
+                    return@forEach
+                }
+                val target = File(dir, name)
+                val partial = File(dir, "$name.part")
+                runCatching {
+                    resolver.openInputStream(uri)?.use { input -> partial.outputStream().use { input.copyTo(it) } }
+                        ?: error("sem conteúdo")
+                    if (target.exists()) target.delete()
+                    if (!partial.renameTo(target)) error("renameTo falhou")
+                    imported++
+                }.onFailure {
+                    partial.delete()
+                    skipped += name
+                    Logging.e("InstanceContent", "Falha ao importar $uri: $it")
+                }
+            }
+            TaskExecutors.runInUIThread {
+                var message = context.getString(R.string.bl_conteudo_importados, imported)
+                if (skipped.isNotEmpty()) message += "\n" + context.getString(R.string.bl_conteudo_importar_ignorados, skipped.joinToString())
+                Toast.makeText(context, message, Toast.LENGTH_LONG).show()
+                if (isShowing) load()
+            }
+        }
+    }
+
+    private fun displayName(uri: Uri): String? = runCatching {
+        context.contentResolver.query(uri, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)?.use { c ->
+            if (c.moveToFirst()) c.getString(0) else null
+        }
+    }.getOrNull() ?: uri.lastPathSegment?.substringAfterLast('/')
+
+    private fun isContentFile(name: String, of: ModKind = kind): Boolean {
         val lower = name.lowercase()
-        return when (kind) {
+        return when (of) {
             ModKind.MOD -> lower.endsWith(".jar") || lower.endsWith(".zip") || lower.endsWith(".litemod")
             else -> lower.endsWith(".zip")
         }

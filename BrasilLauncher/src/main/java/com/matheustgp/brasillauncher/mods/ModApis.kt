@@ -97,6 +97,10 @@ internal val modDownloadClient: OkHttpClient by lazy {
 }
 
 internal fun httpGetJson(url: okhttp3.HttpUrl, headers: Map<String, String>): JsonElement {
+    // Build sem a chave do CurseForge: explica em vez de mostrar um "HTTP 403" sem sentido para o jogador
+    if (url.host == "api.curseforge.com" && headers["x-api-key"].isNullOrBlank()) {
+        throw ModApiException(AppStrings.get(R.string.bl_curseforge_sem_chave))
+    }
     val request = Request.Builder().url(url).apply { headers.forEach { (k, v) -> header(k, v) } }.build()
     try {
         modHttpClient.newCall(request).execute().use { response ->

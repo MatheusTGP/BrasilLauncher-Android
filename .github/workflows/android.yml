@@ -9,7 +9,7 @@ name: Android CI
 #   KEYSTORE_PASSWORD    senha da keystore
 #   KEY_ALIAS            alias da chave
 #   KEY_PASSWORD         senha da chave
-#   CURSEFORGE_API_KEY   chave da API do CurseForge (sem ela, a busca de mods do CurseForge fica desligada)
+#   CURSEFORGE_API_KEY   chave da API do CurseForge (sem ela, o CurseForge fica desligado; a chave nunca vai no código)
 # Sem a keystore, o APK sai assinado com a chave de debug: roda, mas não é o APK oficial.
 
 on:

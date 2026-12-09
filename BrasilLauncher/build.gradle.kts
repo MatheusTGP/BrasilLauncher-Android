@@ -14,14 +14,18 @@ plugins {
 apply(plugin = "stringfog")
 
 val getCFApiKey = {
-    System.getenv("CURSEFORGE_API_KEY") ?: run {
-        val curseforgeKeyFile = File(rootDir, "curseforge_key.txt")
-        if (curseforgeKeyFile.canRead() && curseforgeKeyFile.isFile) {
-            curseforgeKeyFile.readText()
-        } else {
-            logger.warn("BUILD: You have no CurseForge key, the curseforge api will get disabled !")
-            "$2a$10$5jD33dmKUfe1nW8qjUofUOxmHrzlb3S2gBJNKEHN.BDvFZRn1hsCG"
-        }
+    // A chave do CurseForge NUNCA vai para o repositório: vem do segredo do CI ou de um arquivo local ignorado pelo
+    // git (curseforge_key.txt na raiz, ou curseforge.key= no local.properties). Segredo ausente no GitHub Actions
+    // chega como variável VAZIA (não nula), por isso o teste de vazio.
+    val fromEnv = System.getenv("CURSEFORGE_API_KEY")?.trim()?.takeIf { it.isNotEmpty() }
+    val fromFile = File(rootDir, "curseforge_key.txt").takeIf { it.canRead() && it.isFile }
+        ?.readText()?.trim()?.takeIf { it.isNotEmpty() }
+    val fromLocalProperties = File(rootDir, "local.properties").takeIf { it.canRead() && it.isFile }?.let { file ->
+        Properties().apply { file.inputStream().use { load(it) } }.getProperty("curseforge.key")?.trim()?.takeIf { it.isNotEmpty() }
+    }
+    fromEnv ?: fromFile ?: fromLocalProperties ?: run {
+        logger.warn("BUILD: no CurseForge key (CURSEFORGE_API_KEY, curseforge_key.txt or local.properties curseforge.key): CurseForge will be disabled")
+        ""
     }
 }
 

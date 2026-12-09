@@ -51,18 +51,18 @@ class VersionInfoUtils {
                 val json = Tools.read(jsonFile)
                 val jsonObject = JsonParser.parseString(json).asJsonObject
                 val (versionId, loaderInfo) = detectMinecraftAndLoader(jsonObject)
-                VersionInfo(versionId, loaderInfo?.let { arrayOf(it) })
+                VersionInfo(versionId, loaderInfo.takeIf { it.isNotEmpty() }?.toTypedArray())
             }.getOrElse {
                 Logging.e("VersionInfoUtils", "Error parsing version json", it)
                 null
             }
         }
 
-        private fun detectMinecraftAndLoader(versionJson: JsonObject): Pair<String, VersionInfo.LoaderInfo?> {
+        private fun detectMinecraftAndLoader(versionJson: JsonObject): Pair<String, List<VersionInfo.LoaderInfo>> {
             val mcVersion = extractMinecraftVersion(versionJson).also {
                 Logging.i("VersionInfoUtils", "Detected Minecraft version: $it")
             }
-            val loaderInfo = detectModLoader(versionJson)?.also {
+            val loaderInfo = detectModLoaders(versionJson).also {
                 Logging.i("VersionInfoUtils", "Detected ModLoader: $it")
             }
             return mcVersion to loaderInfo
@@ -99,10 +99,17 @@ class VersionInfoUtils {
             else LOADER_DETECTORS.firstNotNullOfOrNull { it(id) } ?: id
         }
 
-        private fun detectModLoader(versionJson: JsonObject): VersionInfo.LoaderInfo? {
+        /**
+         * Todos os loaders da versão, na ordem das bibliotecas. Antes parava no primeiro: Forge + OptiFine (ou o
+         * contrário) ficava só com um deles, e a tela de mods filtrava/avisava pelo loader errado.
+         */
+        private fun detectModLoaders(versionJson: JsonObject): List<VersionInfo.LoaderInfo> {
             // LabyMod 3: o jar do cliente é o do LabyMod; o LabyModSource marca o JSON com a versão
             versionJson.get("_labymod")?.takeIf { it.isJsonPrimitive }?.asString?.takeIf { it.isNotBlank() }
-                ?.let { return VersionInfo.LoaderInfo("LabyMod", it) }
+                ?.let { return listOf(VersionInfo.LoaderInfo("LabyMod", it)) }
+
+            val found = LinkedHashMap<String, VersionInfo.LoaderInfo>()
+            fun add(info: VersionInfo.LoaderInfo) { found.putIfAbsent(info.name, info) }
 
             versionJson.getAsJsonArray("libraries")?.forEach { libElement ->
                 val lib = libElement.asJsonObject
@@ -113,7 +120,7 @@ class VersionInfoUtils {
                 when {
                     //Fabric
                     group == "net.fabricmc" && artifact == "fabric-loader" ->
-                        return VersionInfo.LoaderInfo("Fabric", version)
+                        add(VersionInfo.LoaderInfo("Fabric", version))
 
                     //Forge
                     group == "net.minecraftforge" && (artifact == "forge" || artifact == "fmlloader") -> {
@@ -129,7 +136,7 @@ class VersionInfoUtils {
                             }
                             else -> version
                         }
-                        return VersionInfo.LoaderInfo("Forge", forgeVersion)
+                        add(VersionInfo.LoaderInfo("Forge", forgeVersion))
                     }
 
                     //NeoForge
@@ -138,24 +145,24 @@ class VersionInfoUtils {
                             ?.getAsJsonArray("game")
                             ?.findNeoForgeVersion()
                             ?: version
-                        return VersionInfo.LoaderInfo("NeoForge", neoVersion)
+                        add(VersionInfo.LoaderInfo("NeoForge", neoVersion))
                     }
 
                     //OptiFine
                     (group == "optifine" || group == "net.optifine") && artifact == "OptiFine" ->
-                        return VersionInfo.LoaderInfo("OptiFine", version)
+                        add(VersionInfo.LoaderInfo("OptiFine", version))
 
                     //Quilt
                     group == "org.quiltmc" && artifact == "quilt-loader" ->
-                        return VersionInfo.LoaderInfo("Quilt", version)
+                        add(VersionInfo.LoaderInfo("Quilt", version))
 
                     //LiteLoader
                     group == "com.mumfrey" && artifact == "liteloader" ->
-                        return VersionInfo.LoaderInfo("LiteLoader", version)
+                        add(VersionInfo.LoaderInfo("LiteLoader", version))
                 }
             }
 
-            return null
+            return found.values.toList()
         }
 
         /** O NeoForge guarda a versão nos argumentos do jogo (arguments.game). */

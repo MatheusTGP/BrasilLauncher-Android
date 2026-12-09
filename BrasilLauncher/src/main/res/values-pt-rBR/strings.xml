@@ -1545,6 +1545,16 @@
     <string name="bl_conteudo_apagar_msg">Ele será apagado desta instância. Não dá para desfazer.</string>
     <string name="bl_conteudo_erro">Não foi possível alterar %1$s.</string>
     <string name="bl_conteudo_shader_desligado">Shader desligado: o jogo vai abrir sem ele.</string>
+    <string name="bl_curseforge_sem_chave">O CurseForge não está disponível nesta versão do launcher (sem chave de API). Use o Modrinth.</string>
+    <string name="bl_mod_sem_loader">nenhum loader de mods</string>
+    <string name="bl_mod_loader_incompativel_titulo">Esta instância não carrega este mod</string>
+    <string name="bl_mod_loader_incompativel_msg">%1$s precisa de %2$s, mas a instância %3$s não tem esse loader (tem: %4$s). O jogo vai ignorar o mod. Instale uma versão do Minecraft com %2$s (ou escolha uma instância que tenha) antes.</string>
+    <string name="bl_mod_instalar_mesmo_assim">Instalar mesmo assim</string>
+    <string name="bl_conteudo_importar">Importar do aparelho</string>
+    <string name="bl_conteudo_importados">%1$d arquivo(s) importado(s).</string>
+    <string name="bl_conteudo_importar_ignorados">Ignorados (tipo errado): %1$s</string>
+    <string name="bl_conteudo_fora_da_instancia">%1$d arquivo(s) estão em .minecraft/%2$s, pasta que esta instância não lê (isolamento de versão ligado). Toque para copiar para cá.</string>
+    <string name="bl_conteudo_copiados">%1$d arquivo(s) copiado(s) para esta instância.</string>
     <string name="bl_rinfo_shaders">Shaders</string>
     <string name="bl_rinfo_shaders_sim">Sim. Testado com OptiFine (BSL) e Iris (Complementary). Shaders pesam: espere bem menos FPS.</string>
     <string name="bl_rinfo_shaders_parcial">Parcial: vários pacotes falham neste Mesa antigo. Para shaders, use o Kopper Zink novo.</string>

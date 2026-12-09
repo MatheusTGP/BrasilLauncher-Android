@@ -5,7 +5,7 @@ name: Debug APK
 # Assinados com a chave de debug do repositório (BrasilLauncher/debug.keystore); instalam ao lado do release
 # porque o pacote de debug termina em ".debug".
 #
-# Segredo opcional: CURSEFORGE_API_KEY (sem ele, a busca de mods do CurseForge fica desligada).
+# Segredo opcional: CURSEFORGE_API_KEY (sem ele, o CurseForge fica desligado; a chave nunca vai no código).
 
 on:
   workflow_dispatch:

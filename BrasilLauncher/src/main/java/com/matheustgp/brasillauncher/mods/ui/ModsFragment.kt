@@ -12,6 +12,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
 import com.matheustgp.brasillauncher.modpack.ModpackInstaller
 import com.matheustgp.brasillauncher.task.TaskExecutors
+import com.matheustgp.brasillauncher.utils.Logging
 import java.io.File
 import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -216,6 +217,7 @@ class ModsFragment : Fragment(R.layout.fragment_brasil_mods) {
                 page++
                 setStatus(if (adapter.itemCount == 0) AppStrings.get(R.string.bl_nada_encontrado) else null)
             }.onFailure { e ->
+                Logging.e(TAG, "Busca falhou (${platform.displayName}, ${query.kind}, mc=${query.mcVersion}, loader=${query.loader})", e)
                 endReached = true
                 if (page == 0) setStatus(null, error = true)
                 else Toast.makeText(requireContext(), e.message ?: AppStrings.get(R.string.bl_erro_ao_buscar), Toast.LENGTH_SHORT).show()
@@ -253,7 +255,9 @@ class ModsFragment : Fragment(R.layout.fragment_brasil_mods) {
                         onDone()
                         return
                     }
-                    install(close, files, version, file, ModApi.of(project.platform), mcVersion, loader, onDone)
+                    confirmLoader(version, file, onCancel = onDone) {
+                        install(close, files, version, file, ModApi.of(project.platform), mcVersion, loader, onDone)
+                    }
                 }
 
                 override fun openImage(images: List<ModImage>, index: Int) = openImageViewer(images, index)
@@ -287,6 +291,31 @@ class ModsFragment : Fragment(R.layout.fragment_brasil_mods) {
         updateInfo(start)
         viewer.viewerClose.setOnClickListener { dialog.dismiss() }
         dialog.show()
+    }
+
+    /**
+     * Mod de Fabric/Forge/... numa instância sem esse loader (ex.: a 1.20.1 pura) nunca carrega, e o jogador só via
+     * "o mod não funciona". Antes de baixar, avisa qual loader falta; dá para instalar mesmo assim.
+     */
+    private fun confirmLoader(version: Version, file: ModFile, onCancel: () -> Unit, proceed: () -> Unit) {
+        if (kind != ModKind.MOD) return proceed()
+        val instanceLoaders = version.getVersionInfo()?.loaderInfo
+            ?.map { ModLoaderFilter.fromName(it.name) }?.filter { it != ModLoaderFilter.ANY }.orEmpty()
+        val fileLoaders = file.loaders.map { ModLoaderFilter.fromName(it) }.filter { it != ModLoaderFilter.ANY }
+        // Quilt carrega mods de Fabric
+        val compatible = fileLoaders.isEmpty() || fileLoaders.any { it in instanceLoaders } ||
+            (ModLoaderFilter.QUILT in instanceLoaders && ModLoaderFilter.FABRIC in fileLoaders)
+        if (compatible) return proceed()
+        val needed = fileLoaders.distinct().joinToString(" / ") { it.displayName }
+        val has = instanceLoaders.joinToString(" / ") { it.displayName }.ifEmpty { AppStrings.get(R.string.bl_mod_sem_loader) }
+        Logging.i(TAG, "Mod ${file.fileName} pede $needed; instância ${version.getVersionName()} tem $has")
+        AlertDialog.Builder(requireContext(), R.style.CustomAlertDialogTheme)
+            .setTitle(AppStrings.get(R.string.bl_mod_loader_incompativel_titulo))
+            .setMessage(AppStrings.get(R.string.bl_mod_loader_incompativel_msg, file.name, needed, version.getVersionName(), has))
+            .setPositiveButton(AppStrings.get(R.string.bl_mod_instalar_mesmo_assim)) { _, _ -> proceed() }
+            .setNegativeButton(AppStrings.get(R.string.bl_cancelar)) { _, _ -> onCancel() }
+            .setOnCancelListener { onCancel() }
+            .show()
     }
 
     /**
@@ -392,7 +421,10 @@ class ModsFragment : Fragment(R.layout.fragment_brasil_mods) {
                         }
                     }
                 }
-                result.onSuccess { saved += it.name }.onFailure { failure = it }
+                result.onSuccess { saved += it.name }.onFailure {
+                    Logging.e(TAG, "Download falhou: ${file.downloadUrl}", it)
+                    failure = it
+                }
                 if (failure != null) break
             }
             onDone()
@@ -469,6 +501,10 @@ class ModsFragment : Fragment(R.layout.fragment_brasil_mods) {
 
     private fun startModpackInstall(activity: android.app.Activity, archive: File) {
         ModpackInstaller.install(activity, archive) { archive.delete() }
+    }
+
+    private companion object {
+        const val TAG = "ModsFragment"
     }
 
     override fun onDestroyView() {

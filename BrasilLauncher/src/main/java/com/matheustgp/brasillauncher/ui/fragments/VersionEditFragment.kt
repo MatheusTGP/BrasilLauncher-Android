@@ -297,7 +297,9 @@ class VersionEditFragment : Fragment(R.layout.fragment_version_edit) {
         header(parent, AppStrings.get(R.string.bl_tipo_de_instalacao))
         val info = version.getVersionInfo()
         val loader = info?.loaderInfo?.firstOrNull()
-        infoRow(parent, AppStrings.get(R.string.bl_carregador_de_mods), loader?.name?.takeIf { it.isNotBlank() } ?: AppStrings.get(R.string.bl_nenhum_vanilla))
+        // Forge + OptiFine aparecem os dois
+        val loaderNames = info?.loaderInfo?.map { it.name }?.filter { it.isNotBlank() }?.joinToString(" + ")
+        infoRow(parent, AppStrings.get(R.string.bl_carregador_de_mods), loaderNames?.takeIf { it.isNotBlank() } ?: AppStrings.get(R.string.bl_nenhum_vanilla))
         loader?.version?.takeIf { it.isNotBlank() }?.let { infoRow(parent, AppStrings.get(R.string.bl_versao_do_carregador), it) }
         infoRow(parent, AppStrings.get(R.string.bl_versao_do_minecraft), info?.minecraftVersion ?: AppStrings.get(R.string.bl_desconhecida))
 
