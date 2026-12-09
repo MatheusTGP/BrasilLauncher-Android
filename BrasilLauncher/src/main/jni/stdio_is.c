@@ -39,6 +39,47 @@ static bool recordBuffer(char* buf, ssize_t len) {
     return true;
 }
 
+/*
+ * NewStringUTF só aceita "UTF-8 modificado". A saída do jogo chega em pedaços de até 2 KB que podem cortar um caractere
+ * acentuado no meio, e pode trazer emoji (4 bytes) ou bytes que não são UTF-8. Com o CheckJNI ligado (todo APK debug)
+ * isso abortava o processo do jogo ("input is not valid Modified UTF-8"); sem ele, o texto chegava quebrado.
+ * Copia [in] para [out] só com sequências válidas de 1 a 3 bytes; o resto vira '?'. Uma sequência incompleta no fim
+ * do pedaço não é copiada: devolve quantos bytes do fim ficaram para juntar com a próxima leitura.
+ */
+static size_t sanitize_modified_utf8(const unsigned char *in, size_t len, char *out, size_t *outLen) {
+    size_t i = 0, o = 0;
+    while (i < len) {
+        unsigned char c = in[i];
+        size_t need;
+        if (c == 0) { i++; continue; }
+        if (c < 0x80) { out[o++] = (char) c; i++; continue; }
+        if (c >= 0xC2 && c <= 0xDF) need = 2;
+        else if (c >= 0xE0 && c <= 0xEF) need = 3;
+        else if (c >= 0xF0 && c <= 0xF4) need = 4;
+        else { out[o++] = '?'; i++; continue; }
+        if (i + need > len) {
+            // Pode ser só o começo de um caractere que termina na próxima leitura
+            bool prefixOk = true;
+            for (size_t k = i + 1; k < len; k++) if ((in[k] & 0xC0) != 0x80) { prefixOk = false; break; }
+            if (prefixOk) break;
+            out[o++] = '?'; i++; continue;
+        }
+        bool ok = true;
+        for (size_t k = 1; k < need; k++) if ((in[i + k] & 0xC0) != 0x80) { ok = false; break; }
+        if (ok && need == 3) {
+            unsigned char c1 = in[i + 1];
+            if ((c == 0xE0 && c1 < 0xA0) || (c == 0xED && c1 >= 0xA0)) ok = false; // longa demais / surrogate
+        }
+        if (!ok) { out[o++] = '?'; i++; continue; }
+        if (need == 4) { out[o++] = '?'; i += 4; continue; } // fora do BMP: o UTF-8 modificado não aceita 4 bytes
+        memcpy(out + o, in + i, need);
+        o += need;
+        i += need;
+    }
+    *outLen = o;
+    return len - i;
+}
+
 static void *logger_thread(void *unused) {
     (void) unused;
     JNIEnv *env;
@@ -49,20 +90,30 @@ static void *logger_thread(void *unused) {
 
     ssize_t  rsize;
     char buf[2050];
+    unsigned char raw[2050 + 4];
+    size_t carry = 0;
 
-    while ((rsize = read(pfd[0], buf, sizeof(buf)-1)) > 0)
+    while ((rsize = read(pfd[0], raw + carry, sizeof(buf) - 1 - carry)) > 0)
     {
-        bool shouldRecordString = recordBuffer(buf, rsize); //record with newline int latestlog
-        if (buf[rsize-1]=='\n')
+        size_t total = carry + (size_t) rsize;
+        bool shouldRecordString = recordBuffer((char *) raw + carry, rsize); //record with newline int latestlog
+        size_t clean = 0;
+        size_t left = sanitize_modified_utf8(raw, total, buf, &clean);
+        if (left > 0) memmove(raw, raw + total - left, left);
+        carry = left;
+        if (clean > 0 && buf[clean-1]=='\n')
         {
-            rsize=rsize-1; //truncate
+            clean=clean-1; //truncate
         }
-        buf[rsize]=0x00;
-        if (shouldRecordString && logListener != NULL)
+        buf[clean]=0x00;
+        if (shouldRecordString && logListener != NULL && clean > 0)
         {
             writeString = (*env)->NewStringUTF(env, buf); //send to app without newline
-            (*env)->CallVoidMethod(env, logListener, logger_onEventLogged, writeString);
-            (*env)->DeleteLocalRef(env, writeString);
+            if (writeString != NULL) {
+                (*env)->CallVoidMethod(env, logListener, logger_onEventLogged, writeString);
+                (*env)->DeleteLocalRef(env, writeString);
+            }
+            if ((*env)->ExceptionCheck(env)) (*env)->ExceptionClear(env);
         }
     }
     (*dvm)->DetachCurrentThread(dvm);
