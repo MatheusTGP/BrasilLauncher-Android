@@ -43,6 +43,8 @@ public class SDLDummyEdit extends View implements View.OnKeyListener
     //
     @Override
     public boolean onKeyPreIme (int keyCode, KeyEvent event) {
+        // BrasilLauncher: teclado físico vai direto ao jogo; o IME consumia WASD/TAB/ESC enquanto este campo tinha foco
+        if (com.matheustgp.brasillauncher.GameActivity.dispatchHardwareKeyBeforeIme(event)) return true;
         // As seen on StackOverflow: http://stackoverflow.com/questions/7634346/keyboard-hide-event
         // FIXME: Discussion at http://bugzilla.libsdl.org/show_bug.cgi?id=1639
         // FIXME: This is not a 100% effective solution to the problem of detecting if the keyboard is showing or not

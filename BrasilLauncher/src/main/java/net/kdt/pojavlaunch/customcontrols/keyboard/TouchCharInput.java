@@ -55,6 +55,14 @@ public class TouchCharInput extends androidx.appcompat.widget.AppCompatEditText 
      */
     @Override
     public boolean onKeyPreIme(final int keyCode, final KeyEvent event) {
+        // Teclado físico: a tecla vai direto ao jogo (com o caractere), senão o IME pode consumir WASD/TAB/ESC
+        if (com.matheustgp.brasillauncher.GameActivity.dispatchHardwareKeyBeforeIme(event)) {
+            if (event.getAction() == KeyEvent.ACTION_UP
+                    && (keyCode == KeyEvent.KEYCODE_ESCAPE || keyCode == KeyEvent.KEYCODE_BACK)) {
+                disable();
+            }
+            return true;
+        }
         if (event.getKeyCode() == KeyEvent.KEYCODE_BACK && event.getAction() == KeyEvent.ACTION_UP) {
             disable();
         }

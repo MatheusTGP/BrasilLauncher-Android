@@ -830,6 +830,27 @@ public class GameActivity extends BaseActivity implements ControlButtonMenuListe
         if (binding != null) binding.mainTouchCharInput.switchKeyboardState();
     }
 
+    /**
+     * Teclado físico com um campo de texto focado (o campo do SDL no Minecraft 26+, que fica ativo durante o jogo,
+     * ou o campo do teclado virtual): o Android entrega a tecla primeiro ao teclado do sistema (IME), antes da
+     * Activity. Vários teclados (Samsung, Xiaomi, SwiftKey...) consomem a tecla física e devolvem só texto: W, A, S e D
+     * viravam letras digitadas (o personagem não andava ou dava um passo só), TAB e ESC sumiam. Chamado no
+     * onKeyPreIme desses campos, entrega a tecla direto ao jogo pelo mesmo caminho de {@link #dispatchKeyEvent}.
+     * @return true se o jogo usou a tecla (o IME não a recebe)
+     */
+    public static boolean dispatchHardwareKeyBeforeIme(KeyEvent event) {
+        if (!isHardwareKeyboardEvent(event)) return false;
+        GameActivity activity = sInstance == null ? null : sInstance.get();
+        if (activity == null || binding == null || activity.isInEditor || activity.isFinishing()) return false;
+        return activity.dispatchKeyEvent(event);
+    }
+
+    /** Tecla vinda de fora do teclado virtual (teclado USB/Bluetooth, scrcpy, Phone Link, Multi Control/DeX, apps de teclado remoto). As teclas geradas pelo teclado virtual não passam pelo onKeyPreIme. */
+    public static boolean isHardwareKeyboardEvent(KeyEvent event) {
+        if ((event.getFlags() & KeyEvent.FLAG_SOFT_KEYBOARD) != 0) return false;
+        return event.isFromSource(InputDevice.SOURCE_KEYBOARD);
+    }
+
     private static void setUri(Context context, String input) {
         if(input.startsWith("file:")) {
             int truncLength = 5;

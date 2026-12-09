@@ -3,6 +3,7 @@ package net.kdt.pojavlaunch;
 import static com.matheustgp.brasillauncher.context.ContextExecutor.getString;
 import static org.lwjgl.glfw.CallbackBridge.sendKeyPress;
 
+import android.view.KeyCharacterMap;
 import android.view.KeyEvent;
 
 import com.matheustgp.brasillauncher.R;
@@ -186,14 +187,44 @@ public class EfficientAndroidLWJGLKeycode {
         CallbackBridge.holdingNumlock = keyEvent.isNumLockOn();
         CallbackBridge.holdingShift = keyEvent.isShiftPressed();
 
-        System.out.println(keyEvent.getKeyCode() + " " +keyEvent.getDisplayLabel());
-        char key = (char)(keyEvent.getUnicodeChar() != 0 ? keyEvent.getUnicodeChar() : '\u0000');
+        char key = keyEvent.getAction() == KeyEvent.ACTION_DOWN ? resolveTypedChar(keyEvent) : '\u0000';
         sendKeyPress(
                 getValueByIndex(valueIndex),
                 key,
                 0,
                 CallbackBridge.getCurrentMods(),
                 keyEvent.getAction() == KeyEvent.ACTION_DOWN);
+    }
+
+    /** Acento "morto" (´ ` ~ ^ ¨ do teclado ABNT2) esperando a próxima letra; 0 se nenhum. */
+    private static int sPendingAccent = 0;
+
+    /**
+     * Caractere digitado pela tecla, juntando acentos de teclas mortas (´ + e = é). Antes o acento ia sozinho como
+     * um caractere combinante inválido e a letra saía sem acento no chat quando o teclado físico não passava pelo IME.
+     */
+    private static char resolveTypedChar(KeyEvent keyEvent) {
+        int unicode = keyEvent.getUnicodeChar();
+        if (unicode == 0) return '\u0000'; // Shift, Ctrl, setas etc.: não consomem o acento pendente
+        if ((unicode & KeyCharacterMap.COMBINING_ACCENT) != 0) {
+            int accent = unicode & KeyCharacterMap.COMBINING_ACCENT_MASK;
+            if (sPendingAccent != 0) {
+                // Acento duas vezes (´´) ou trocado: escreve o anterior e fica com o novo pendente, como no PC
+                int previous = sPendingAccent;
+                sPendingAccent = accent;
+                int spacing = KeyEvent.getDeadChar(previous, ' ');
+                return spacing != 0 ? (char) spacing : '\u0000';
+            }
+            sPendingAccent = accent;
+            return '\u0000';
+        }
+        if (sPendingAccent != 0) {
+            int accent = sPendingAccent;
+            sPendingAccent = 0;
+            int composed = KeyEvent.getDeadChar(accent, unicode);
+            if (composed != 0) return (char) composed;
+        }
+        return (char) unicode;
     }
 
     public static short getValueByIndex(int index) {
