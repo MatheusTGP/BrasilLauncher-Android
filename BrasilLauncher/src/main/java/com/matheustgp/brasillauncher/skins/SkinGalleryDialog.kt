@@ -73,9 +73,11 @@ class SkinGalleryDialog(private val activity: Activity, private val onApplied: (
     fun show() {
         val dialog = AlertDialog.Builder(activity, R.style.CustomAlertDialogTheme)
             .setView(binding.root)
-            .setNegativeButton(AppStrings.get(R.string.bl_fechar), null)
             .create()
         dialog.setOnDismissListener { scope.cancel() }
+        // "Fechar" fica no cabeçalho: a barra de botões do AlertDialog roubava altura
+        // e, em telas baixas, empurrava "Guardar"/"Usar" para fora da tela.
+        binding.galleryCloseButton.setOnClickListener { dialog.dismiss() }
 
         val layoutManager = GridLayoutManager(activity, 3)
         binding.galleryList.layoutManager = layoutManager
