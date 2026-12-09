@@ -3,7 +3,7 @@
     <!-- Gerado: paletas do tema ESCURO, um overlay por cor de destaque. -->
     <style name="ThemeOverlay.Brasil.Orange" parent="">
         <item name="themeAccent">#FF9A3D</item>
-        <item name="themeAccentDark">#E8751A</item>
+        <item name="themeAccentDark">#B75B12</item>
         <item name="themeAccentSoft">#4A2B13</item>
         <item name="themeAccentA22">#22FF9A3D</item>
         <item name="themeAccentA33">#33FF9A3D</item>
@@ -25,12 +25,12 @@
     </style>
 
     <style name="ThemeOverlay.Brasil.Purple" parent="">
-        <item name="themeAccent">#983DFF</item>
+        <item name="themeAccent">#AB61FF</item>
         <item name="themeAccentDark">#7A1AE8</item>
         <item name="themeAccentSoft">#2D134A</item>
-        <item name="themeAccentA22">#22983DFF</item>
-        <item name="themeAccentA33">#33983DFF</item>
-        <item name="themeAccentA55">#55983DFF</item>
+        <item name="themeAccentA22">#22AB61FF</item>
+        <item name="themeAccentA33">#33AB61FF</item>
+        <item name="themeAccentA55">#55AB61FF</item>
         <item name="themeBackground">#0D0614</item>
         <item name="themeBackgroundDeep">#10071A</item>
         <item name="themeSurface">#120A1C</item>
@@ -49,7 +49,7 @@
 
     <style name="ThemeOverlay.Brasil.Blue" parent="">
         <item name="themeAccent">#3D91FF</item>
-        <item name="themeAccentDark">#1A73E8</item>
+        <item name="themeAccentDark">#1771E8</item>
         <item name="themeAccentSoft">#132B4A</item>
         <item name="themeAccentA22">#223D91FF</item>
         <item name="themeAccentA33">#333D91FF</item>
@@ -72,7 +72,7 @@
 
     <style name="ThemeOverlay.Brasil.Green" parent="">
         <item name="themeAccent">#3DFF84</item>
-        <item name="themeAccentDark">#1AE866</item>
+        <item name="themeAccentDark">#0E873A</item>
         <item name="themeAccentSoft">#134A27</item>
         <item name="themeAccentA22">#223DFF84</item>
         <item name="themeAccentA33">#333DFF84</item>
@@ -94,12 +94,12 @@
     </style>
 
     <style name="ThemeOverlay.Brasil.Red" parent="">
-        <item name="themeAccent">#FF3D4D</item>
-        <item name="themeAccentDark">#E81A2B</item>
+        <item name="themeAccent">#FF4857</item>
+        <item name="themeAccentDark">#E71728</item>
         <item name="themeAccentSoft">#4A1318</item>
-        <item name="themeAccentA22">#22FF3D4D</item>
-        <item name="themeAccentA33">#33FF3D4D</item>
-        <item name="themeAccentA55">#55FF3D4D</item>
+        <item name="themeAccentA22">#22FF4857</item>
+        <item name="themeAccentA33">#33FF4857</item>
+        <item name="themeAccentA55">#55FF4857</item>
         <item name="themeBackground">#140607</item>
         <item name="themeBackgroundDeep">#1A0709</item>
         <item name="themeSurface">#1C0A0B</item>
@@ -118,7 +118,7 @@
 
     <style name="ThemeOverlay.Brasil.Pink" parent="">
         <item name="themeAccent">#FF3D8E</item>
-        <item name="themeAccentDark">#E8176E</item>
+        <item name="themeAccentDark">#E2166B</item>
         <item name="themeAccentSoft">#451127</item>
         <item name="themeAccentA22">#22FF3D8E</item>
         <item name="themeAccentA33">#33FF3D8E</item>
@@ -141,7 +141,7 @@
 
     <style name="ThemeOverlay.Brasil.Magenta" parent="">
         <item name="themeAccent">#FF3DFF</item>
-        <item name="themeAccentDark">#E817E8</item>
+        <item name="themeAccentDark">#CC14CC</item>
         <item name="themeAccentSoft">#451145</item>
         <item name="themeAccentA22">#22FF3DFF</item>
         <item name="themeAccentA33">#33FF3DFF</item>
@@ -187,7 +187,7 @@
 
     <style name="ThemeOverlay.Brasil.Cyan" parent="">
         <item name="themeAccent">#3DD8FF</item>
-        <item name="themeAccentDark">#17BEE8</item>
+        <item name="themeAccentDark">#0F7F9B</item>
         <item name="themeAccentSoft">#113B45</item>
         <item name="themeAccentA22">#223DD8FF</item>
         <item name="themeAccentA33">#333DD8FF</item>
@@ -210,7 +210,7 @@
 
     <style name="ThemeOverlay.Brasil.Teal" parent="">
         <item name="themeAccent">#3DFFD8</item>
-        <item name="themeAccentDark">#17E8BE</item>
+        <item name="themeAccentDark">#0D846C</item>
         <item name="themeAccentSoft">#11453B</item>
         <item name="themeAccentA22">#223DFFD8</item>
         <item name="themeAccentA33">#333DFFD8</item>
@@ -233,7 +233,7 @@
 
     <style name="ThemeOverlay.Brasil.Lime" parent="">
         <item name="themeAccent">#A5FF3D</item>
-        <item name="themeAccentDark">#86E817</item>
+        <item name="themeAccentDark">#4C830D</item>
         <item name="themeAccentSoft">#2D4511</item>
         <item name="themeAccentA22">#22A5FF3D</item>
         <item name="themeAccentA33">#33A5FF3D</item>
@@ -256,7 +256,7 @@
 
     <style name="ThemeOverlay.Brasil.Yellow" parent="">
         <item name="themeAccent">#FFCF3D</item>
-        <item name="themeAccentDark">#E8B417</item>
+        <item name="themeAccentDark">#91700E</item>
         <item name="themeAccentSoft">#453811</item>
         <item name="themeAccentA22">#22FFCF3D</item>
         <item name="themeAccentA33">#33FFCF3D</item>
@@ -279,7 +279,7 @@
 
     <style name="ThemeOverlay.Brasil.Graphite" parent="">
         <item name="themeAccent">#929AAA</item>
-        <item name="themeAccentDark">#737B8C</item>
+        <item name="themeAccentDark">#6D7585</item>
         <item name="themeAccentSoft">#282A2E</item>
         <item name="themeAccentA22">#22929AAA</item>
         <item name="themeAccentA33">#33929AAA</item>

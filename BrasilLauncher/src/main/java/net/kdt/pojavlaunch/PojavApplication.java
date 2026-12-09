@@ -108,17 +108,11 @@ public class PojavApplication extends Application {
 			startActivity(ferrorIntent);
 		}
 
-		String launcherTheme = AllSettings.getLauncherTheme().getValue();
-		if (!Objects.equals(launcherTheme, "system")) {
-			switch (launcherTheme) {
-				case "light" :
-					AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO);
-					break;
-				case "dark" :
-					AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES);
-					break;
-			}
-		}
+		// Modo claro/escuro salvo em "Tema". Precisa rodar em toda abertura do app: o AppCompat não guarda essa escolha.
+		// O ThemeManager também força o modo escuro no AMOLED e no Clássico (o padrão), que só têm cores escuras; antes
+		// isso só acontecia ao trocar a cor, então em aparelhos com o sistema no modo claro o Clássico abria com texto
+		// e ícones escuros sobre o fundo escuro.
+		com.matheustgp.brasillauncher.ui.ThemeManager.applyDayNight();
 	}
 
 	@Override

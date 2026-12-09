@@ -20,12 +20,13 @@ package com.matheustgp.brasillauncher.ui
 
 import com.matheustgp.brasillauncher.utils.AppStrings
 import android.app.Activity
+import android.content.Context
 import androidx.annotation.StyleRes
 import androidx.appcompat.app.AppCompatDelegate
 import com.matheustgp.brasillauncher.R
 import com.matheustgp.brasillauncher.setting.AllSettings
 
-/** Cores de destaque disponíveis. [swatch] é a cor mostrada na bolinha do seletor. */
+/** Cores de destaque disponíveis. [swatch] é o tom de referência da cor (o mesmo nos dois modos); a bolinha do seletor usa [swatchFor]. */
 enum class ThemeColor(
     val id: String,
     val label: String,
@@ -49,6 +50,19 @@ enum class ThemeColor(
     AMOLED("amoled", AppStrings.get(R.string.bl_preto_e_branco_amoled), R.style.ThemeOverlay_Brasil_Amoled, 0xFFFFFFFF.toInt()),
     /** Tema Clássico: cinza escuro, verde e botões com relevo (troca também os desenhos, não só as cores); força o modo escuro. */
     CLASSIC("classic", AppStrings.get(R.string.bl_classico), R.style.ThemeOverlay_Brasil_Classic, 0xFF4FA83A.toInt());
+
+    /**
+     * Cor da bolinha no seletor: o destaque de verdade deste overlay no modo atual (claro ou escuro). Antes a bolinha
+     * sempre mostrava o tom neon do modo escuro, que no tema claro não correspondia à cor aplicada e sumia no fundo branco.
+     */
+    fun swatchFor(context: Context): Int {
+        val a = context.obtainStyledAttributes(overlay, intArrayOf(R.attr.themeAccent))
+        try {
+            return a.getColor(0, swatch)
+        } finally {
+            a.recycle()
+        }
+    }
 
     /** Temas que só existem no modo escuro. */
     val darkOnly: Boolean get() = this == AMOLED || this == CLASSIC

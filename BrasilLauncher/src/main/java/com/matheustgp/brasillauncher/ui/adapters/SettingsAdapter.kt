@@ -220,7 +220,7 @@ class SettingsAdapter(
                         shape = GradientDrawable.RECTANGLE
                         cornerRadius = margin.toFloat()
                     } else shape = GradientDrawable.OVAL
-                    setColor(color.swatch)
+                    setColor(color.swatchFor(context))
                     if (color == ThemeColor.AMOLED) {
                         // A bolinha branca some no fundo preto e o anel de seleção branco não apareceria nela: usa cinza
                         setStroke(margin, if (color == selected) 0xFF8A8A8A.toInt() else 0xFF4A4A4A.toInt())

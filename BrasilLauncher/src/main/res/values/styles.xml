@@ -5,6 +5,8 @@
         <item name="windowActionBar">false</item>
         <item name="android:windowFullscreen">true</item>
         <item name="android:windowContentOverlay">@null</item>
+        <!-- O launcher já tem tema escuro próprio: impede o "modo escuro forçado" da MIUI/One UI/Android 10+ de inverter as cores -->
+        <item name="android:forceDarkAllowed" tools:targetApi="29">false</item>
         <!-- Splash do sistema (Android 12+): a logo do BrasilLauncher no fundo escuro -->
         <item name="android:windowSplashScreenBackground" tools:targetApi="31">#111312</item>
         <item name="android:windowSplashScreenAnimatedIcon" tools:targetApi="31">@drawable/ic_launcher_foreground</item>
@@ -13,12 +15,12 @@
         <item name="android:scrollbarThumbHorizontal">@color/scrollbar_thumb</item>
         <item name="android:scrollbarThumbVertical">@color/scrollbar_thumb</item>
         <item name="android:textSize">@dimen/_12ssp</item>
-<item name="themeAccent">#E07516</item>
-        <item name="themeAccentDark">#BD5D09</item>
+<item name="themeAccent">#9E5310</item>
+        <item name="themeAccentDark">#B95B09</item>
         <item name="themeAccentSoft">#FFE9D6</item>
-        <item name="themeAccentA22">#22E07516</item>
-        <item name="themeAccentA33">#33E07516</item>
-        <item name="themeAccentA55">#55E07516</item>
+        <item name="themeAccentA22">#229E5310</item>
+        <item name="themeAccentA33">#339E5310</item>
+        <item name="themeAccentA55">#559E5310</item>
         <item name="themeBackground">#F7EFE9</item>
         <item name="themeBackgroundDeep">#F0E3D8</item>
         <item name="themeSurface">#FFFBF7</item>
