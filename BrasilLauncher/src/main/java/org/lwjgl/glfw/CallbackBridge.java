@@ -18,7 +18,7 @@ import net.kdt.pojavlaunch.EfficientAndroidLWJGLKeycode;
 import org.libsdl.app.SDLActivity;
 import java.util.ArrayList;
 
-import dalvik.annotation.stub.CriticalNative;
+import dalvik.annotation.optimization.CriticalNative;
 
 public class CallbackBridge {
     private static final int GLFW_IBEAM_CURSOR = 0x36002;

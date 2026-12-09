@@ -560,25 +560,17 @@ public final class JREUtils {
         // para saber se uma queda de FPS veio do GC; com ele cada pausa aparece com a duração. Não entra se o usuário já
         // definiu o próprio -Xlog nos argumentos.
         boolean hasXlog = false;
-        boolean hasGcChoice = false;
         boolean hasMetaspace = false;
         for (String a : userArgs) {
             if (a.startsWith("-Xlog")) hasXlog = true;
             if (a.startsWith("-XX:MetaspaceSize")) hasMetaspace = true;
-            // O usuário já escolheu coletor ou meta de pausa: respeita
-            if (a.startsWith("-XX:MaxGCPauseMillis") || a.startsWith("-XX:G1MaxNewSizePercent") || (a.startsWith("-XX:+Use") && a.endsWith("GC"))) hasGcChoice = true;
         }
-        // Pausas do G1 de 100 a 140 ms mediram-se no Poco X3 Pro voando (cada uma é uma travada seca): com a meta padrão
-        // (200 ms) o G1 deixa a geração jovem crescer até mais de 1 GB e cada coleta copia muita coisa de uma vez. Meta de
-        // 40 ms + teto de 25% do heap para a geração jovem = coletas mais curtas e frequentes, e muito menos memória tocada
-        // (o heap de 2 GB deixava de ser usado por inteiro). IgnoreUnrecognizedVMOptions: Java antigo sem alguma das flags
-        // continua abrindo.
-        if (!hasGcChoice) {
-            userArgs.add("-XX:+IgnoreUnrecognizedVMOptions");
-            userArgs.add("-XX:+UnlockExperimentalVMOptions");
-            userArgs.add("-XX:MaxGCPauseMillis=40");
-            userArgs.add("-XX:G1MaxNewSizePercent=25");
-        }
+        // Coletor de lixo: fica no padrão do Java (G1 com meta de pausa de 200 ms), como nos outros launchers. A meta de
+        // 40 ms com teto de 25% para a geração jovem só foi medida no Poco X3 Pro; em celulares mais fracos a cópia não
+        // cabe em 40 ms, o G1 encolhe a geração jovem ao mínimo e passa a coletar várias vezes por segundo (travadinhas
+        // constantes e menos FPS). Quem quiser ajustar ainda pode pôr as flags nos argumentos da JVM.
+        // O Java 8 não conhece o -Xlog: sem isto ele se recusaria a abrir
+        userArgs.add("-XX:+IgnoreUnrecognizedVMOptions");
         // Metaspace inicial maior: ao abrir, o Minecraft carrega dezenas de milhares de classes e o Metaspace pequeno do
         // padrão disparava 6 a 8 coletas "Metadata GC Threshold" (ciclos concorrentes inteiros) só durante o carregamento
         if (!hasMetaspace) userArgs.add("-XX:MetaspaceSize=256m");

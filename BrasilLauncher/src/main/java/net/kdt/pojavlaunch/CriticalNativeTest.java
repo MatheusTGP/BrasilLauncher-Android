@@ -1,6 +1,6 @@
 package net.kdt.pojavlaunch;
 
-import dalvik.annotation.stub.CriticalNative;
+import dalvik.annotation.optimization.CriticalNative;
 
 public class CriticalNativeTest {
     @CriticalNative

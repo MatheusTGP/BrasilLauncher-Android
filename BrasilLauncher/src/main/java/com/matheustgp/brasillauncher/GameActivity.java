@@ -337,9 +337,25 @@ public class GameActivity extends BaseActivity implements ControlButtonMenuListe
             java.util.regex.Pattern.compile("Exception in thread \"(Minecraft main thread|Client thread)\"");
     private static final long FATAL_POLL_MS = 2000L;
     private static final int FATAL_MAX_READ = 256 * 1024;
-    private long mFatalWatchStart;
-    private long mFatalWatchOffset;
-    private boolean mFatalHandled;
+    private volatile long mFatalWatchStart;
+    private volatile long mFatalWatchOffset;
+    private volatile boolean mFatalHandled;
+
+    /**
+     * Thread de fundo da vigia do log. A vigia roda durante a partida inteira e lê o latestlog.txt a cada
+     * [FATAL_POLL_MS]; na thread da interface essa leitura (até 256 KB + regex) atrasava os toques e os controles.
+     */
+    private android.os.HandlerThread mLogWatchThread;
+    private Handler mLogWatchHandler;
+
+    private Handler logWatchHandler() {
+        if (mLogWatchHandler == null) {
+            mLogWatchThread = new android.os.HandlerThread("LogWatch", android.os.Process.THREAD_PRIORITY_BACKGROUND);
+            mLogWatchThread.start();
+            mLogWatchHandler = new Handler(mLogWatchThread.getLooper());
+        }
+        return mLogWatchHandler;
+    }
 
     private final Runnable mFatalPoll = new Runnable() {
         @Override public void run() {
@@ -371,12 +387,12 @@ public class GameActivity extends BaseActivity implements ControlButtonMenuListe
                 // Espera um pouco para o stacktrace inteiro chegar ao arquivo
                 mLaunchHandler.postDelayed(GameActivity.this::handleGameHang, 1500);
             } else {
-                mLaunchHandler.postDelayed(this, FATAL_POLL_MS);
+                logWatchHandler().postDelayed(this, FATAL_POLL_MS);
             }
         }
     };
 
-    private boolean mEverRendered;
+    private volatile boolean mEverRendered;
     /** Quanto tempo (ms) os logs ficam parados, no Forge antigo, antes de contar como travamento. */
     private static final long FML_STALL_MS = 20_000L;
     private static final java.util.regex.Pattern FML_PHASE_LINE =
@@ -432,7 +448,8 @@ public class GameActivity extends BaseActivity implements ControlButtonMenuListe
         mEverRendered = false;
         mFatalWatchStart = System.currentTimeMillis();
         mFatalWatchOffset = 0;
-        mLaunchHandler.postDelayed(mFatalPoll, FATAL_POLL_MS);
+        logWatchHandler().removeCallbacks(mFatalPoll);
+        logWatchHandler().postDelayed(mFatalPoll, FATAL_POLL_MS);
     }
 
     private void startLaunchSplash() {
@@ -722,7 +739,12 @@ public class GameActivity extends BaseActivity implements ControlButtonMenuListe
     protected void onDestroy() {
         super.onDestroy();
         mLaunchHandler.removeCallbacks(mLaunchPoll);
-        mLaunchHandler.removeCallbacks(mFatalPoll);
+        if (mLogWatchHandler != null) {
+            mLogWatchHandler.removeCallbacks(mFatalPoll);
+            mLogWatchThread.quitSafely();
+            mLogWatchHandler = null;
+            mLogWatchThread = null;
+        }
         LanManager.INSTANCE.shutdown();
         LanManager.INSTANCE.detach(this);
         LanNearby.INSTANCE.disableMulticast();
