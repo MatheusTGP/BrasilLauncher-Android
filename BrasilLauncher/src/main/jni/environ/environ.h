@@ -18,6 +18,9 @@ typedef struct {
     int i2;
     int i3;
     int i4;
+    // Scroll fracionário (touchpad/roda de alta resolução) não pode passar pelos campos int
+    double d1;
+    double d2;
 } GLFWInputEvent;
 
 typedef void GLFW_invoke_Char_func(void* window, unsigned int codepoint);
@@ -55,6 +58,10 @@ struct pojav_environ_s {
     jboolean isGrabbing;
     jbyte* keyDownBuffer;
     jbyte* mouseDownBuffer;
+    // Capacidade real dos ByteBuffer do GLFW.java (lida em runtime para não depender de um jar específico)
+    jlong keyDownBufferSize;
+    jlong mouseDownBufferSize;
+    atomic_bool eventQueueOverflowLogged;
     JavaVM* runtimeJavaVMPtr;
     JNIEnv* glfwThreadVmEnv;
     JNIEnv* runtimeJNIEnvPtr_JRE;

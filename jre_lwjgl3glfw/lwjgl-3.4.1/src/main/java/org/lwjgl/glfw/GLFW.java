@@ -557,8 +557,8 @@ public class GLFW
     public static boolean mGLFWIsInputReady;
     private static boolean mGLFWInputPumping;
     private static boolean mGLFWWindowVisibleOnCreation = true;
-    public static final ByteBuffer keyDownBuffer = ByteBuffer.allocateDirect(317);
-    public static final ByteBuffer mouseDownBuffer = ByteBuffer.allocateDirect(8);
+    public static final ByteBuffer keyDownBuffer = ByteBuffer.allocateDirect(GLFW_KEY_LAST - 31 + 1); // tecla K em [K-31]; índice 0 = teclas < 32
+    public static final ByteBuffer mouseDownBuffer = ByteBuffer.allocateDirect(GLFW_MOUSE_BUTTON_LAST + 1);
 
     private static final String PROP_WINDOW_WIDTH = "glfwstub.windowWidth";
     private static final String PROP_WINDOW_HEIGHT= "glfwstub.windowHeight";
@@ -1462,13 +1462,13 @@ public class GLFW
     }
 
     public static int glfwGetKey(@NativeType("GLFWwindow *") long window, int key) {
-        // This is jank, anything asking for int 348 results in an IndexOutOfBounds because idk.
-        // Probably an off-by-one error. This is the 'fix'
-        if (key == GLFW_KEY_LAST){return GLFW_KEY_LAST;}
-        return keyDownBuffer.get(Math.max(0, key-31));
+        // O buffer agora cobre até GLFW_KEY_LAST (antes 348 estourava e o 'fix' devolvia 348, ou seja, MENU sempre "pressionada")
+        if (key < GLFW_KEY_SPACE || key > GLFW_KEY_LAST) return GLFW_RELEASE;
+        return keyDownBuffer.get(key - 31);
     }
 
     public static int glfwGetMouseButton(@NativeType("GLFWwindow *") long window, int button) {
+        if (button < 0 || button > GLFW_MOUSE_BUTTON_LAST) return GLFW_RELEASE;
         return mouseDownBuffer.get(button);
     }
     public static void glfwGetCursorPos(@NativeType("GLFWwindow *") long window, @Nullable @NativeType("double *") DoubleBuffer xpos, @Nullable @NativeType("double *") DoubleBuffer ypos) {

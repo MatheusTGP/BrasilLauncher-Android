@@ -143,6 +143,8 @@ jboolean ensureGlfwNativeBridgeInitialized(JNIEnv *env) {
     jobject mouseDownBufferJ = (*env)->GetStaticObjectField(env, glfwClass, field_mouseDownBuffer);
     jbyte *keyDownBuffer = (*env)->GetDirectBufferAddress(env, keyDownBufferJ);
     jbyte *mouseDownBuffer = (*env)->GetDirectBufferAddress(env, mouseDownBufferJ);
+    jlong keyDownBufferSize = (*env)->GetDirectBufferCapacity(env, keyDownBufferJ);
+    jlong mouseDownBufferSize = (*env)->GetDirectBufferCapacity(env, mouseDownBufferJ);
     (*env)->DeleteLocalRef(env, keyDownBufferJ);
     (*env)->DeleteLocalRef(env, mouseDownBufferJ);
 
@@ -152,6 +154,8 @@ jboolean ensureGlfwNativeBridgeInitialized(JNIEnv *env) {
     pojav_environ->method_glftSetWindowAttrib = method_glftSetWindowAttrib;
     pojav_environ->method_internalWindowSizeChanged = method_internalWindowSizeChanged;
     pojav_environ->method_internalChangeMonitorSize = method_internalChangeMonitorSize;
+    pojav_environ->keyDownBufferSize = keyDownBuffer != NULL && keyDownBufferSize > 0 ? keyDownBufferSize : 0;
+    pojav_environ->mouseDownBufferSize = mouseDownBuffer != NULL && mouseDownBufferSize > 0 ? mouseDownBufferSize : 0;
     pojav_environ->keyDownBuffer = keyDownBuffer;
     pojav_environ->mouseDownBuffer = mouseDownBuffer;
     return JNI_TRUE;
@@ -167,9 +171,13 @@ JNIEXPORT void JNICALL Java_org_lwjgl_glfw_GLFW_nativeInitializeGLFWNativeBridge
     jfieldID field_keyDownBuffer = (*vmEnv)->GetStaticFieldID(vmEnv, pojav_environ->vmGlfwClass, "keyDownBuffer", "Ljava/nio/ByteBuffer;");
     jobject keyDownBufferJ = (*vmEnv)->GetStaticObjectField(vmEnv, pojav_environ->vmGlfwClass, field_keyDownBuffer);
     pojav_environ->keyDownBuffer = (*vmEnv)->GetDirectBufferAddress(vmEnv, keyDownBufferJ);
+    jlong keyDownBufferSize = (*vmEnv)->GetDirectBufferCapacity(vmEnv, keyDownBufferJ);
+    pojav_environ->keyDownBufferSize = pojav_environ->keyDownBuffer != NULL && keyDownBufferSize > 0 ? keyDownBufferSize : 0;
     jfieldID field_mouseDownBuffer = (*vmEnv)->GetStaticFieldID(vmEnv, pojav_environ->vmGlfwClass, "mouseDownBuffer", "Ljava/nio/ByteBuffer;");
     jobject mouseDownBufferJ = (*vmEnv)->GetStaticObjectField(vmEnv, pojav_environ->vmGlfwClass, field_mouseDownBuffer);
     pojav_environ->mouseDownBuffer = (*vmEnv)->GetDirectBufferAddress(vmEnv, mouseDownBufferJ);
+    jlong mouseDownBufferSize = (*vmEnv)->GetDirectBufferCapacity(vmEnv, mouseDownBufferJ);
+    pojav_environ->mouseDownBufferSize = pojav_environ->mouseDownBuffer != NULL && mouseDownBufferSize > 0 ? mouseDownBufferSize : 0;
 }
 
 JNIEXPORT jboolean JNICALL Java_org_lwjgl_glfw_CallbackBridge_nativeNotifyLauncher(JNIEnv* env, __attribute__((unused)) jclass clazz, jint type, jintArray action) {
@@ -189,7 +197,7 @@ void pojavPumpEvents(void* window) {
     size_t targetIndex = pojav_environ->outTargetIndex;
 
     while (targetIndex != index) {
-        GLFWInputEvent event = pojav_environ->events[index];
+        const GLFWInputEvent event = pojav_environ->events[index];
         switch (event.type) {
             case EVENT_TYPE_CHAR:
                 if(pojav_environ->GLFW_invoke_Char) pojav_environ->GLFW_invoke_Char(window, event.i1);
@@ -203,8 +211,11 @@ void pojavPumpEvents(void* window) {
             case EVENT_TYPE_MOUSE_BUTTON:
                 if(pojav_environ->GLFW_invoke_MouseButton) pojav_environ->GLFW_invoke_MouseButton(window, event.i1, event.i2, event.i3);
                 break;
+            case EVENT_TYPE_CURSOR_ENTER:
+                if(pojav_environ->GLFW_invoke_CursorEnter) pojav_environ->GLFW_invoke_CursorEnter(window, event.i1);
+                break;
             case EVENT_TYPE_SCROLL:
-                if(pojav_environ->GLFW_invoke_Scroll) pojav_environ->GLFW_invoke_Scroll(window, event.i1, event.i2);
+                if(pojav_environ->GLFW_invoke_Scroll) pojav_environ->GLFW_invoke_Scroll(window, event.d1, event.d2);
                 break;
             case EVENT_TYPE_FRAMEBUFFER_SIZE:
                 handleFramebufferSizeJava(pojav_environ->showingWindow, event.i1, event.i2);
@@ -314,19 +325,39 @@ Java_org_lwjgl_glfw_GLFW_glfwSetCursorPos(__attribute__((unused)) JNIEnv *env, _
     JavaCritical_org_lwjgl_glfw_GLFW_glfwSetCursorPos(window, xpos, ypos);
 }
 
-void sendData(int type, int i1, int i2, int i3, int i4) {
+static void sendDataFull(int type, int i1, int i2, int i3, int i4, double d1, double d2) {
+    // Anel cheio: com EVENT_WINDOW_SIZE eventos pendentes, inEventIndex alcança outEventIndex e
+    // pojavStartPumping calcula targetIndex == outEventIndex, descartando a fila inteira (e o
+    // próximo evento sobrescreveria um ainda não entregue). Deixa uma posição livre e descarta
+    // só o evento novo quando o jogo para de consumir (tela de carregamento travada, pausa etc.).
+    if (atomic_load_explicit(&pojav_environ->eventCounter, memory_order_acquire) >= EVENT_WINDOW_SIZE - 1) {
+        if (!atomic_exchange_explicit(&pojav_environ->eventQueueOverflowLogged, true, memory_order_relaxed)) {
+            __android_log_print(ANDROID_LOG_WARN, "NativeInput",
+                                "Input event queue full (%d events), dropping new events until it drains", EVENT_WINDOW_SIZE);
+        }
+        gw_glfw_event_input();
+        return;
+    }
+    atomic_store_explicit(&pojav_environ->eventQueueOverflowLogged, false, memory_order_relaxed);
+
     GLFWInputEvent *event = &pojav_environ->events[pojav_environ->inEventIndex];
     event->type = type;
     event->i1 = i1;
     event->i2 = i2;
     event->i3 = i3;
     event->i4 = i4;
+    event->d1 = d1;
+    event->d2 = d2;
 
     if (++pojav_environ->inEventIndex >= EVENT_WINDOW_SIZE)
         pojav_environ->inEventIndex -= EVENT_WINDOW_SIZE;
 
     atomic_fetch_add_explicit(&pojav_environ->eventCounter, 1, memory_order_release);
     gw_glfw_event_input();
+}
+
+void sendData(int type, int i1, int i2, int i3, int i4) {
+    sendDataFull(type, i1, i2, i3, i4, 0.0, 0.0);
 }
 
 void critical_set_stackqueue(jboolean use_input_stack_queue) {
@@ -487,7 +518,11 @@ void noncritical_send_cursor_pos(__attribute__((unused)) JNIEnv* env, __attribut
      _a > _b ? _a : _b; })
 void critical_send_key(jint key, jint scancode, jint action, jint mods) {
     if (pojav_environ->GLFW_invoke_Key && pojav_environ->isInputReady) {
-        pojav_environ->keyDownBuffer[max(0, key-31)] = (jbyte) action;
+        // GLFW.java guarda a tecla K em keyDownBuffer[K-31] (índice 0 = teclas < 32/desconhecidas).
+        // GLFW_KEY_MENU (348) caía em 317 num buffer de 317 bytes: escrita fora do buffer na heap nativa.
+        jlong keyIndex = max(0, key - 31);
+        if (pojav_environ->keyDownBuffer != NULL && keyIndex < pojav_environ->keyDownBufferSize)
+            pojav_environ->keyDownBuffer[keyIndex] = (jbyte) action;
         if (pojav_environ->isUseStackQueueCall) {
             sendData(EVENT_TYPE_KEY, key, scancode, action, mods);
         } else {
@@ -502,7 +537,9 @@ void noncritical_send_key(__attribute__((unused)) JNIEnv* env, __attribute__((un
 
 void critical_send_mouse_button(jint button, jint action, jint mods) {
     if (pojav_environ->GLFW_invoke_MouseButton && pojav_environ->isInputReady) {
-        pojav_environ->mouseDownBuffer[max(0, button)] = (jbyte) action;
+        // Botões fora de 0..GLFW_MOUSE_BUTTON_LAST (ex.: botões extras de mouse/controle) não têm posição no buffer
+        if (pojav_environ->mouseDownBuffer != NULL && button >= 0 && button < pojav_environ->mouseDownBufferSize)
+            pojav_environ->mouseDownBuffer[button] = (jbyte) action;
         if (pojav_environ->isUseStackQueueCall) {
             sendData(EVENT_TYPE_MOUSE_BUTTON, button, action, mods, 0);
         } else {
@@ -555,7 +592,8 @@ void noncritical_send_screen_size(__attribute__((unused)) JNIEnv* env, __attribu
 void critical_send_scroll(jdouble xoffset, jdouble yoffset) {
     if (pojav_environ->GLFW_invoke_Scroll && pojav_environ->isInputReady) {
         if (pojav_environ->isUseStackQueueCall) {
-            sendData(EVENT_TYPE_SCROLL, (int)xoffset, (int)yoffset, 0, 0);
+            // Antes era (int)xoffset: scroll fracionário de touchpad/roda de alta resolução virava 0 e se perdia
+            sendDataFull(EVENT_TYPE_SCROLL, 0, 0, 0, 0, xoffset, yoffset);
         } else {
             pojav_environ->GLFW_invoke_Scroll((void*) pojav_environ->showingWindow, (double) xoffset, (double) yoffset);
             gw_glfw_event_input();
