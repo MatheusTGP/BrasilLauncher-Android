@@ -625,11 +625,20 @@ JNIEXPORT void JNICALL Java_org_lwjgl_glfw_CallbackBridge_nativeSetWindowAttrib(
         printf("input_bridge nativeSetWindowAttrib() JNI call failed: %i\n", env_result);
         return;
     }
+    if (pojav_environ->vmGlfwClass == NULL || pojav_environ->method_glftSetWindowAttrib == NULL) return;
     (*jvm_env)->CallStaticVoidMethod(
             jvm_env, pojav_environ->vmGlfwClass,
             pojav_environ->method_glftSetWindowAttrib,
             (jlong) pojav_environ->showingWindow, attrib, value
     );
+    // GLFW.internalGetWindow lança IllegalArgumentException se a janela já foi destruída (saída do jogo, janela
+    // recriada). A exceção ficava pendente nesta thread (a de UI do Android, presa ao JVM do jogo) e a próxima chamada
+    // JNI dela, no próximo onPause/onStop, rodava com exceção pendente: comportamento indefinido / abort do JVM.
+    if ((*jvm_env)->ExceptionCheck(jvm_env)) {
+        (*jvm_env)->ExceptionDescribe(jvm_env);
+        (*jvm_env)->ExceptionClear(jvm_env);
+        return;
+    }
 
     gw_glfw_event_input();
 

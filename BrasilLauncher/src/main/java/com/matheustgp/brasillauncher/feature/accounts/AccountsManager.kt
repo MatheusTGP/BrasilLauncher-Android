@@ -73,6 +73,9 @@ object AccountsManager {
             isNoLoginRequired(minecraftAccount) -> doneListener1.onLoginDone(minecraftAccount)
             isOtherLoginAccount(minecraftAccount) -> otherLogin(context, minecraftAccount, doneListener1, errorListener1)
             isMicrosoftAccount(minecraftAccount) -> microsoftLogin(context, minecraftAccount, doneListener1, errorListener1)
+            // Tipo desconhecido (conta antiga/importada, ex.: "Mojang", sem servidor de login): antes nenhum ramo rodava,
+            // ninguém era avisado e o "Jogar" ficava com a barra de progresso parada para sempre. Entra como offline.
+            else -> doneListener1.onLoginDone(minecraftAccount)
         }
     }
 
