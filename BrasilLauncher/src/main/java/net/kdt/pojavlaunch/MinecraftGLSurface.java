@@ -278,6 +278,11 @@ public class MinecraftGLSurface extends View implements GrabListener {
         return mCurrentTouchProcessor.processTouchEvent(e);
     }
 
+    /** Solta botões e analógicos do controle físico (usado quando a Activity é pausada). */
+    public void releaseGamepadInputs() {
+        if (mGamepad != null) mGamepad.releaseAllInputs();
+    }
+
     // Criar o gamepad padrão
     private void createGamepad(View contextView, InputDevice inputDevice) {
         mGamepad = new Gamepad(contextView, inputDevice, DefaultDataProvider.INSTANCE, true);

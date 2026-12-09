@@ -113,6 +113,56 @@ public class CallbackBridge {
      * e, quando o SDL está ativo, também para o SDL (SDLActivity.onNative*), como no Amethyst e no ZalithLauncher2.
      */
 
+    /* ---- Estado pressionado, para soltar tudo quando o app sai do primeiro plano ---- */
+    private static final Object sPressedLock = new Object();
+    /** Teclas GLFW pressionadas (GLFW_KEY_LAST = 348). */
+    private static final boolean[] sPressedKeys = new boolean[512];
+    /** Botões GLFW do mouse pressionados (bit = número do botão, 0..7). */
+    private static int sPressedMouseButtons = 0;
+
+    private static void trackKey(int keycode, boolean isDown) {
+        if (keycode <= 0 || keycode >= sPressedKeys.length) return;
+        synchronized (sPressedLock) {
+            sPressedKeys[keycode] = isDown;
+        }
+    }
+
+    private static void trackMouseButton(int button, boolean isDown) {
+        if (button < 0 || button > 7) return;
+        synchronized (sPressedLock) {
+            if (isDown) sPressedMouseButtons |= (1 << button);
+            else sPressedMouseButtons &= ~(1 << button);
+        }
+    }
+
+    /**
+     * Envia "soltar" para toda tecla e botão do mouse que o jogo ainda considera pressionado e limpa os
+     * modificadores. Sem isso, ao trocar de app no meio de um movimento o jogo continuava andando/quebrando.
+     */
+    public static void releaseAllPressed() {
+        int[] keys;
+        int mouseButtons;
+        synchronized (sPressedLock) {
+            int count = 0;
+            for (boolean b : sPressedKeys) if (b) count++;
+            keys = new int[count];
+            int i = 0;
+            for (int k = 0; k < sPressedKeys.length; k++) {
+                if (sPressedKeys[k]) {
+                    keys[i++] = k;
+                    sPressedKeys[k] = false;
+                }
+            }
+            mouseButtons = sPressedMouseButtons;
+            sPressedMouseButtons = 0;
+        }
+        holdingAlt = holdingCapslock = holdingCtrl = holdingNumlock = holdingShift = false;
+        for (int key : keys) sendKeycode(key, '\u0000', 0, 0, false);
+        for (int b = 0; b <= 7; b++) {
+            if ((mouseButtons & (1 << b)) != 0) sendMouseKeycode(b, 0, false);
+        }
+    }
+
     /** Botões do mouse atualmente pressionados, no formato de MotionEvent.getButtonState() (o SDL pede isso). */
     private static int sMouseButtonState = 0;
     /** Última posição enviada ao SDL (para virar movimento relativo quando o cursor está capturado). */
@@ -144,6 +194,7 @@ public class CallbackBridge {
     public static void sendKeycode(int keycode, char keychar, int scancode, int modifiers, boolean isDown) {
         // TODO CHECK: This may cause input issue, not receive input!
         if(keycode != 0)  nativeSendKey(keycode,scancode,isDown ? 1 : 0, modifiers);
+        trackKey(keycode, isDown);
         if(isDown && keychar != '\u0000') {
             nativeSendCharMods(keychar,modifiers);
             nativeSendChar(keychar);
@@ -205,6 +256,7 @@ public class CallbackBridge {
 
     public static void sendMouseKeycode(int button, int modifiers, boolean isDown) {
         nativeSendMouseButton(button, isDown ? 1 : 0, modifiers);
+        trackMouseButton(button, isDown);
         if (!MinecraftGLSurface.sdlEnabled) return;
         int aKey = getAKey(button);
         if (aKey == -1) return;

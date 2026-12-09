@@ -57,6 +57,11 @@ public class GamepadMap {
         DPAD_DOWN.resetButtonState();
         DPAD_LEFT.resetButtonState();
 
+        // Direções emuladas pelo analógico (WASD): sem isso o personagem continuava andando
+        DIRECTION_FORWARD.resetButtonState();
+        DIRECTION_BACKWARD.resetButtonState();
+        DIRECTION_RIGHT.resetButtonState();
+        DIRECTION_LEFT.resetButtonState();
     }
 
     private static GamepadMap createAndInitializeButtons() {

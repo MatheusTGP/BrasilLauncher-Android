@@ -627,6 +627,10 @@ public class GameActivity extends BaseActivity implements ControlButtonMenuListe
     @Override
     protected void onPause() {
         mGyroControl.disable();
+        // Solta tudo o que estava pressionado: o Android não entrega os eventos de soltar depois da pausa,
+        // então o jogo continuava andando, quebrando bloco ou com o botão do controle preso ao voltar.
+        binding.mainGameRenderView.releaseGamepadInputs();
+        CallbackBridge.releaseAllPressed();
         // quando pausado, vá temporariamente para o Menu do jogo
         if (CallbackBridge.isGrabbing()){
             sendKeyPress(LwjglGlfwKeycode.GLFW_KEY_ESCAPE);

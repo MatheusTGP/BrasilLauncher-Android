@@ -139,6 +139,23 @@ public class Gamepad implements GrabListener, GamepadHandler {
         onGrabState(currentGrab);
     }
 
+    /**
+     * Solta tudo o que o controle estiver segurando (botões, gatilhos, direções do analógico) e para a câmera.
+     * Chamado quando o jogo sai do primeiro plano, porque o Android não entrega os eventos de soltar depois disso.
+     */
+    public void releaseAllInputs() {
+        if (mGameMap != null) mGameMap.resetPressedState();
+        if (mMenuMap != null && mMenuMap != mGameMap) mMenuMap.resetPressedState();
+        mLeftJoystick.setXAxisValue(0);
+        mLeftJoystick.setYAxisValue(0);
+        mRightJoystick.setXAxisValue(0);
+        mRightJoystick.setYAxisValue(0);
+        mCurrentJoystickDirection = DIRECTION_NONE;
+        mLastHorizontalValue = 0;
+        mLastVerticalValue = 0;
+        mMouseMagnitude = 0;
+    }
+
     public void updateJoysticks(){
         updateDirectionalJoystick();
         updateMouseJoystick();
@@ -448,7 +465,7 @@ public class Gamepad implements GrabListener, GamepadHandler {
                 break;
 
             default:
-                sendKeyPress(LwjglGlfwKeycode.GLFW_KEY_SPACE, CallbackBridge.getCurrentMods(), isKeyEventDown);
+                // Botão sem mapeamento (ex.: MODE, C, Z, botões extras): ignorar. Antes caía em ESPAÇO e fazia pular.
                 break;
         }
     }
