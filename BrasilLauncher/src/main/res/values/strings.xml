@@ -1705,4 +1705,28 @@
     <string name="bl_home_last_played">Last played: %1$s</string>
     <string name="bl_cenario_home_title">Home scenery</string>
     <string name="bl_cenario_home_summary">Day, afternoon and night sky with a grass floor behind your skin. Turn off for a plain background (lighter on weak devices).</string>
+    <!-- Atualizações do launcher (LauncherUpdater) -->
+    <string name="bl_atualizacoes">Updates</string>
+    <string name="bl_verificar_atualizacoes_ao_abrir">Check for updates on start</string>
+    <string name="bl_verificar_atualizacoes_ao_abrir_resumo">Looks for a new launcher version on GitHub Releases, at most every 6 hours.</string>
+    <string name="bl_receber_pre_lancamentos">Include pre-releases (beta)</string>
+    <string name="bl_receber_pre_lancamentos_resumo">Also offers versions published as pre-release, which may be less stable.</string>
+    <string name="bl_verificar_atualizacoes_agora">Check for updates now</string>
+    <string name="bl_versao_instalada">Installed version: %s</string>
+    <string name="bl_verificar">Check</string>
+    <string name="bl_update_verificando">Checking for updates…</string>
+    <string name="bl_update_em_dia">You already have the latest version (%s).</string>
+    <string name="bl_update_falhou">Could not check for updates: %s</string>
+    <string name="bl_update_disponivel">Update available</string>
+    <string name="bl_update_mensagem">BrasilLauncher %1$s is available (you have %2$s).</string>
+    <string name="bl_update_pre_lancamento">This is a pre-release.</string>
+    <string name="bl_update_aviso_debug">This is a debug build: the downloaded version installs as a separate app.</string>
+    <string name="bl_update_baixar">Download and install</string>
+    <string name="bl_update_depois">Later</string>
+    <string name="bl_update_ignorar_versao">Skip this version</string>
+    <string name="bl_update_baixando">Downloading BrasilLauncher %s</string>
+    <string name="bl_update_sem_apk">This release has no APK for this device. Opening the release page.</string>
+    <string name="bl_update_download_falhou">Could not download the update: %s</string>
+    <string name="bl_update_soma_invalida">The downloaded file does not match the release SHA-256 checksum.</string>
+    <string name="bl_update_permitir_instalacao">Allow BrasilLauncher to install apps, then come back to finish the update.</string>
 </resources>

@@ -121,6 +121,7 @@ object SettingsCatalog {
     const val ACTION_RUN_JAR = "run_jar"
     const val ACTION_CLEANER = "storage_cleaner"
     const val ACTION_CONTROLS_IMPORT = "controls_import"
+    const val ACTION_CHECK_UPDATES = "check_updates"
 
     fun categories(context: Context): List<SettingCategory> {
         val hasVulkan = Tools.checkVulkanSupport(context.packageManager)
@@ -172,6 +173,21 @@ object SettingsCatalog {
             SettingItem.Switch(
                 AppStrings.get(R.string.bl_mostrar_logs_do_jogo), AppStrings.get(R.string.bl_exibe_a_janela_de_log_durante),
                 AllSettings.enableLogOutput
+            ),
+            SettingItem.Header(AppStrings.get(R.string.bl_atualizacoes)),
+            SettingItem.Switch(
+                AppStrings.get(R.string.bl_verificar_atualizacoes_ao_abrir), AppStrings.get(R.string.bl_verificar_atualizacoes_ao_abrir_resumo),
+                AllSettings.checkLauncherUpdates
+            ),
+            SettingItem.Switch(
+                AppStrings.get(R.string.bl_receber_pre_lancamentos), AppStrings.get(R.string.bl_receber_pre_lancamentos_resumo),
+                AllSettings.acceptPreReleaseUpdates
+            ),
+            SettingItem.Action(
+                AppStrings.get(R.string.bl_verificar_atualizacoes_agora),
+                AppStrings.get(R.string.bl_versao_instalada, com.matheustgp.brasillauncher.BuildConfig.VERSION_NAME),
+                ACTION_CHECK_UPDATES,
+                value = { AppStrings.get(R.string.bl_verificar) }
             )
         )
     )

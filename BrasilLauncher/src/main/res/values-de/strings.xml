@@ -1637,4 +1637,28 @@
     <string name="bl_minecraft_sem_espaco">Nicht genug freier Speicher zum Entpacken dieser Datei.</string>
     <string name="bl_minecraft_rar5">Diese Datei ist RAR5, das Android nicht öffnen kann. Wandle sie in ZIP oder 7z um (oder speichere sie als RAR4) und importiere erneut.</string>
     <string name="bl_minecraft_loader_trocado">%1$s %2$s ist für Android nicht verfügbar; stattdessen wurde %3$s installiert.</string>
+    <!-- Atualizações do launcher (LauncherUpdater) -->
+    <string name="bl_atualizacoes">Updates</string>
+    <string name="bl_verificar_atualizacoes_ao_abrir">Beim Start nach Updates suchen</string>
+    <string name="bl_verificar_atualizacoes_ao_abrir_resumo">Sucht höchstens alle 6 Stunden in den GitHub-Releases nach einer neuen Launcher-Version.</string>
+    <string name="bl_receber_pre_lancamentos">Vorabversionen (Beta) einbeziehen</string>
+    <string name="bl_receber_pre_lancamentos_resumo">Bietet auch als Vorabversion veröffentlichte Versionen an, die weniger stabil sein können.</string>
+    <string name="bl_verificar_atualizacoes_agora">Jetzt nach Updates suchen</string>
+    <string name="bl_versao_instalada">Installierte Version: %s</string>
+    <string name="bl_verificar">Suchen</string>
+    <string name="bl_update_verificando">Suche nach Updates…</string>
+    <string name="bl_update_em_dia">Du hast bereits die neueste Version (%s).</string>
+    <string name="bl_update_falhou">Suche nach Updates fehlgeschlagen: %s</string>
+    <string name="bl_update_disponivel">Update verfügbar</string>
+    <string name="bl_update_mensagem">BrasilLauncher %1$s ist verfügbar (du hast %2$s).</string>
+    <string name="bl_update_pre_lancamento">Dies ist eine Vorabversion.</string>
+    <string name="bl_update_aviso_debug">Dies ist ein Debug-Build: Die heruntergeladene Version wird als separate App installiert.</string>
+    <string name="bl_update_baixar">Herunterladen und installieren</string>
+    <string name="bl_update_depois">Später</string>
+    <string name="bl_update_ignorar_versao">Diese Version überspringen</string>
+    <string name="bl_update_baixando">Lade BrasilLauncher %s herunter</string>
+    <string name="bl_update_sem_apk">Dieses Release hat kein APK für dieses Gerät. Die Release-Seite wird geöffnet.</string>
+    <string name="bl_update_download_falhou">Update konnte nicht heruntergeladen werden: %s</string>
+    <string name="bl_update_soma_invalida">Die heruntergeladene Datei stimmt nicht mit der SHA-256-Prüfsumme des Releases überein.</string>
+    <string name="bl_update_permitir_instalacao">Erlaube BrasilLauncher, Apps zu installieren, und kehre dann zurück, um das Update abzuschließen.</string>
 </resources>

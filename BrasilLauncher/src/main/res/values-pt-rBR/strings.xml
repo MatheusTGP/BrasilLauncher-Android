@@ -1702,4 +1702,28 @@
     <string name="bl_home_last_played">Último jogo: %1$s</string>
     <string name="bl_cenario_home_title">Cenário da Home</string>
     <string name="bl_cenario_home_summary">Céu de dia, de tarde e de noite com chão de grama atrás da sua skin. Desligue para um fundo simples (mais leve em aparelhos fracos).</string>
+    <!-- Atualizações do launcher (LauncherUpdater) -->
+    <string name="bl_atualizacoes">Atualizações</string>
+    <string name="bl_verificar_atualizacoes_ao_abrir">Procurar atualizações ao abrir</string>
+    <string name="bl_verificar_atualizacoes_ao_abrir_resumo">Procura versão nova do launcher nos Releases do GitHub, no máximo a cada 6 horas.</string>
+    <string name="bl_receber_pre_lancamentos">Incluir pré-lançamentos (beta)</string>
+    <string name="bl_receber_pre_lancamentos_resumo">Também oferece versões publicadas como pré-lançamento, que podem ser menos estáveis.</string>
+    <string name="bl_verificar_atualizacoes_agora">Procurar atualizações agora</string>
+    <string name="bl_versao_instalada">Versão instalada: %s</string>
+    <string name="bl_verificar">Procurar</string>
+    <string name="bl_update_verificando">Procurando atualizações…</string>
+    <string name="bl_update_em_dia">Você já está na versão mais recente (%s).</string>
+    <string name="bl_update_falhou">Não foi possível procurar atualizações: %s</string>
+    <string name="bl_update_disponivel">Atualização disponível</string>
+    <string name="bl_update_mensagem">O BrasilLauncher %1$s está disponível (você tem a %2$s).</string>
+    <string name="bl_update_pre_lancamento">Esta é uma versão de pré-lançamento.</string>
+    <string name="bl_update_aviso_debug">Esta é uma build de teste: a versão baixada é instalada como outro app.</string>
+    <string name="bl_update_baixar">Baixar e instalar</string>
+    <string name="bl_update_depois">Depois</string>
+    <string name="bl_update_ignorar_versao">Pular esta versão</string>
+    <string name="bl_update_baixando">Baixando o BrasilLauncher %s</string>
+    <string name="bl_update_sem_apk">Este release não tem APK para este aparelho. Abrindo a página do release.</string>
+    <string name="bl_update_download_falhou">Não foi possível baixar a atualização: %s</string>
+    <string name="bl_update_soma_invalida">O arquivo baixado não confere com a soma SHA-256 do release.</string>
+    <string name="bl_update_permitir_instalacao">Permita que o BrasilLauncher instale apps e volte para concluir a atualização.</string>
 </resources>

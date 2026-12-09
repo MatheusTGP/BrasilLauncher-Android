@@ -77,6 +77,7 @@ class SettingsFragment : Fragment(R.layout.fragment_settings) {
             SettingsCatalog.ACTION_CLEANER -> com.matheustgp.brasillauncher.cleaner.CacheCleanerDialog.show(requireActivity())
             // "*/*": JSON e ZIP aparecem com tipos diferentes conforme o app de arquivos
             SettingsCatalog.ACTION_CONTROLS_IMPORT -> importControlsLauncher.launch(arrayOf("*/*"))
+            SettingsCatalog.ACTION_CHECK_UPDATES -> com.matheustgp.brasillauncher.feature.update.LauncherUpdater.checkNow(requireActivity())
         }
     }
 

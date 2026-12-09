@@ -1637,4 +1637,28 @@
     <string name="bl_minecraft_sem_espaco">可用空間不足，無法解壓縮此檔案。</string>
     <string name="bl_minecraft_rar5">此檔案為 RAR5 格式，Android 無法開啟。請轉換為 ZIP 或 7z（或另存為 RAR4）後重新匯入。</string>
     <string name="bl_minecraft_loader_trocado">%1$s %2$s 不支援 Android；已改為安裝 %3$s。</string>
+    <!-- Atualizações do launcher (LauncherUpdater) -->
+    <string name="bl_atualizacoes">更新</string>
+    <string name="bl_verificar_atualizacoes_ao_abrir">啟動時檢查更新</string>
+    <string name="bl_verificar_atualizacoes_ao_abrir_resumo">每 6 小時最多一次，在 GitHub Releases 中尋找啟動器新版本。</string>
+    <string name="bl_receber_pre_lancamentos">包含預發行版本（測試版）</string>
+    <string name="bl_receber_pre_lancamentos_resumo">也提供以預發行形式發布的版本，可能較不穩定。</string>
+    <string name="bl_verificar_atualizacoes_agora">立即檢查更新</string>
+    <string name="bl_versao_instalada">已安裝版本：%s</string>
+    <string name="bl_verificar">檢查</string>
+    <string name="bl_update_verificando">正在檢查更新…</string>
+    <string name="bl_update_em_dia">你已是最新版本（%s）。</string>
+    <string name="bl_update_falhou">無法檢查更新：%s</string>
+    <string name="bl_update_disponivel">有可用更新</string>
+    <string name="bl_update_mensagem">BrasilLauncher %1$s 已發布（目前為 %2$s）。</string>
+    <string name="bl_update_pre_lancamento">這是預發行版本。</string>
+    <string name="bl_update_aviso_debug">這是偵錯版：下載的版本會以另一個應用程式安裝。</string>
+    <string name="bl_update_baixar">下載並安裝</string>
+    <string name="bl_update_depois">稍後</string>
+    <string name="bl_update_ignorar_versao">略過此版本</string>
+    <string name="bl_update_baixando">正在下載 BrasilLauncher %s</string>
+    <string name="bl_update_sem_apk">此發布沒有適合本裝置的 APK，正在開啟發布頁面。</string>
+    <string name="bl_update_download_falhou">無法下載更新：%s</string>
+    <string name="bl_update_soma_invalida">下載的檔案與發布的 SHA-256 校驗碼不一致。</string>
+    <string name="bl_update_permitir_instalacao">請允許 BrasilLauncher 安裝應用程式，然後返回以完成更新。</string>
 </resources>

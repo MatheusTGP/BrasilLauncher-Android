@@ -35,6 +35,17 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      # O verificador de atualizações do app compara a tag do Release com o versionName instalado:
+      # a tag tem de ser "v" + launcher_version_name (ex.: v1.0.1 ou v1.0.1-beta.2), senão a oferta falha.
+      - name: Tag igual à versão
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          version=$(grep '^launcher_version_name=' BrasilLauncher/gradle.properties | cut -d= -f2 | tr -d '[:space:]')
+          if [ "v$version" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::A tag $GITHUB_REF_NAME não bate com launcher_version_name=$version (esperado v$version)"
+            exit 1
+          fi
+
       - name: JDK 21
         uses: actions/setup-java@v4
         with:
@@ -99,3 +110,5 @@ jobs:
             apks/*.apk
             apks/SHA256SUMS.txt
           generate_release_notes: true
+          # Tag com "-" (ex.: v1.0.1-beta.2) sai como pré-lançamento: só quem liga "Incluir pré-lançamentos" recebe
+          prerelease: ${{ contains(github.ref_name, '-') }}

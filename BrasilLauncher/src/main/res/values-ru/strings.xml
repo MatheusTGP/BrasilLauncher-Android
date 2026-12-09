@@ -1637,4 +1637,28 @@
     <string name="bl_minecraft_sem_espaco">Недостаточно свободного места для распаковки этого файла.</string>
     <string name="bl_minecraft_rar5">Это файл RAR5, который Android не может открыть. Преобразуйте его в ZIP или 7z (или сохраните как RAR4) и импортируйте снова.</string>
     <string name="bl_minecraft_loader_trocado">%1$s %2$s недоступен для Android; вместо него установлен %3$s.</string>
+    <!-- Atualizações do launcher (LauncherUpdater) -->
+    <string name="bl_atualizacoes">Обновления</string>
+    <string name="bl_verificar_atualizacoes_ao_abrir">Проверять обновления при запуске</string>
+    <string name="bl_verificar_atualizacoes_ao_abrir_resumo">Ищет новую версию лаунчера в GitHub Releases не чаще раза в 6 часов.</string>
+    <string name="bl_receber_pre_lancamentos">Включать предварительные версии (бета)</string>
+    <string name="bl_receber_pre_lancamentos_resumo">Также предлагает версии, опубликованные как pre-release; они могут быть менее стабильны.</string>
+    <string name="bl_verificar_atualizacoes_agora">Проверить обновления сейчас</string>
+    <string name="bl_versao_instalada">Установленная версия: %s</string>
+    <string name="bl_verificar">Проверить</string>
+    <string name="bl_update_verificando">Проверка обновлений…</string>
+    <string name="bl_update_em_dia">У вас уже последняя версия (%s).</string>
+    <string name="bl_update_falhou">Не удалось проверить обновления: %s</string>
+    <string name="bl_update_disponivel">Доступно обновление</string>
+    <string name="bl_update_mensagem">Доступен BrasilLauncher %1$s (у вас %2$s).</string>
+    <string name="bl_update_pre_lancamento">Это предварительная версия.</string>
+    <string name="bl_update_aviso_debug">Это отладочная сборка: скачанная версия установится как отдельное приложение.</string>
+    <string name="bl_update_baixar">Скачать и установить</string>
+    <string name="bl_update_depois">Позже</string>
+    <string name="bl_update_ignorar_versao">Пропустить эту версию</string>
+    <string name="bl_update_baixando">Загрузка BrasilLauncher %s</string>
+    <string name="bl_update_sem_apk">В этом релизе нет APK для этого устройства. Открываю страницу релиза.</string>
+    <string name="bl_update_download_falhou">Не удалось скачать обновление: %s</string>
+    <string name="bl_update_soma_invalida">Скачанный файл не совпадает с контрольной суммой SHA-256 релиза.</string>
+    <string name="bl_update_permitir_instalacao">Разрешите BrasilLauncher устанавливать приложения и вернитесь, чтобы завершить обновление.</string>
 </resources>

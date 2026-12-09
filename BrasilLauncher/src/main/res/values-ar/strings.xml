@@ -1637,4 +1637,28 @@
     <string name="bl_minecraft_sem_espaco">لا توجد مساحة كافية لاستخراج هذا الملف.</string>
     <string name="bl_minecraft_rar5">هذا الملف بصيغة RAR5 التي لا يستطيع Android فتحها. حوّله إلى ZIP أو 7z (أو احفظه كـ RAR4) ثم استورده مجددًا.</string>
     <string name="bl_minecraft_loader_trocado">%1$s %2$s غير متوفر لنظام Android؛ تم تثبيت %3$s بدلًا منه.</string>
+    <!-- Atualizações do launcher (LauncherUpdater) -->
+    <string name="bl_atualizacoes">التحديثات</string>
+    <string name="bl_verificar_atualizacoes_ao_abrir">البحث عن تحديثات عند الفتح</string>
+    <string name="bl_verificar_atualizacoes_ao_abrir_resumo">يبحث عن إصدار جديد من المشغّل في GitHub Releases مرة كل 6 ساعات على الأكثر.</string>
+    <string name="bl_receber_pre_lancamentos">تضمين الإصدارات التجريبية (بيتا)</string>
+    <string name="bl_receber_pre_lancamentos_resumo">يعرض أيضًا الإصدارات المنشورة كإصدار تجريبي، وقد تكون أقل استقرارًا.</string>
+    <string name="bl_verificar_atualizacoes_agora">البحث عن تحديثات الآن</string>
+    <string name="bl_versao_instalada">الإصدار المثبّت: %s</string>
+    <string name="bl_verificar">بحث</string>
+    <string name="bl_update_verificando">جارٍ البحث عن تحديثات…</string>
+    <string name="bl_update_em_dia">لديك أحدث إصدار بالفعل (%s).</string>
+    <string name="bl_update_falhou">تعذّر البحث عن تحديثات: %s</string>
+    <string name="bl_update_disponivel">يتوفر تحديث</string>
+    <string name="bl_update_mensagem">يتوفر BrasilLauncher %1$s (لديك %2$s).</string>
+    <string name="bl_update_pre_lancamento">هذا إصدار تجريبي.</string>
+    <string name="bl_update_aviso_debug">هذه نسخة تصحيح: يُثبَّت الإصدار المنزَّل كتطبيق منفصل.</string>
+    <string name="bl_update_baixar">تنزيل وتثبيت</string>
+    <string name="bl_update_depois">لاحقًا</string>
+    <string name="bl_update_ignorar_versao">تخطي هذا الإصدار</string>
+    <string name="bl_update_baixando">جارٍ تنزيل BrasilLauncher %s</string>
+    <string name="bl_update_sem_apk">لا يحتوي هذا الإصدار على APK لهذا الجهاز. جارٍ فتح صفحة الإصدار.</string>
+    <string name="bl_update_download_falhou">تعذّر تنزيل التحديث: %s</string>
+    <string name="bl_update_soma_invalida">الملف المنزَّل لا يطابق مجموع SHA-256 للإصدار.</string>
+    <string name="bl_update_permitir_instalacao">اسمح لـ BrasilLauncher بتثبيت التطبيقات ثم عُد لإكمال التحديث.</string>
 </resources>

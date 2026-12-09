@@ -62,6 +62,13 @@ class MainActivity : BaseActivity() {
                 runCatching { net.kdt.pojavlaunch.tasks.AsyncVersionList().getVersionList(null, false) }
             }
         }, 800)
+
+        // Versão nova do launcher nos Releases do GitHub (no máximo a cada 6 h, só no release, dá para desligar)
+        if (savedInstanceState == null) {
+            binding.root.postDelayed({
+                if (!isFinishing) com.matheustgp.brasillauncher.feature.update.LauncherUpdater.checkOnStart(this)
+            }, 2500)
+        }
     }
 
     private fun setupNavigation() {
@@ -140,6 +147,8 @@ class MainActivity : BaseActivity() {
         super.onResume()
         // Voltando de uma instalação de mod loader: a lista de versões precisa ser relida
         if (ModLoaders.consumeVersionsChanged()) VersionsManager.refresh("ModLoaderInstalled", true)
+        // Voltando da permissão de instalar apps: segue com a atualização baixada
+        com.matheustgp.brasillauncher.feature.update.LauncherUpdater.onResume(this)
     }
 
     private companion object {

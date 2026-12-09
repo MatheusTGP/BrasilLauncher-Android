@@ -276,6 +276,10 @@ class AllSettings {
         @JvmStatic
         val acceptPreReleaseUpdates = BooleanSettingUnit("acceptPreReleaseUpdates", false)
 
+        /** Ao abrir o launcher, procura versão nova nos Releases do GitHub (LauncherUpdater). */
+        @JvmStatic
+        val checkLauncherUpdates = BooleanSettingUnit("checkLauncherUpdates", true)
+
         // Experimental
         /** Segura o multicast lock durante o jogo, para o Minecraft ver mundos LAN da rede (jogar de perto). */
         @JvmStatic

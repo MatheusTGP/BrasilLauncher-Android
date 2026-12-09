@@ -1637,4 +1637,28 @@
     <string name="bl_minecraft_sem_espaco">Không đủ dung lượng trống để giải nén tệp này.</string>
     <string name="bl_minecraft_rar5">Tệp này là RAR5, Android không mở được. Hãy chuyển sang ZIP hoặc 7z (hoặc lưu dạng RAR4) rồi nhập lại.</string>
     <string name="bl_minecraft_loader_trocado">%1$s %2$s không có cho Android; đã cài %3$s thay thế.</string>
+    <!-- Atualizações do launcher (LauncherUpdater) -->
+    <string name="bl_atualizacoes">Cập nhật</string>
+    <string name="bl_verificar_atualizacoes_ao_abrir">Kiểm tra cập nhật khi mở</string>
+    <string name="bl_verificar_atualizacoes_ao_abrir_resumo">Tìm phiên bản launcher mới trên GitHub Releases, tối đa mỗi 6 giờ một lần.</string>
+    <string name="bl_receber_pre_lancamentos">Bao gồm bản thử nghiệm (beta)</string>
+    <string name="bl_receber_pre_lancamentos_resumo">Cũng đề xuất các phiên bản phát hành dạng pre-release, có thể kém ổn định hơn.</string>
+    <string name="bl_verificar_atualizacoes_agora">Kiểm tra cập nhật ngay</string>
+    <string name="bl_versao_instalada">Phiên bản đã cài: %s</string>
+    <string name="bl_verificar">Kiểm tra</string>
+    <string name="bl_update_verificando">Đang kiểm tra cập nhật…</string>
+    <string name="bl_update_em_dia">Bạn đang dùng phiên bản mới nhất (%s).</string>
+    <string name="bl_update_falhou">Không thể kiểm tra cập nhật: %s</string>
+    <string name="bl_update_disponivel">Có bản cập nhật</string>
+    <string name="bl_update_mensagem">BrasilLauncher %1$s đã có (bạn đang dùng %2$s).</string>
+    <string name="bl_update_pre_lancamento">Đây là bản thử nghiệm.</string>
+    <string name="bl_update_aviso_debug">Đây là bản debug: phiên bản tải về sẽ được cài như một ứng dụng riêng.</string>
+    <string name="bl_update_baixar">Tải về và cài đặt</string>
+    <string name="bl_update_depois">Để sau</string>
+    <string name="bl_update_ignorar_versao">Bỏ qua phiên bản này</string>
+    <string name="bl_update_baixando">Đang tải BrasilLauncher %s</string>
+    <string name="bl_update_sem_apk">Bản phát hành này không có APK cho thiết bị này. Đang mở trang phát hành.</string>
+    <string name="bl_update_download_falhou">Không thể tải bản cập nhật: %s</string>
+    <string name="bl_update_soma_invalida">Tệp đã tải không khớp với mã SHA-256 của bản phát hành.</string>
+    <string name="bl_update_permitir_instalacao">Hãy cho phép BrasilLauncher cài ứng dụng, rồi quay lại để hoàn tất cập nhật.</string>
 </resources>
