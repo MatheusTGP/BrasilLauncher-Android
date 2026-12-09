@@ -897,7 +897,10 @@ public class GLFW
         EventWaitError error = eventWaitError.get();
         error.description = ByteBuffer.allocateDirect(text.length() + 1);
         for (int i = 0; i < text.length(); i++) error.description.put((byte)text.charAt(i));
-        error.description.put((byte)0).flip();
+        error.description.put((byte)0);
+        // Cast para Buffer: no Java 8 ByteBuffer.flip() nao existe (so Buffer.flip()), e chamar a versao do Java 9+
+        // derrubava o jogo com NoSuchMethodError no Forge 1.16.5 (runtime Internal-8).
+        ((Buffer) error.description).flip();
         error.code = code;
         GLFWErrorCallback callback = mGLFWErrorCallback;
         if (callback != null) callback.invoke(code, memAddress(error.description));
@@ -912,8 +915,16 @@ public class GLFW
             eventError(GLFW_INVALID_VALUE, "GLFW timeout must be positive and finite");
             return;
         }
-        if (Thread.currentThread() != eventThread || mGLFWInputPumping) {
-            eventError(GLFW_PLATFORM_ERROR, "GLFW event wait requires the event thread outside callbacks");
+        if (Thread.currentThread() != eventThread) {
+            eventError(GLFW_PLATFORM_ERROR, "GLFW event wait requires the event thread");
+            return;
+        }
+        if (mGLFWInputPumping) {
+            // Chamada de dentro de um callback de entrada. O Minecraft faz isso de proposito: ao clicar em
+            // "Criar mundo" (1.16.x) ou ao entrar em um servidor, o callback do clique roda um loop de render
+            // que chama glfwWaitEventsTimeout. O GLFW de PC aceita isso; aqui a fila de entrada ja esta sendo
+            // esvaziada, entao so respeitamos o tempo de espera do limitador de FPS, sem gerar erro.
+            if (timed) java.util.concurrent.locks.LockSupport.parkNanos((long) (Math.min(timeout, 0.1) * 1_000_000_000L));
             return;
         }
         if (!mGLFWIsInputReady) {
