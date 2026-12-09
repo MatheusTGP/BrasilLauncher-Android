@@ -52,6 +52,8 @@ import org.libsdl.app.SDLSurface;
 import org.lwjgl.glfw.CallbackBridge;
 
 import java.util.Locale;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
 import fr.spse.gamepad_remapper.RemapperManager;
 import fr.spse.gamepad_remapper.RemapperView;
@@ -60,6 +62,18 @@ import fr.spse.gamepad_remapper.RemapperView;
  * Class dealing with showing minecraft surface and taking inputs to dispatch them to minecraft
  */
 public class MinecraftGLSurface extends View implements GrabListener {
+    /**
+     * Executor exclusivo, de uma única thread, para repassar eventos de controle ao SDL.
+     * O pool compartilhado (PojavApplication.sExecutorService) tem 4 threads e podia
+     * entregar "soltar" antes de "apertar", deixando botões presos ou ignorados.
+     * Uma thread só garante que o SDL recebe os eventos na mesma ordem do Android.
+     */
+    private static final ExecutorService sSdlInputExecutor = Executors.newSingleThreadExecutor(r -> {
+        Thread thread = new Thread(r, "SDL-Input");
+        thread.setDaemon(true);
+        return thread;
+    });
+
     /* Gamepad object for gamepad inputs, instantiated on need */
     private Gamepad mGamepad = null;
     /* The RemapperView.Builder object allows you to set which buttons to remap */
@@ -300,7 +314,7 @@ public class MinecraftGLSurface extends View implements GrabListener {
             // O SDL recebe os analógicos em paralelo; quando ele assume o controle, o launcher não processa
             if (sdlEnabled) {
                 final MotionEvent copy = MotionEvent.obtain(event);
-                PojavApplication.sExecutorService.execute(() -> {
+                sSdlInputExecutor.execute(() -> {
                     try {
                         motionListener.onGenericMotion(this, copy);
                     } catch (Throwable ignored) {
@@ -403,7 +417,7 @@ public class MinecraftGLSurface extends View implements GrabListener {
             // O Android embute eventos "lixo" de teclado para apps antigos; só repassa ao SDL o que é de controle
             if (sdlEnabled) {
                 final KeyEvent copy = new KeyEvent(event);
-                PojavApplication.sExecutorService.execute(() -> {
+                sSdlInputExecutor.execute(() -> {
                     try {
                         SDLActivity.handleKeyEvent(this, eventKeycode, copy, null);
                     } catch (Throwable ignored) {
