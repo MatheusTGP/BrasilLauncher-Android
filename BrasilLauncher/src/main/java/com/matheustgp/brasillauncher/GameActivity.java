@@ -291,6 +291,8 @@ public class GameActivity extends BaseActivity implements ControlButtonMenuListe
     private boolean mLaunchSplashDone;
     private long mLaunchSplashStart;
     private boolean mLaunchLogHooked;
+    /** Tamanho do latestlog.txt já conferido por {@link #logShowsGameLoading()}. */
+    private long mLaunchLogChecked;
 
     private final Runnable mLaunchPoll = new Runnable() {
         @Override public void run() {
@@ -318,14 +320,21 @@ public class GameActivity extends BaseActivity implements ControlButtonMenuListe
             // Ignora o log de uma execução anterior: só vale se foi escrito depois que esta tela abriu
             if (!log.isFile() || log.lastModified() < mLaunchSplashStart - 1000) return false;
             long length = log.length();
-            int size = (int) Math.min(length, 32 * 1024L);
+            // Roda na thread de UI a cada 250 ms enquanto o Java sobe: só lê o que entrou no log desde a última olhada
+            // (com 16 bytes de sobra para não perder "-atlas" cortado no meio), e nada se o arquivo não cresceu.
+            // Antes relia os últimos 32 KB e montava duas Strings de 32 KB quatro vezes por segundo.
+            if (length == mLaunchLogChecked) return false;
+            long from = length < mLaunchLogChecked ? 0 : Math.max(0, mLaunchLogChecked - 16);
+            from = Math.max(from, length - 32 * 1024L);
+            int size = (int) (length - from);
             byte[] buffer = new byte[size];
             try (java.io.RandomAccessFile file = new java.io.RandomAccessFile(log, "r")) {
-                file.seek(length - size);
+                file.seek(from);
                 file.readFully(buffer);
             }
-            return new String(buffer, java.nio.charset.StandardCharsets.ISO_8859_1).contains("-atlas")
-                    || new String(buffer, java.nio.charset.StandardCharsets.ISO_8859_1).contains("/atlas/");
+            mLaunchLogChecked = length;
+            String text = new String(buffer, java.nio.charset.StandardCharsets.ISO_8859_1);
+            return text.contains("-atlas") || text.contains("/atlas/");
         } catch (Throwable ignored) {
             return false;
         }
