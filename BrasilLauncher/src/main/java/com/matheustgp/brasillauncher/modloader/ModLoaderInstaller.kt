@@ -53,16 +53,17 @@ internal object ModLoaderInstaller {
     fun install(activity: Activity, version: ModLoaderVersion) {
         val loaderName = version.loader.displayName
         val customName = uniqueVersionName(defaultVersionName(version))
-        ProgressKeeper.submitProgress(ProgressLayout.INSTALL_RESOURCE, 0, R.string.mod_download_progress, loaderName)
+        val progressKey = ProgressKeeper.uniqueKey(ProgressLayout.INSTALL_RESOURCE)
+        ProgressKeeper.submitProgress(progressKey, 0, R.string.mod_download_progress, loaderName)
 
         TaskExecutors.getDefault().execute {
             try {
                 ensureMinecraftInstalled(version.minecraftVersion)
 
                 val outcome = ModLoaders.sourceFor(version.loader).download(version, customName) { percent ->
-                    ProgressKeeper.submitProgress(ProgressLayout.INSTALL_RESOURCE, percent, R.string.mod_download_progress, loaderName)
+                    ProgressKeeper.submitProgress(progressKey, percent, R.string.mod_download_progress, loaderName)
                 }
-                ProgressLayout.clearProgress(ProgressLayout.INSTALL_RESOURCE)
+                ProgressLayout.clearProgress(progressKey)
 
                 when (outcome) {
                     InstallOutcome.Finished -> {
@@ -78,7 +79,7 @@ internal object ModLoaderInstaller {
                 }
             } catch (t: Throwable) {
                 Logging.e(TAG, "Failed to install $loaderName: ${Tools.printToString(t)}")
-                ProgressLayout.clearProgress(ProgressLayout.INSTALL_RESOURCE)
+                ProgressLayout.clearProgress(progressKey)
                 Tools.showErrorRemote(t)
             }
         }

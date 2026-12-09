@@ -3,11 +3,20 @@ package net.kdt.pojavlaunch.progresskeeper;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
+import java.util.concurrent.atomic.AtomicInteger;
 
 public class ProgressKeeper {
     private static final HashMap<String, List<ProgressListener>> sProgressListeners = new HashMap<>();
     private static final HashMap<String, ProgressState> sProgressStates = new HashMap<>();
     private static final List<TaskCountListener> sTaskCountListeners = new ArrayList<>();
+    private static final List<KeyedProgressListener> sKeyedListeners = new ArrayList<>();
+    private static final AtomicInteger sUniqueKeyCounter = new AtomicInteger();
+
+    /** Cria uma chave só para uma tarefa, a partir de uma chave base (ex.: download_minecraft#3). */
+    public static String uniqueKey(String baseKey) {
+        return baseKey + "#" + sUniqueKeyCounter.incrementAndGet();
+    }
 
     public static synchronized void submitProgress(String progressRecord, int progress, int resid, Object... va) {
         ProgressState progressState = sProgressStates.get(progressRecord);
@@ -40,6 +49,29 @@ public class ProgressKeeper {
                     listener.onProgressUpdated(progress, resid, va);
                 }
             }
+        for (KeyedProgressListener listener : new ArrayList<>(sKeyedListeners)) {
+            if (shouldCallEnded) {
+                listener.onProgressEnded(progressRecord);
+            } else {
+                if (shouldCallStarted) listener.onProgressStarted(progressRecord);
+                listener.onProgressUpdated(progressRecord, progress, resid, va);
+            }
+        }
+    }
+
+    public static synchronized void addKeyedListener(KeyedProgressListener listener) {
+        if (sKeyedListeners.contains(listener)) return;
+        for (Map.Entry<String, ProgressState> entry : sProgressStates.entrySet()) {
+            ProgressState state = entry.getValue();
+            if (state.resid == -1 && state.progress == -1) continue;
+            listener.onProgressStarted(entry.getKey());
+            listener.onProgressUpdated(entry.getKey(), state.progress, state.resid, state.varArg);
+        }
+        sKeyedListeners.add(listener);
+    }
+
+    public static synchronized void removeKeyedListener(KeyedProgressListener listener) {
+        sKeyedListeners.remove(listener);
     }
 
     private static synchronized void updateTaskCount() {

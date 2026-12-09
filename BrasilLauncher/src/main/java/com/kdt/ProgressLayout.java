@@ -17,14 +17,16 @@ import androidx.constraintlayout.widget.ConstraintLayout;
 import com.matheustgp.brasillauncher.R;
 
 import net.kdt.pojavlaunch.progresskeeper.ProgressKeeper;
-import net.kdt.pojavlaunch.progresskeeper.ProgressListener;
+import net.kdt.pojavlaunch.progresskeeper.KeyedProgressListener;
 import net.kdt.pojavlaunch.progresskeeper.TaskCountListener;
 
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 public class ProgressLayout extends ConstraintLayout
         implements View.OnClickListener, TaskCountListener {
@@ -35,19 +37,54 @@ public class ProgressLayout extends ConstraintLayout
     public static final String INSTALL_RESOURCE = "install_resource";
     public static final String CHECKING_MODS = "checking_mods";
 
-    private final String[] progressKeys = {
-            UNPACK_RUNTIME,
-            DOWNLOAD_MINECRAFT,
-            LOGIN_ACCOUNT,
-            INSTALL_RESOURCE,
-            CHECKING_MODS
-    };
-
     // Os listeners são chamados de threads de download; a tela lê estes mapas na thread de UI
     private final Map<String, String> activeTasks = Collections.synchronizedMap(new LinkedHashMap<>());
     /** Porcentagem real (0 a 100) de cada tarefa, ou -1 quando o tamanho do trabalho ainda não é conhecido. */
     private final Map<String, Integer> taskPercents = Collections.synchronizedMap(new LinkedHashMap<>());
-    private final Map<String, ProgressListener> progressListeners = new LinkedHashMap<>();
+    private final Set<String> percentTasksSeen = new HashSet<>();
+    private int finishedPercentTasks;
+    private final KeyedProgressListener progressListener = new KeyedProgressListener() {
+        @Override
+        public void onProgressStarted(String key) {
+            activeTasks.put(key, AppStrings.get(R.string.bl_iniciando));
+            taskPercents.put(key, -1);
+            renderStatus();
+        }
+
+        @Override
+        public void onProgressUpdated(String key, int progress, int resid, Object... va) {
+            String message;
+            try {
+                message = getContext().getString(resid, va);
+            } catch (Exception e) {
+                message = AppStrings.get(R.string.bl_processando);
+            }
+            boolean known = progress >= 0 && progress <= 100;
+            if (known) {
+                message += " (" + progress + "%)";
+                synchronized (taskPercents) {
+                    percentTasksSeen.add(key);
+                }
+            }
+            activeTasks.put(key, message);
+            taskPercents.put(key, known ? progress : -1);
+            renderStatus();
+        }
+
+        @Override
+        public void onProgressEnded(String key) {
+            activeTasks.remove(key);
+            synchronized (taskPercents) {
+                taskPercents.remove(key);
+                if (percentTasksSeen.remove(key)) finishedPercentTasks++;
+                if (taskPercents.isEmpty()) {
+                    percentTasksSeen.clear();
+                    finishedPercentTasks = 0;
+                }
+            }
+            renderStatus();
+        }
+    };
 
     private LinearLayout mLinearLayout;
     private ProgressBar mProgressBar;
@@ -84,43 +121,7 @@ public class ProgressLayout extends ConstraintLayout
 
         setOnClickListener(this);
         ProgressKeeper.addTaskCountListener(this);
-        for (String key : progressKeys) {
-            ProgressListener listener = new ProgressListener() {
-                @Override
-                public void onProgressStarted() {
-                    activeTasks.put(key, AppStrings.get(R.string.bl_iniciando));
-                    taskPercents.put(key, -1);
-                    renderStatus();
-                }
-
-                @Override
-                public void onProgressUpdated(int progress, int resid, Object... va) {
-                    String message;
-                    try {
-                        message = getContext().getString(resid, va);
-                    } catch (Exception e) {
-                        message = AppStrings.get(R.string.bl_processando);
-                    }
-
-                    boolean known = progress >= 0 && progress <= 100;
-                    if (known) {
-                        message += " (" + progress + "%)";
-                    }
-                    activeTasks.put(key, message);
-                    taskPercents.put(key, known ? progress : -1);
-                    renderStatus();
-                }
-
-                @Override
-                public void onProgressEnded() {
-                    activeTasks.remove(key);
-                    taskPercents.remove(key);
-                    renderStatus();
-                }
-            };
-            progressListeners.put(key, listener);
-            ProgressKeeper.addListener(key, listener);
-        }
+        ProgressKeeper.addKeyedListener(progressListener);
         renderStatus();
     }
 
@@ -143,17 +144,19 @@ public class ProgressLayout extends ConstraintLayout
             text.append(getContext().getString(R.string.progresslayout_tasks_in_progress, taskCount));
             List<String> lines;
             List<Integer> percents;
+            int finished;
             synchronized (activeTasks) {
                 lines = new ArrayList<>(activeTasks.values());
             }
             synchronized (taskPercents) {
                 percents = new ArrayList<>(taskPercents.values());
+                finished = finishedPercentTasks;
             }
             for (String line : lines) {
                 text.append("\n").append(line);
             }
             mTaskNumberDisplayer.setText(text.toString());
-            updateBar(percents);
+            updateBar(percents, finished);
             setVisibility(taskCount > 0 ? VISIBLE : GONE);
         });
     }
@@ -162,7 +165,7 @@ public class ProgressLayout extends ConstraintLayout
      * A barra mostra a porcentagem real: a média das tarefas que já sabem o quanto falta. Enquanto nenhuma sabe
      * (preparando, lendo metadados, servidor sem tamanho), ela fica animada em vez de fingir um valor.
      */
-    private void updateBar(List<Integer> percents) {
+    private void updateBar(List<Integer> percents, int finished) {
         if (mProgressBar == null) return;
         int sum = 0;
         int known = 0;
@@ -178,22 +181,19 @@ public class ProgressLayout extends ConstraintLayout
         }
         if (mProgressBar.isIndeterminate()) mProgressBar.setIndeterminate(false);
         mProgressBar.setMax(100);
-        mProgressBar.setProgress(sum / known, true);
+        mProgressBar.setProgress((sum + finished * 100) / (known + finished), true);
     }
 
     public void clearListener() {
         ProgressKeeper.removeTaskCountListener(this);
 
-        for (Map.Entry<String, ProgressListener> entry
-                : progressListeners.entrySet()) {
-            ProgressKeeper.removeListener(
-                    entry.getKey(), entry.getValue()
-            );
-        }
-
-        progressListeners.clear();
+        ProgressKeeper.removeKeyedListener(progressListener);
         activeTasks.clear();
-        taskPercents.clear();
+        synchronized (taskPercents) {
+            taskPercents.clear();
+            percentTasksSeen.clear();
+            finishedPercentTasks = 0;
+        }
     }
 
     @Override

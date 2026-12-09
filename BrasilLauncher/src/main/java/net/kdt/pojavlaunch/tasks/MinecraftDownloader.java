@@ -18,6 +18,7 @@ import net.kdt.pojavlaunch.JMinecraftVersionList;
 import net.kdt.pojavlaunch.Tools;
 import net.kdt.pojavlaunch.mirrors.DownloadMirror;
 import net.kdt.pojavlaunch.mirrors.MirrorTamperedException;
+import net.kdt.pojavlaunch.progresskeeper.ProgressKeeper;
 import net.kdt.pojavlaunch.utils.DownloadUtils;
 import net.kdt.pojavlaunch.utils.FileUtils;
 import net.kdt.pojavlaunch.value.DependentLibrary;
@@ -51,6 +52,7 @@ public class MinecraftDownloader {
     private File mSourceJarFile; // The source client JAR picked during the inheritance process
     private File mTargetJarFile; // The destination client JAR to which the source will be copied to.
     private boolean mUseFileCounter; // Whether a file counter or a size counter should be used for progress
+    private final String mProgressKey = ProgressKeeper.uniqueKey(ProgressLayout.DOWNLOAD_MINECRAFT);
 
     private static final ThreadLocal<byte[]> sThreadLocalDownloadBuffer = new ThreadLocal<>();
 
@@ -68,7 +70,10 @@ public class MinecraftDownloader {
             listener.onDownloadDone();
             return null;
         }).onThrowable(listener::onDownloadFailed)
-                .finallyTask(() -> ProgressLayout.clearProgress(ProgressLayout.DOWNLOAD_MINECRAFT))
+                .finallyTask(() -> {
+                    ProgressLayout.clearProgress(mProgressKey);
+                    ProgressLayout.clearProgress(ProgressLayout.DOWNLOAD_MINECRAFT);
+                })
                 .execute();
     }
 
@@ -81,7 +86,8 @@ public class MinecraftDownloader {
     private void downloadGame(JMinecraftVersionList.Version verInfo, String versionName) throws Exception {
         // Put up a dummy progress line, for the activity to start the service and do all the other necessary
         // work to keep the launcher alive. We will replace this line when we will start downloading stuff.
-        ProgressLayout.setProgress(ProgressLayout.DOWNLOAD_MINECRAFT, -1, R.string.newdl_starting);
+        ProgressLayout.setProgress(mProgressKey, -1, R.string.newdl_starting);
+        ProgressLayout.clearProgress(ProgressLayout.DOWNLOAD_MINECRAFT);
         SpeedCalculator speedCalculator = new SpeedCalculator();
 
         mTargetJarFile = createGameJarPath(versionName);
@@ -180,7 +186,7 @@ public class MinecraftDownloader {
     private void reportProgressFileCounter(double speed) {
         long dlFileCounter = mProcessedFileCounter.get();
         int progress = mTotalFileCount > 0 ? (int) Math.min(100L, (dlFileCounter * 100L) / mTotalFileCount) : -1;
-        ProgressLayout.setProgress(ProgressLayout.DOWNLOAD_MINECRAFT, progress,
+        ProgressLayout.setProgress(mProgressKey, progress,
                 R.string.newdl_downloading_game_files, dlFileCounter,
                 mTotalFileCount, speed);
     }
@@ -189,7 +195,7 @@ public class MinecraftDownloader {
         double dlSizeMegabytes = (double) dlFileSize / ONE_MEGABYTE;
         double dlTotalMegabytes = (double) mTotalSize / ONE_MEGABYTE;
         int progress = mTotalSize > 0 ? (int) Math.max(0L, Math.min(100L, (dlFileSize * 100L) / mTotalSize)) : -1;
-        ProgressLayout.setProgress(ProgressLayout.DOWNLOAD_MINECRAFT, progress,
+        ProgressLayout.setProgress(mProgressKey, progress,
                 R.string.newdl_downloading_game_files_size, dlSizeMegabytes, dlTotalMegabytes, speed);
     }
 
@@ -228,7 +234,7 @@ public class MinecraftDownloader {
         if(mDeclaredNatives.isEmpty()) return;
         int totalCount = mDeclaredNatives.size();
 
-        ProgressLayout.setProgress(ProgressLayout.DOWNLOAD_MINECRAFT, 0,
+        ProgressLayout.setProgress(mProgressKey, 0,
                 R.string.newdl_extracting_native_libraries, 0, totalCount);
 
         File targetDirectory = new File(PathManager.DIR_CACHE, "natives/"+versionName);
@@ -240,7 +246,7 @@ public class MinecraftDownloader {
             if(source.isFile()) nativesExtractor.extractFromAar(source);
             else Logging.w("NewMCDownloader", "Native archive not downloaded, skipping: " + source.getName());
             extractedCount++;
-            ProgressLayout.setProgress(ProgressLayout.DOWNLOAD_MINECRAFT, extractedCount * 100 / totalCount,
+            ProgressLayout.setProgress(mProgressKey, extractedCount * 100 / totalCount,
                     R.string.newdl_extracting_native_libraries, extractedCount, totalCount);
         }
     }
@@ -252,7 +258,7 @@ public class MinecraftDownloader {
         FileUtils.ensureParentDirectory(targetFile);
         try {
             DownloadUtils.ensureSha1(targetFile, AllSettings.getVerifyManifest().getValue() ? verInfo.sha1 : null, () -> {
-                ProgressLayout.setProgress(ProgressLayout.DOWNLOAD_MINECRAFT, -1,
+                ProgressLayout.setProgress(mProgressKey, -1,
                         R.string.newdl_downloading_metadata, targetFile.getName());
                 DownloadMirror.downloadFileMirrored(DownloadMirror.DOWNLOAD_CLASS_METADATA, verInfo.url, targetFile);
                 return null;
@@ -270,7 +276,7 @@ public class MinecraftDownloader {
         File targetFile = new File(ProfilePathHome.getAssetsHome(), "indexes"+ File.separator + verInfo.assets + ".json");
         FileUtils.ensureParentDirectory(targetFile);
         DownloadUtils.ensureSha1(targetFile, assetIndex.sha1, ()-> {
-            ProgressLayout.setProgress(ProgressLayout.DOWNLOAD_MINECRAFT, -1,
+            ProgressLayout.setProgress(mProgressKey, -1,
                     R.string.newdl_downloading_metadata, targetFile.getName());
             DownloadMirror.downloadFileMirrored(DownloadMirror.DOWNLOAD_CLASS_METADATA, assetIndex.url, targetFile);
             return null;
