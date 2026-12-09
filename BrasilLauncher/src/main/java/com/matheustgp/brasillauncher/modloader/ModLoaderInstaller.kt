@@ -23,7 +23,9 @@ import android.app.Activity
 import android.content.Intent
 import android.widget.Toast
 import com.kdt.ProgressLayout
+import com.matheustgp.brasillauncher.modloader.install.ForgeOptiFine
 import com.matheustgp.brasillauncher.modloader.source.InstallOutcome
+import com.matheustgp.brasillauncher.modloader.source.OptiFineSource
 import com.matheustgp.brasillauncher.feature.version.MinecraftDownloader
 import com.matheustgp.brasillauncher.R
 import com.matheustgp.brasillauncher.utils.Logging
@@ -43,6 +45,7 @@ import java.util.concurrent.atomic.AtomicBoolean
  * 1. garante que a versão do Minecraft (vanilla) esteja instalada;
  * 2. baixa o que o loader precisa ([com.matheustgp.brasillauncher.modloader.source.ModLoaderSource.download]);
  * 3. se o loader tiver instalador (Forge, NeoForge, OptiFine), abre a tela Java GUI para executá-lo.
+ * Forge + OptiFine: o OptiFine é baixado antes e entra em `mods` quando o Forge termina ([ForgeOptiFine]).
  */
 internal object ModLoaderInstaller {
     private const val TAG = "ModLoaderInstaller"
@@ -50,15 +53,25 @@ internal object ModLoaderInstaller {
 
     fun consumeVersionsChanged(): Boolean = versionsChanged.getAndSet(false)
 
-    fun install(activity: Activity, version: ModLoaderVersion) {
-        val loaderName = version.loader.displayName
-        val customName = uniqueVersionName(defaultVersionName(version))
+    /** @param optiFine com o Forge: build do OptiFine que vai junto, como mod, numa versão isolada */
+    fun install(activity: Activity, version: ModLoaderVersion, optiFine: ModLoaderVersion? = null) {
+        val loaderName = version.loader.displayName + if (optiFine != null) " + OptiFine" else ""
+        val baseName = defaultVersionName(version) + (optiFine?.let { "-OptiFine-" + optiFineShortName(it) } ?: "")
+        val customName = uniqueVersionName(baseName)
         val progressKey = ProgressKeeper.uniqueKey(ProgressLayout.INSTALL_RESOURCE)
         ProgressKeeper.submitProgress(progressKey, 0, R.string.mod_download_progress, loaderName)
 
         TaskExecutors.getDefault().execute {
             try {
                 ensureMinecraftInstalled(version.minecraftVersion)
+
+                // OptiFine primeiro: se o download dele falhar, o Forge nem chega a ser instalado
+                if (optiFine != null) {
+                    val (jar, fileName) = OptiFineSource().downloadJar(optiFine, "optifine-$customName.jar") { percent ->
+                        ProgressKeeper.submitProgress(progressKey, percent, R.string.mod_download_progress, "OptiFine")
+                    }
+                    ForgeOptiFine.addPending(customName, jar, fileName)
+                }
 
                 val outcome = ModLoaders.sourceFor(version.loader).download(version, customName) { percent ->
                     ProgressKeeper.submitProgress(progressKey, percent, R.string.mod_download_progress, loaderName)
@@ -131,6 +144,11 @@ internal object ModLoaderInstaller {
         val raw = "${version.minecraftVersion}-${version.loader.displayName}-$loaderVersion"
         return raw.replace(Regex("[^A-Za-z0-9._+-]"), "_")
     }
+
+    /** "OptiFine HD U I6" -> "I6" (o "HD U" se repete em todas as builds). */
+    private fun optiFineShortName(optiFine: ModLoaderVersion): String =
+        optiFine.label.removePrefix("OptiFine").trim().removePrefix("HD U").trim()
+            .replace(Regex("[^A-Za-z0-9._+-]"), "_").ifEmpty { "OF" }
 
     internal fun uniqueVersionName(base: String): String {
         var name = base

@@ -27,6 +27,7 @@ import org.htmlcleaner.HtmlNode
 import org.htmlcleaner.TagNode
 import org.htmlcleaner.TagNodeVisitor
 import java.io.IOException
+import java.io.File
 import java.net.URL
 
 /**
@@ -40,14 +41,30 @@ class OptiFineSource : ModLoaderSource {
         DownloadUtils.downloadStringCached(DOWNLOADS_URL, "of_downloads_page", false) { html -> OptiFinePage.parse(html) }
             .filter { it.minecraftVersion == minecraftVersion }
             .map { entry ->
-                ModLoaderVersion(loader, minecraftVersion, id = entry.name, downloadUrl = entry.pageUrl)
+                ModLoaderVersion(
+                    loader, minecraftVersion, id = entry.name, downloadUrl = entry.pageUrl,
+                    isStable = !entry.preview, forgeRequirement = entry.forge
+                )
             }
 
     override fun download(version: ModLoaderVersion, customName: String, progress: (Int) -> Unit): InstallOutcome {
+        val installer = downloadJar(version, "optifine-installer.jar", progress).first
+        return InstallOutcome.RunInstaller(installer, GuiInstall.optiFine(installer, customName))
+    }
+
+    /**
+     * Baixa o `.jar` do OptiFine (o mesmo arquivo serve de instalador e de mod do Forge) para o cache, com o nome
+     * [cacheName]. Devolve o arquivo e o nome original do site (ex.: `OptiFine_1.20.1_HD_U_I6.jar`).
+     * O jar não é redistribuído: sempre vem do site oficial, quando o usuário pede.
+     */
+    fun downloadJar(version: ModLoaderVersion, cacheName: String, progress: (Int) -> Unit): Pair<File, String> {
         val pageUrl = requireNotNull(version.downloadUrl) { "OptiFine version without a download page" }
         val directUrl = OptiFinePage.directDownloadUrl(pageUrl) ?: throw IOException("OptiFine download link not found")
-        val installer = SourceUtils.downloadToCache(directUrl, "optifine-installer.jar", progress)
-        return InstallOutcome.RunInstaller(installer, GuiInstall.optiFine(installer, customName))
+        val jar = SourceUtils.downloadToCache(directUrl, cacheName, progress)
+        val original = Regex("[?&]f=([^&]+)").find(directUrl)?.groupValues?.get(1)?.substringAfterLast('/')
+            ?.takeIf { it.endsWith(".jar") && !it.contains("..") }
+            ?: "OptiFine_${version.minecraftVersion}_${version.label.removePrefix("OptiFine").trim().replace(' ', '_')}.jar"
+        return jar to original
     }
 
     private companion object {
@@ -57,7 +74,7 @@ class OptiFineSource : ModLoaderSource {
 
 /** Leitura (scraping) das páginas do site do OptiFine. */
 private object OptiFinePage {
-    class Entry(val minecraftVersion: String, val name: String, val pageUrl: String)
+    class Entry(val minecraftVersion: String, val name: String, val pageUrl: String, val forge: String?, val preview: Boolean)
 
     /** Lista de versões da página de downloads: cada título "Minecraft X" é seguido das suas linhas de download. */
     fun parse(html: String): List<Entry> {
@@ -86,16 +103,19 @@ private object OptiFinePage {
     private fun readDownloadLine(line: TagNode, minecraftVersion: String): Entry? {
         var name: String? = null
         var pageUrl: String? = null
+        var forge: String? = null
         for (cell in line.childTags) {
             if (cell.name != "td") continue
             when (cell.getAttributeByName("class")) {
                 "colFile" -> name = cell.text.toString()
+                "colForge" -> forge = cell.text.toString().trim().takeIf { it.isNotEmpty() }
                 "colMirror" -> pageUrl = cell.childTags
                     .firstOrNull { it.name == "a" && it.hasAttribute("href") }
                     ?.getAttributeByName("href")?.replace("http://", "https://")
             }
         }
-        return if (name != null && pageUrl != null) Entry(minecraftVersion, name, pageUrl) else null
+        val preview = line.getAttributeByName("class")?.contains("downloadLinePreview") == true
+        return if (name != null && pageUrl != null) Entry(minecraftVersion, name, pageUrl, forge, preview) else null
     }
 
     /** Na página intermediária, o link direto está no `<a onclick="onDownload()">` dentro de `<span id="Download">`. */

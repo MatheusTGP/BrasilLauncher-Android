@@ -161,7 +161,9 @@ object OptionsModes {
     fun minecraftVersion(version: Version): String? = version.getVersionInfo()?.minecraftVersion?.takeIf { it.isNotBlank() }
 
     fun usesOptiFine(version: Version): Boolean =
-        version.getVersionInfo()?.loaderInfo?.any { it.name.equals("optifine", ignoreCase = true) } == true
+        version.getVersionInfo()?.loaderInfo?.any { it.name.equals("optifine", ignoreCase = true) } == true ||
+                // Forge + OptiFine: o OptiFine é um mod na pasta "mods"
+                File(version.getGameDir(), "mods").listFiles()?.any { it.name.startsWith("OptiFine", ignoreCase = true) && it.name.endsWith(".jar") } == true
 
     /** `true` se o Minecraft [mc] é igual ou mais novo que [major].[minor] (versões que não dá para ler contam como novas). */
     private fun atLeast(mc: String?, major: Int, minor: Int): Boolean {

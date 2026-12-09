@@ -33,6 +33,7 @@ import androidx.core.content.ContextCompat
 import com.matheustgp.brasillauncher.modloader.ModLoader
 import com.matheustgp.brasillauncher.modloader.ModLoaderVersion
 import com.matheustgp.brasillauncher.modloader.ModLoaders
+import com.matheustgp.brasillauncher.modloader.install.ForgeOptiFine
 import com.matheustgp.brasillauncher.R
 import com.matheustgp.brasillauncher.databinding.ItemLoaderChipBinding
 import com.matheustgp.brasillauncher.databinding.ViewModloaderPanelBinding
@@ -135,10 +136,61 @@ class ModLoaderPanel(private val binding: ViewModloaderPanelBinding) {
     }
 
     private fun startInstall(activity: Activity, version: ModLoaderVersion) {
-        ModLoaders.install(activity, version)
+        if (version.loader == ModLoader.FORGE && ForgeOptiFine.supportsAddon(version)) {
+            // Forge: oferece levar o OptiFine junto (lista do OptiFine normalmente já veio junto com os botões)
+            ModLoaders.loadVersions(ModLoader.OPTIFINE, version.minecraftVersion) { result ->
+                if (!activity.isFinishing) askOptiFine(activity, version, result.getOrNull().orEmpty())
+            }
+            return
+        }
+        install(activity, version, null)
+    }
+
+    /** Depois de escolher o Forge: "Só Forge" ou Forge + uma build do OptiFine que funcione com ele. */
+    private fun askOptiFine(activity: Activity, forge: ModLoaderVersion, optiFines: List<ModLoaderVersion>) {
+        val forForge = optiFines.filter { it.forgeRequirement?.startsWith("Forge ") == true && !it.forgeRequirement.contains("N/A") }
+        if (forForge.isEmpty()) {
+            // Nenhum OptiFine desta versão do Minecraft roda no Forge (ou o site não respondeu): só Forge
+            install(activity, forge, null)
+            return
+        }
+        val compatible = forForge.filter { ForgeOptiFine.fitsForge(it, forge.label) }
+        if (compatible.isEmpty()) {
+            AlertDialog.Builder(activity, R.style.CustomAlertDialogTheme)
+                .setTitle(R.string.bl_forge_optifine_titulo)
+                .setMessage(AppStrings.get(R.string.bl_optifine_sem_build_compativel, forge.label,
+                    forForge.first().forgeRequirement!!.removePrefix("Forge ").trim()))
+                .setPositiveButton(R.string.bl_instalar_so_forge) { _, _ -> install(activity, forge, null) }
+                .setNegativeButton(android.R.string.cancel, null)
+                .show()
+            return
+        }
+        val recommended = compatible.firstOrNull { it.isStable } ?: compatible.first()
+        val labels = listOf(AppStrings.get(R.string.bl_so_forge, forge.label)) + compatible.map { of ->
+            buildString {
+                append("Forge + ").append(of.label)
+                if (!of.isStable) append(" (beta)")
+                if (of === recommended) append(" ").append(AppStrings.get(R.string.bl_recomendado))
+                append("\n").append(AppStrings.get(R.string.bl_optifine_testado_com, of.forgeRequirement))
+            }
+        }
+        AlertDialog.Builder(activity, R.style.CustomAlertDialogTheme)
+            .setTitle(R.string.bl_forge_optifine_titulo)
+            .setItems(labels.toTypedArray()) { _, which ->
+                install(activity, forge, if (which == 0) null else compatible[which - 1])
+            }
+            .setNegativeButton(android.R.string.cancel, null)
+            .show()
+    }
+
+    private fun install(activity: Activity, version: ModLoaderVersion, optiFine: ModLoaderVersion?) {
+        ModLoaders.install(activity, version, optiFine)
+        val name = version.loader.displayName + if (optiFine != null) " + OptiFine" else ""
+        val label = version.label + (optiFine?.let { " / " + it.label.removePrefix("OptiFine").trim() } ?: "")
         Toast.makeText(
             activity,
-            AppStrings.get(R.string.bl_instalando_acompanhe_na_barra_de_progresso, version.loader.displayName, version.label),
+            AppStrings.get(R.string.bl_instalando_acompanhe_na_barra_de_progresso, name, label) +
+                    if (optiFine != null) "\n" + AppStrings.get(R.string.bl_forge_optifine_isolada) else "",
             Toast.LENGTH_LONG
         ).show()
     }

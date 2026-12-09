@@ -1726,4 +1726,11 @@
     <string name="bl_update_download_falhou">Não foi possível baixar a atualização: %s</string>
     <string name="bl_update_soma_invalida">O arquivo baixado não confere com a soma SHA-256 do release.</string>
     <string name="bl_update_permitir_instalacao">Permita que o BrasilLauncher instale apps e volte para concluir a atualização.</string>
+    <string name="bl_forge_optifine_titulo">Adicionar OptiFine?</string>
+    <string name="bl_so_forge">Só Forge %1$s</string>
+    <string name="bl_recomendado">(recomendado)</string>
+    <string name="bl_optifine_testado_com">Testado com %1$s</string>
+    <string name="bl_optifine_sem_build_compativel">Nenhuma build do OptiFine funciona com o Forge %1$s. Para usar OptiFine, escolha o Forge %2$s ou mais novo.</string>
+    <string name="bl_instalar_so_forge">Instalar só o Forge</string>
+    <string name="bl_forge_optifine_isolada">O OptiFine vai para a pasta mods desta versão (versão isolada).</string>
 </resources>

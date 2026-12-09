@@ -1,5 +1,6 @@
 package com.matheustgp.brasillauncher.feature.version
 
+import com.matheustgp.brasillauncher.modloader.install.ForgeOptiFine
 import android.content.Context
 import com.matheustgp.brasillauncher.BuildConfig
 import com.matheustgp.brasillauncher.utils.path.PathManager
@@ -70,6 +71,9 @@ object VersionsManager {
         EventBus.getDefault().post(RefreshVersionsEvent(START))
 
         versions.clear()
+
+        // Forge + OptiFine: o OptiFine entra em "mods" quando o instalador do Forge já terminou
+        runCatching { ForgeOptiFine.applyPending() }
 
         val versionsHome: String = ProfilePathHome.getVersionsHome()
         File(versionsHome).listFiles()?.forEach { versionFile ->

@@ -54,18 +54,29 @@ object ModLoaders {
      * Resultados bem-sucedidos ficam em memória até o app fechar.
      */
     fun loadVersions(minecraftVersion: String, onResult: (ModLoader, Result<List<ModLoaderVersion>>) -> Unit) {
-        ModLoader.entries.forEach { loader ->
-            TaskExecutors.getDefault().execute {
-                val result = runCatching {
-                    versionCache.getOrPut(loader to minecraftVersion) { sourceFor(loader).versionsFor(minecraftVersion) }
-                }.onFailure { Logging.e("ModLoaders", "Failed to load ${loader.displayName}: ${Tools.printToString(it)}") }
-                TaskExecutors.runInUIThread { onResult(loader, result) }
-            }
+        ModLoader.entries.forEach { loader -> loadVersions(loader, minecraftVersion) { onResult(loader, it) } }
+    }
+
+    /** Como [loadVersions], mas só de [loader]. */
+    fun loadVersions(loader: ModLoader, minecraftVersion: String, onResult: (Result<List<ModLoaderVersion>>) -> Unit) {
+        TaskExecutors.getDefault().execute {
+            val result = runCatching {
+                versionCache.getOrPut(loader to minecraftVersion) { sourceFor(loader).versionsFor(minecraftVersion) }
+            }.onFailure { Logging.e("ModLoaders", "Failed to load ${loader.displayName}: ${Tools.printToString(it)}") }
+            TaskExecutors.runInUIThread { onResult(result) }
         }
     }
 
-    /** Instala [version]. O andamento aparece na barra de progresso do launcher. */
-    fun install(activity: Activity, version: ModLoaderVersion) = ModLoaderInstaller.install(activity, version)
+    /** Versões de [loader] já consultadas por [loadVersions] (ou `null` se ainda não vieram). */
+    fun cachedVersions(loader: ModLoader, minecraftVersion: String): List<ModLoaderVersion>? =
+        versionCache[loader to minecraftVersion]
+
+    /**
+     * Instala [version]. O andamento aparece na barra de progresso do launcher.
+     * @param optiFine só com o Forge: OptiFine que entra junto, como mod (versão isolada)
+     */
+    fun install(activity: Activity, version: ModLoaderVersion, optiFine: ModLoaderVersion? = null) =
+        ModLoaderInstaller.install(activity, version, optiFine)
 
     /**
      * `true` (uma única vez) quando uma instalação acabou de criar ou pode ter criado uma versão nova,

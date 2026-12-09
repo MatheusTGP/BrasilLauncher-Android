@@ -22,6 +22,8 @@ enum class ModLoader(val displayName: String, @DrawableRes val icon: Int) {
  * @param isStable `false` para versões beta/snapshot do loader (quando a origem informa isso)
  * @param downloadUrl URL de download, quando a origem a fornece junto com a versão (OptiFine)
  * @param legacyArchive `true` no Forge antigo, que não tem instalador: o arquivo baixado é um `.zip` aplicado ao `minecraft.jar`
+ * @param forgeRequirement só no OptiFine: a coluna "Forge" do site (ex.: `Forge 47.2.18`, `Forge #2847`, `Forge N/A`),
+ * com que versão do Forge essa build foi testada
  */
 data class ModLoaderVersion(
     val loader: ModLoader,
@@ -30,5 +32,6 @@ data class ModLoaderVersion(
     val label: String = id,
     val isStable: Boolean = true,
     val downloadUrl: String? = null,
-    val legacyArchive: Boolean = false
+    val legacyArchive: Boolean = false,
+    val forgeRequirement: String? = null
 )

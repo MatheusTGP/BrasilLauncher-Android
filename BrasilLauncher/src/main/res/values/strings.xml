@@ -1729,4 +1729,11 @@
     <string name="bl_update_download_falhou">Could not download the update: %s</string>
     <string name="bl_update_soma_invalida">The downloaded file does not match the release SHA-256 checksum.</string>
     <string name="bl_update_permitir_instalacao">Allow BrasilLauncher to install apps, then come back to finish the update.</string>
+    <string name="bl_forge_optifine_titulo">Add OptiFine?</string>
+    <string name="bl_so_forge">Forge %1$s only</string>
+    <string name="bl_recomendado">(recommended)</string>
+    <string name="bl_optifine_testado_com">Tested with %1$s</string>
+    <string name="bl_optifine_sem_build_compativel">No OptiFine build works with Forge %1$s. To use OptiFine, pick Forge %2$s or newer.</string>
+    <string name="bl_instalar_so_forge">Install Forge only</string>
+    <string name="bl_forge_optifine_isolada">OptiFine goes into this version\'s mods folder (isolated version).</string>
 </resources>
