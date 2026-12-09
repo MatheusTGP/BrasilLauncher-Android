@@ -250,6 +250,7 @@ EXTERNAL_API void pojavSetWindowHint(int hint, int value) {
             break;
         case GLFW_OPENGL_API: {
             const char *renderer = getenv("POJAV_RENDERER");
+            if (renderer == NULL) renderer = "";
             if (!strncmp("opengles", renderer, 8)) {
                 pojav_environ->config_renderer = RENDERER_GL4ES;
             } else if (!strcmp(renderer, "vulkan_zink")) {
@@ -263,6 +264,32 @@ EXTERNAL_API void pojavSetWindowHint(int hint, int value) {
     }
 }
 
+/*
+ * Sem janela (app em segundo plano, tela desligada, troca de app), as pontes passam a desenhar num pbuffer 1x1 (GL)
+ * ou num buffer falso (OSMesa/Zink). Ali não existe vsync, então o jogo rodava sem limite de FPS escondido: CPU e
+ * GPU a 100%, celular esquentando e, ao voltar, o aparelho já estava com o clock reduzido (lag) ou o Android matava
+ * o processo por consumo. Enquanto a janela principal não existe, segura cada quadro em ~10 FPS, como o próprio
+ * Minecraft faz quando a janela está minimizada no PC.
+ */
+#define BACKGROUND_FRAME_US 100000
+
+static void throttleWhenWindowless(void) {
+    basic_render_window_t *current = br_get_current != NULL ? br_get_current() : NULL;
+    if (current == NULL || current != pojav_environ->mainWindowBundle) return;
+    if (current->nativeSurface != NULL || current->newNativeSurface != NULL) return;
+    if (current->state == STATE_RENDERER_NEW_WINDOW) return;
+
+    static struct timespec last = {0, 0};
+    struct timespec now;
+    clock_gettime(CLOCK_MONOTONIC, &now);
+    long elapsedUs = (now.tv_sec - last.tv_sec) * 1000000L + (now.tv_nsec - last.tv_nsec) / 1000L;
+    if (last.tv_sec != 0 && elapsedUs >= 0 && elapsedUs < BACKGROUND_FRAME_US) {
+        usleep((useconds_t) (BACKGROUND_FRAME_US - elapsedUs));
+        clock_gettime(CLOCK_MONOTONIC, &now);
+    }
+    last = now;
+}
+
 EXTERNAL_API void pojavSwapBuffers() {
     calculateFPS();
 
@@ -270,6 +297,7 @@ EXTERNAL_API void pojavSwapBuffers() {
      || pojav_environ->config_renderer == RENDERER_GL4ES)
     {
         br_swap_buffers();
+        throttleWhenWindowless();
     }
 
     if (pojav_environ->config_renderer == RENDERER_VIRGL)

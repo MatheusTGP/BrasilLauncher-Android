@@ -137,7 +137,12 @@ void gl_swap_surface(gl_render_window_t* bundle) {
      * to release the surface. This seems driver dependent as AVD and Waydroid do not need 0.75s
      * to set the bloody height and width to their proper values. They just do it, instantly.
      */
-    usleep(750000); // An overkill amount of time to wait for a surface to finish dying
+    // Só espera quando há uma janela nativa de verdade morrendo. Na primeira vez que um contexto vira atual
+    // (início do jogo, contextos extras de mods) e na volta do segundo plano (estava no pbuffer 1x1) não há nada
+    // sendo destruído: a espera só atrasava o início do jogo e a volta ao jogo em 0,75 s cada.
+    if (bundle->nativeSurface != NULL) {
+        usleep(750000); // An overkill amount of time to wait for a surface to finish dying
+    }
     int32_t nativeWindowWidth = ANativeWindow_getWidth(pojav_environ->pojavWindow);
     int32_t nativeWindowHeight = ANativeWindow_getHeight(pojav_environ->pojavWindow);
     if ((nativeWindowWidth > 0) || (nativeWindowHeight > 0)) {
@@ -208,6 +213,7 @@ void gl_make_current(gl_render_window_t* bundle) {
 }
 
 void gl_swap_buffers() {
+    if (currentBundle == NULL) return;
     if (currentBundle->state == STATE_RENDERER_NEW_WINDOW)
     {
         eglMakeCurrent_p(g_EglDisplay, EGL_NO_SURFACE, EGL_NO_SURFACE, EGL_NO_CONTEXT);
