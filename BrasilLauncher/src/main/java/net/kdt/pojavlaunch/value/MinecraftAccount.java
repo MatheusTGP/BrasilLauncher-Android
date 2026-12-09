@@ -59,7 +59,15 @@ public class MinecraftAccount {
     }
 
     public void save() throws IOException {
-        Tools.write(PathManager.DIR_ACCOUNT_NEW + "/" + uniqueUUID, Tools.GLOBAL_GSON.toJson(this));
+        // Grava num arquivo temporário e troca de uma vez: se o app fechar no meio da gravação, a conta antiga continua
+        // inteira. Antes o arquivo era truncado primeiro e podia ficar vazio, e uma conta vazia derrubava o launcher.
+        File target = new File(PathManager.DIR_ACCOUNT_NEW, uniqueUUID);
+        File temp = new File(PathManager.DIR_ACCOUNT_NEW, "." + uniqueUUID + ".tmp");
+        Tools.write(temp.getAbsolutePath(), Tools.GLOBAL_GSON.toJson(this));
+        if (!temp.renameTo(target)) {
+            FileUtils.deleteQuietly(temp);
+            Tools.write(target.getAbsolutePath(), Tools.GLOBAL_GSON.toJson(this));
+        }
     }
     
     public static MinecraftAccount parseFromJson(String content) throws JsonSyntaxException {
@@ -77,6 +85,11 @@ public class MinecraftAccount {
         if(!accountExists(uniqueUUID)) return null;
         try {
             MinecraftAccount acc = parseFromJson(Tools.read(PathManager.DIR_ACCOUNT_NEW + "/" + uniqueUUID));
+            // Arquivo vazio (gravação interrompida) vira null no Gson: tratar como conta inexistente em vez de NullPointerException
+            if (acc == null) {
+                Logging.w(MinecraftAccount.class.getName(), "Empty account file: " + uniqueUUID);
+                return null;
+            }
             if (acc.accessToken == null) {
                 acc.accessToken = "0";
             }
@@ -93,14 +106,15 @@ public class MinecraftAccount {
                 acc.msaRefreshToken = "0";
             }
             return acc;
-        } catch(IOException | JsonSyntaxException e) {
+        } catch(IOException | RuntimeException e) {
+            // RuntimeException cobre o JsonSyntaxException e qualquer outro erro de formato do JSON
             Logging.e(MinecraftAccount.class.getName(), "Caught an exception while loading the profile",e);
             return null;
         }
     }
 
     private static boolean accountExists(String uniqueUUID) {
-        return !uniqueUUID.isEmpty() && new File(PathManager.DIR_ACCOUNT_NEW + "/" + uniqueUUID).exists();
+        return uniqueUUID != null && !uniqueUUID.isEmpty() && new File(PathManager.DIR_ACCOUNT_NEW + "/" + uniqueUUID).exists();
     }
 
     /** O launcher refaz o login da Microsoft quando o token expirar? (o padrão é sim) */

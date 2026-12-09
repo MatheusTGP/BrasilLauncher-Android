@@ -78,9 +78,21 @@ class SDLInputConnection extends BaseInputConnection
         // and https://bugzilla.libsdl.org/show_bug.cgi?id=2265
         if (beforeLength > 0 && afterLength == 0) {
             // backspace(s)
-            while (beforeLength-- > 0) {
+            // BrasilLauncher: apaga também do texto interno. O SDL original só mandava o backspace ao jogo e deixava as
+            // letras no Editable; o teclado (Gboard, teclado da Xiaomi...) relia esse texto antigo, recompunha a palavra e
+            // o updateText() mandava backspaces a mais: o jogo perdia letras já digitadas no chat.
+            final Editable content = getEditable();
+            String textBefore = content != null ? content.toString() : "";
+            boolean deleted = content != null && super.deleteSurroundingText(beforeLength, 0);
+            // Conta em code points (um emoji são 2 chars, mas 1 backspace no jogo)
+            int removed = deleted ? Math.max(0, textBefore.codePointCount(0, textBefore.length())
+                    - content.toString().codePointCount(0, content.length())) : 0;
+            // Sem texto interno para apagar (campo vazio deste lado), ainda assim o jogo recebe o backspace pedido
+            int backspaces = removed > 0 ? removed : beforeLength;
+            while (backspaces-- > 0) {
                 nativeGenerateScancodeForUnichar('\b');
             }
+            if (content != null) mCommittedText = content.toString();
             return true;
        }
 

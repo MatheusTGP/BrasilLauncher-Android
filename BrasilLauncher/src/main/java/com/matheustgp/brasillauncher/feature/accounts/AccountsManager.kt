@@ -128,6 +128,8 @@ object AccountsManager {
         accounts.clear()
         File(PathManager.DIR_ACCOUNT_NEW).takeIf { it.exists() && it.isDirectory }
             ?.listFiles()
+            // ".<uuid>.tmp" é a gravação em andamento de MinecraftAccount.save(): não é uma conta
+            ?.filter { !it.name.startsWith(".") }
             ?.forEach { file ->
                 try {
                     MinecraftAccount.parseFromJson(Tools.read(file))?.let {
