@@ -239,6 +239,8 @@ class SkinGalleryDialog(private val activity: Activity, private val onApplied: (
             runCatching {
                 PathManager.DIR_USER_SKIN.mkdirs()
                 File(PathManager.DIR_USER_SKIN, fileName).writeBytes(bytes)
+                // A galeria sabe o modelo (braços finos ou clássicos): o jogo usa ele em vez de adivinhar pela imagem
+                if (item.kind != GalleryKind.CAPE) OfflineSkin.saveModel(account.uniqueUUID, item.slim)
             }.onSuccess {
                 toast(AppStrings.get(
                     if (item.kind == GalleryKind.CAPE) R.string.bl_galeria_capa_definida else R.string.bl_skin_de_definida_na_conta,

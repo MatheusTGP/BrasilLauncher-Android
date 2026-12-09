@@ -1,5 +1,6 @@
 package com.matheustgp.brasillauncher.ui.fragments
 
+import com.matheustgp.brasillauncher.skins.OfflineSkin
 import com.matheustgp.brasillauncher.utils.AppStrings
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
@@ -86,6 +87,7 @@ class AccountsFragment : Fragment(R.layout.fragment_accounts) {
 
         override fun onRemoveSkin(account: MinecraftAccount) {
             File(PathManager.DIR_USER_SKIN, account.uniqueUUID + ".png").let { FileUtils.deleteQuietly(it) }
+            OfflineSkin.saveModel(account.uniqueUUID, null)
             Toast.makeText(requireContext(), AppStrings.get(R.string.bl_skin_removida), Toast.LENGTH_SHORT).show()
             refreshList()
         }
@@ -110,6 +112,7 @@ class AccountsFragment : Fragment(R.layout.fragment_accounts) {
                             ?.let { FileUtils.deleteQuietly(it) }
                         File(PathManager.DIR_USER_SKIN, account.uniqueUUID + ".cape.png").takeIf { it.exists() }
                             ?.let { FileUtils.deleteQuietly(it) }
+                        OfflineSkin.saveModel(account.uniqueUUID, null)
                     }
                     if (_binding != null) reloadAccounts()
                 }.showDialog()
@@ -147,6 +150,8 @@ class AccountsFragment : Fragment(R.layout.fragment_accounts) {
             File(PathManager.DIR_USER_SKIN, account.uniqueUUID + ".png").outputStream().use {
                 bitmap.compress(Bitmap.CompressFormat.PNG, 100, it)
             }
+            // Skin escolhida dos arquivos: o modelo volta a ser detectado pela imagem
+            OfflineSkin.saveModel(account.uniqueUUID, null)
         }.onSuccess {
             Toast.makeText(context, AppStrings.get(R.string.bl_skin_definida_ela_vale_em_qualquer), Toast.LENGTH_LONG).show()
             refreshList()

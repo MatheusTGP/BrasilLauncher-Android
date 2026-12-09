@@ -500,7 +500,8 @@ class SkinStudioFragment : Fragment(R.layout.fragment_skin_studio) {
     private fun importSkin(uri: android.net.Uri) {
         runCatching {
             val bytes = requireContext().contentResolver.openInputStream(uri)!!.use { it.readBytes() }
-            SkinCodec.import(bytes, AndroidSkinCodec)
+            // Skin HD (128x128...) vira 64x64 em vez de ser recusada
+            SkinCodec.import(OfflineSkin.gamePng(bytes), AndroidSkinCodec)
         }.onSuccess { imported ->
             skin = imported
             editor = SkinEditor(skin)

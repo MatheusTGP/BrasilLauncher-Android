@@ -208,12 +208,8 @@ object SkinLibrary {
     fun isValidSkin(bitmap: Bitmap) =
         bitmap.width >= 64 && bitmap.width % 64 == 0 && (bitmap.height == bitmap.width || bitmap.height == bitmap.width / 2)
 
-    /** Braços finos (Alex): a coluna de pixels no fim do braço fica transparente. */
-    fun isSlim(bitmap: Bitmap): Boolean {
-        if (bitmap.height < bitmap.width) return false
-        val f = bitmap.width / 64
-        return bitmap.getPixel(55 * f, 20 * f) ushr 24 == 0
-    }
+    /** Braços finos (Alex), pela mesma regra usada no jogo e na prévia da Home ([OfflineSkin.isSlim]). */
+    fun isSlim(bitmap: Bitmap): Boolean = OfflineSkin.isSlim(bitmap)
 }
 
 /** Desenha as prévias: a skin de frente e de costas (com a capa) e o lado de fora da capa. */

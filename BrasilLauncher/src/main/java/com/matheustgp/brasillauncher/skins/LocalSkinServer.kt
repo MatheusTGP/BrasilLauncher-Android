@@ -66,19 +66,21 @@ object LocalSkinServer {
 
     /**
      * Inicia (ou atualiza) o servidor com a skin e/ou a capa do jogador.
-     * @param uuid UUID (com ou sem hífens) enviado ao jogo em `--uuid`
+     * @param uuid UUID (com ou sem hífens) da conta; zerado = o UUID offline do nome, o mesmo que vai em `--uuid`
+     * @param slim modelo conhecido da skin (galeria/busca); null = detectar pela imagem
      * @return URL raiz da API, para o argumento do authlib-injector
      */
     @Synchronized
-    fun start(uuid: String, name: String, skinFile: File?, capeFile: File? = null): String {
-        val skin = skinFile?.let { Texture(it.readBytes()) }
+    fun start(uuid: String, name: String, skinFile: File?, capeFile: File? = null, slim: Boolean? = null): String {
+        // Skin HD vira 64x64: o jogo descarta (ou desenha pela metade, com partes pretas) qualquer outro tamanho
+        val skin = skinFile?.let { Texture(OfflineSkin.gamePng(it.readBytes())) }
         profile = SkinProfile(
-            // O jogo pede o perfil pelo UUID offline do nome (a conta local guarda só zeros), então é ele que vale
-            id = if (uuid.replace("-", "").all { it == '0' }) offlineUuid(name) else uuid.replace("-", "").lowercase(),
+            // A conta local guarda só zeros: o jogo recebe em --uuid o UUID offline do nome (veja gameUuid), então é ele que vale
+            id = gameUuid(uuid, name),
             name = name,
             skin = skin,
-            slim = skin?.let { isSlim(it.png) } ?: false,
-            cape = capeFile?.let { Texture(it.readBytes()) }
+            slim = skin?.let { slim ?: isSlim(it.png) } ?: false,
+            cape = capeFile?.let { Texture(OfflineSkin.capePng(it.readBytes())) }
         )
 
         val url = ensureRunning()
@@ -126,13 +128,10 @@ object LocalSkinServer {
         return "http://127.0.0.1:${socket.localPort}"
     }
 
-    /** Skin "slim" (braços de 3px, modelo Alex): a faixa dos braços finos fica transparente. */
+    /** Skin "slim" (braços de 3px, modelo Alex), pela mesma regra da prévia do launcher. */
     private fun isSlim(png: ByteArray): Boolean {
         val bitmap = BitmapFactory.decodeByteArray(png, 0, png.size) ?: return false
-        if (bitmap.height < bitmap.width) return false // skin antiga 64x32 só tem o modelo clássico
-        val scale = bitmap.width / 64
-        return (bitmap.getPixel(54 * scale, 20 * scale) ushr 24) == 0 &&
-                (bitmap.getPixel(55 * scale, 31 * scale) ushr 24) == 0
+        return OfflineSkin.isSlim(bitmap)
     }
 
     private fun acceptLoop(server: ServerSocket) {
@@ -263,6 +262,16 @@ object LocalSkinServer {
             val k = pair.substringBefore('=')
             if (k == key) java.net.URLDecoder.decode(pair.substringAfter('=', ""), "UTF-8") else null
         }
+
+    /**
+     * UUID que o jogo recebe em `--uuid` (sem hífens). A conta offline guarda só zeros; com ele o jogo pedia a skin do perfil
+     * 000...0, que o servidor não reconhecia (ficava a Steve/Alex padrão), e no LAN todas as contas offline tinham o mesmo UUID.
+     * Por isso vai o UUID offline do nome, o mesmo que o próprio Minecraft e os servidores offline calculam.
+     */
+    fun gameUuid(uuid: String, name: String): String {
+        val plain = uuid.replace("-", "").lowercase()
+        return if (plain.isEmpty() || plain.all { it == '0' }) offlineUuid(name) else plain
+    }
 
     /** UUID de jogador offline (o mesmo cálculo do próprio Minecraft), sem hífens. */
     private fun offlineUuid(name: String): String =

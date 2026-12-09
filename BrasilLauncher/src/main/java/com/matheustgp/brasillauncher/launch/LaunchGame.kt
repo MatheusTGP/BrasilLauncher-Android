@@ -1,6 +1,7 @@
 package com.matheustgp.brasillauncher.launch
 
 import com.matheustgp.brasillauncher.skins.LocalSkinServer
+import com.matheustgp.brasillauncher.skins.OfflineSkin
 import com.matheustgp.brasillauncher.utils.path.PathManager
 import java.io.File
 import android.app.Activity
@@ -141,6 +142,8 @@ class LaunchGame {
             val capeFile = File(PathManager.DIR_USER_SKIN, account.uniqueUUID + ".cape.png").takeIf {
                 it.isFile && account.accountType != AccountType.MICROSOFT.type && !AccountUtils.isOtherLoginAccount(account)
             }
+            // Modelo da skin (braços finos/clássicos) quando a galeria ou a busca sabem; null = detectar pela imagem
+            val skinSlim = skinFile?.let { OfflineSkin.savedModel(account.uniqueUUID) }
             if (minecraftVersion.offlineAccountLogin) {
                 account = MinecraftAccount().apply {
                     this.username = account.username
@@ -174,7 +177,7 @@ class LaunchGame {
             }
 
             JREUtils.redirectAndPrintJRELog()
-            launch(activity, account, minecraftVersion, javaRuntime, customArgs, skinFile, capeFile)
+            launch(activity, account, minecraftVersion, javaRuntime, customArgs, skinFile, capeFile, skinSlim)
 
             //Note that we actually stall in the above function, even if the game crashes. But let's be safe.
             GameService.setActive(false)
@@ -237,7 +240,8 @@ class LaunchGame {
             javaRuntime: String,
             customArgs: String,
             skinFile: File? = null,
-            capeFile: File? = null
+            capeFile: File? = null,
+            skinSlim: Boolean? = null
         ) {
             checkMemory(activity)
 
@@ -257,7 +261,7 @@ class LaunchGame {
             val isOfflineAccount = account.accountType == AccountType.LOCAL.type && !AccountUtils.isOtherLoginAccount(account)
             val skinApiUrl = runCatching {
                 when {
-                    skinFile != null || capeFile != null -> LocalSkinServer.start(account.profileId, account.username, skinFile, capeFile)
+                    skinFile != null || capeFile != null -> LocalSkinServer.start(account.profileId, account.username, skinFile, capeFile, skinSlim)
                     isOfflineAccount -> LocalSkinServer.startSessionOnly()
                     else -> null
                 }

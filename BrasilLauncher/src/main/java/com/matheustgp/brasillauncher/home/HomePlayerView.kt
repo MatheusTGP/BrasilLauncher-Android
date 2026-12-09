@@ -27,6 +27,7 @@ import android.view.View
 import android.widget.FrameLayout
 import android.widget.ImageView
 import com.matheustgp.brasillauncher.skins.AndroidSkinCodec
+import com.matheustgp.brasillauncher.skins.OfflineSkin
 import com.matheustgp.brasillauncher.skins.PlayerScene
 import com.matheustgp.brasillauncher.skins.SkinLoader
 import com.matheustgp.brasillauncher.task.TaskExecutors
@@ -38,6 +39,7 @@ import com.matheustgp.meshviewer.MeshView
 import com.matheustgp.skinstudio.mesh.Poses
 import com.matheustgp.skinstudio.skin.SkinCodec
 import com.matheustgp.skinstudio.skin.SkinLayout
+import com.matheustgp.skinstudio.skin.SkinModel
 import net.kdt.pojavlaunch.value.MinecraftAccount
 import java.io.File
 
@@ -109,9 +111,12 @@ class HomePlayerView(context: Context) : FrameLayout(context) {
 
         TaskExecutors.getDefault().execute {
             val skin = runCatching {
-                val bytes = file?.takeIf { it.isFile }?.readBytes()
+                // Skin HD vira 64x64 (como no jogo) e o modelo guardado pela galeria/busca vale sobre a detecção
+                val bytes = file?.takeIf { it.isFile }?.readBytes()?.let { OfflineSkin.gamePng(it) }
                     ?: appContext.assets.open("steve.png").use { it.readBytes() }
-                SkinCodec.import(bytes, AndroidSkinCodec)
+                val model = account?.let { OfflineSkin.savedModel(it.uniqueUUID) }
+                    ?.let { slim -> if (slim) SkinModel.SLIM else SkinModel.CLASSIC }
+                SkinCodec.import(bytes, AndroidSkinCodec, model)
             }.onFailure { Logging.e("HomePlayerView", "Skin não carregou: $it") }.getOrNull() ?: return@execute
             val bitmap = Bitmap.createBitmap(skin.pixels, SkinLayout.SIZE, SkinLayout.SIZE, Bitmap.Config.ARGB_8888)
             val entry = Decoded(key, skin.model, bitmap)

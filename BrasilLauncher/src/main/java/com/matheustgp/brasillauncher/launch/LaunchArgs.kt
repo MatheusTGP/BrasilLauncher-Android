@@ -2,6 +2,7 @@ package com.matheustgp.brasillauncher.launch
 
 import androidx.collection.ArrayMap
 import com.matheustgp.brasillauncher.InfoDistributor
+import com.matheustgp.brasillauncher.feature.accounts.AccountType
 import com.matheustgp.brasillauncher.feature.accounts.AccountUtils
 import com.matheustgp.brasillauncher.feature.customprofilepath.ProfilePathHome
 import com.matheustgp.brasillauncher.feature.customprofilepath.ProfilePathHome.Companion.getLibrariesHome
@@ -179,7 +180,10 @@ class LaunchArgs(
         verArgMap["auth_session"] = account.accessToken
         verArgMap["auth_access_token"] = account.accessToken
         verArgMap["auth_player_name"] = account.username
-        verArgMap["auth_uuid"] = account.profileId.replace("-", "")
+        // Conta offline: o UUID offline do nome (a conta guarda só zeros), o mesmo que o servidor local de skin responde
+        verArgMap["auth_uuid"] = if (skinApiUrl != null && account.accountType == AccountType.LOCAL.type && !AccountUtils.isOtherLoginAccount(account))
+            LocalSkinServer.gameUuid(account.profileId, account.username)
+        else account.profileId.replace("-", "")
         verArgMap["auth_xuid"] = account.xuid
         verArgMap["assets_root"] = ProfilePathHome.getAssetsHome()
         verArgMap["assets_index_name"] = versionInfo.assets

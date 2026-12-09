@@ -134,6 +134,8 @@ class SkinSearchDialog(private val activity: Activity, private val onSkinApplied
         runCatching {
             PathManager.DIR_USER_SKIN.mkdirs()
             File(PathManager.DIR_USER_SKIN, account.uniqueUUID + ".png").writeBytes(skin.png)
+            // O perfil encontrado diz o modelo (braços finos ou clássicos): o jogo usa ele em vez de adivinhar pela imagem
+            OfflineSkin.saveModel(account.uniqueUUID, skin.slim)
         }.onSuccess {
             Toast.makeText(activity, AppStrings.get(R.string.bl_skin_de_definida_na_conta, skin.name, account.username), Toast.LENGTH_LONG).show()
             onSkinApplied()
