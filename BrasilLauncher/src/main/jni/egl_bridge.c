@@ -127,11 +127,12 @@ int pojavInitOpenGL() {
 
     // Only affects GL4ES as of now
     const char *forceVsync = getenv("FORCE_VSYNC");
-    if (strcmp(forceVsync, "true") == 0)
+    if (forceVsync != NULL && strcmp(forceVsync, "true") == 0)
         pojav_environ->force_vsync = true;
 
     // NOTE: Override for now.
     const char *renderer = getenv("POJAV_RENDERER");
+    if (renderer == NULL) renderer = "";
     if (strncmp("opengles", renderer, 8) == 0) {
         pojav_environ->config_renderer = RENDERER_GL4ES;
         if (!strcmp(renderer, "opengles3_desktopgl_zink_kopper")) {
@@ -146,7 +147,22 @@ int pojavInitOpenGL() {
         load_vulkan();
         setenv("GALLIUM_DRIVER","zink",1);
         set_osm_bridge_tbl();
-    } else printf("EGLBridge: Renderer was not configured as a bridge. Consider adding \"opengles\" to the start of renderer name if it crashes");
+    } else if (strcmp(renderer, "gallium_virgl") == 0) {
+        // VirGL não usa a tabela de pontes (br_*): o OSMesa fala com o servidor vtest, que desenha via EGL.
+        // Sem este ramo br_init ficava NULL e a chamada abaixo pulava para o endereço 0 (SIGSEGV pc=0).
+        pojav_environ->config_renderer = RENDERER_VIRGL;
+        setenv("GALLIUM_DRIVER", "virpipe", 1);
+        if (!loadSymbolsVirGL()) {
+            printf("VirGL: failed to load symbols, renderer will not work\n");
+            return 0;
+        }
+        virglInit();
+        return 0;
+    } else printf("EGLBridge: Renderer was not configured as a bridge. Consider adding \"opengles\" to the start of renderer name if it crashes\n");
+    if (br_init == NULL) {
+        printf("EGLBridge: no bridge for renderer \"%s\", skipping bridge init\n", renderer);
+        return 0;
+    }
     if(br_init()) {
         br_setup_window();
     }
