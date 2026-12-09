@@ -21,11 +21,14 @@ import com.matheustgp.brasillauncher.GameActivity;
 import com.matheustgp.brasillauncher.R;
 import com.matheustgp.brasillauncher.controls.AutoClick;
 import com.matheustgp.brasillauncher.setting.AllSettings;
+import com.matheustgp.brasillauncher.setting.AllStaticSettings;
 
 import net.kdt.pojavlaunch.LwjglGlfwKeycode;
+import net.kdt.pojavlaunch.MinecraftGLSurface;
 import net.kdt.pojavlaunch.customcontrols.ControlData;
 import net.kdt.pojavlaunch.customcontrols.ControlLayout;
 import net.kdt.pojavlaunch.customcontrols.handleview.EditControlPopup;
+import net.kdt.pojavlaunch.customcontrols.mouse.PointerTracker;
 
 import org.lwjgl.glfw.CallbackBridge;
 
@@ -120,16 +123,18 @@ public class ControlButton extends TextView implements ControlInterface {
     }
 
 
+    /** Dedos em cima deste botão agora (dois polegares no mesmo botão, ou toques rápidos que se sobrepõem). */
+    private int mActivePointers = 0;
+    /** Dedo do botão com passagem do mouse: só gira a câmera (ver {@link #passThruMove}). */
+    private final PointerTracker mPassThruTracker = new PointerTracker();
+
     @SuppressLint("ClickableViewAccessibility")
     @Override
     public boolean onTouchEvent(MotionEvent event) {
         switch (event.getActionMasked()){
             case MotionEvent.ACTION_MOVE:
                 //Send the event to be taken as a mouse action
-                if(getProperties().passThruEnabled && CallbackBridge.isGrabbing()){
-                    View gameSurface = getControlLayoutParent().getGameSurface();
-                    if(gameSurface != null) gameSurface.dispatchTouchEvent(event);
-                }
+                if(getProperties().passThruEnabled) passThruMove(event);
 
                 //If out of bounds
                 if(event.getX() < getControlView().getLeft() || event.getX() > getControlView().getRight() ||
@@ -158,6 +163,10 @@ public class ControlButton extends TextView implements ControlInterface {
 
             case MotionEvent.ACTION_DOWN: // 0
             case MotionEvent.ACTION_POINTER_DOWN: // 5
+                // Um segundo dedo no mesmo botão não aperta de novo: antes, ao tirar qualquer um dos dois a tecla
+                // soltava com o outro ainda em cima, e um botão que alterna ligava e desligava no mesmo gesto
+                if(event.getActionMasked() == MotionEvent.ACTION_DOWN) mActivePointers = 0;
+                if(++mActivePointers > 1) break;
                 if(!getProperties().isToggle){
                     sendKeyPresses(true);
                 }
@@ -166,14 +175,22 @@ public class ControlButton extends TextView implements ControlInterface {
             case MotionEvent.ACTION_UP: // 1
             case MotionEvent.ACTION_CANCEL: // 3
             case MotionEvent.ACTION_POINTER_UP: // 6
-                if(getProperties().passThruEnabled){
-                    View gameSurface = getControlLayoutParent().getGameSurface();
-                    if(gameSurface != null) gameSurface.dispatchTouchEvent(event);
+                boolean cancelled = event.getActionMasked() == MotionEvent.ACTION_CANCEL;
+                if(getProperties().passThruEnabled) passThruEnd(event);
+                // Ainda tem outro dedo no botão: continua apertado
+                if(!cancelled && event.getActionMasked() == MotionEvent.ACTION_POINTER_UP && --mActivePointers > 0) {
+                    mPassThruTracker.cancelTracking();
+                    break;
                 }
+                mActivePointers = 0;
+                mPassThruTracker.cancelTracking();
                 if(mIsPointerOutOfBounds) getControlLayoutParent().onTouch(this, event);
                 mIsPointerOutOfBounds = false;
 
-                if(!triggerToggle()) {
+                if(cancelled) {
+                    // Cancelado pelo sistema não é um toque: o que alterna fica como está, o resto solta
+                    if(!getProperties().isToggle) sendKeyPresses(false);
+                } else if(!triggerToggle()) {
                     sendKeyPresses(false);
                 }
                 break;
@@ -185,7 +202,49 @@ public class ControlButton extends TextView implements ControlInterface {
         return super.onTouchEvent(event);
     }
 
+    /**
+     * Passagem do mouse: arrastar o dedo no botão gira a câmera. Antes o evento ia inteiro para a tela do jogo, que
+     * o tratava como um dedo dela: segurar o botão (pular, usar, soltar item) disparava o "segurar para quebrar"
+     * (clique esquerdo junto com o botão), a câmera do outro dedo pulava a cada evento, e soltar o botão
+     * cancelava o "quebrar" do dedo da câmera (e nos menus virava um clique no cursor).
+     */
+    private void passThruMove(MotionEvent event) {
+        View gameSurface = getControlLayoutParent().getGameSurface();
+        if (AllStaticSettings.useControllerProxy) {
+            // O mod TouchController quer os toques crus, como antes
+            if (CallbackBridge.isGrabbing() && gameSurface != null) gameSurface.dispatchTouchEvent(event);
+            return;
+        }
+        if (!CallbackBridge.isGrabbing() || !(gameSurface instanceof MinecraftGLSurface)) {
+            mPassThruTracker.cancelTracking();
+            return;
+        }
+        mPassThruTracker.trackEvent(event);
+        float[] vector = mPassThruTracker.getMotionVector();
+        ((MinecraftGLSurface) gameSurface).applyPassThruMotion(vector[0], vector[1]);
+    }
 
+    private void passThruEnd(MotionEvent event) {
+        if (!AllStaticSettings.useControllerProxy) return;
+        View gameSurface = getControlLayoutParent().getGameSurface();
+        if (gameSurface != null) gameSurface.dispatchTouchEvent(event);
+    }
+
+    /**
+     * Esquece o toque atual e desliga o que alterna, sem mandar nada ao jogo (quem chama já soltou as teclas lá:
+     * Activity pausada).
+     */
+    public void releaseInput() {
+        mActivePointers = 0;
+        mIsPointerOutOfBounds = false;
+        mPassThruTracker.cancelTracking();
+        stopAutoClick();
+        if (mIsToggled) {
+            mIsToggled = false;
+            invalidate();
+        }
+        setActivated(false);
+    }
 
     @SuppressWarnings("BooleanMethodIsAlwaysInverted")
     public boolean triggerToggle(){

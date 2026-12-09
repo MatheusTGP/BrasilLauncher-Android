@@ -512,6 +512,18 @@ public class ControlLayout extends FrameLayout {
 
 	final HashMap<View, ControlInterface> mapTable = new HashMap<>();
 
+	/**
+	 * Solta todos os botões e desliga os que alternam (a Activity foi pausada e o jogo já recebeu o "soltar" de
+	 * tudo em CallbackBridge.releaseAllPressed). Inclui os sub-botões das gavetas.
+	 */
+	public void releaseAllButtons() {
+		if (mModifiable) return;
+		for (ControlInterface button : getButtonChildren()) {
+			if (button instanceof ControlButton) ((ControlButton) button).releaseInput();
+		}
+		mapTable.clear();
+	}
+
 	//While this is called onTouch, this should only be called from a ControlButton.
 	public void onTouch(View v, MotionEvent ev) {
 		ControlInterface lastControlButton = mapTable.get(v);

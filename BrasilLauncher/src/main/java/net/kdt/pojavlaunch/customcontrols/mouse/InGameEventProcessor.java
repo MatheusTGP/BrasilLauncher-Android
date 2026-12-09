@@ -55,6 +55,17 @@ public class InGameEventProcessor implements TouchEventProcessor {
         return true;
     }
 
+    /**
+     * Gira a câmera pelo deslocamento de um dedo que não é desta tela (botão com passagem do mouse), sem mexer no
+     * dedo acompanhado aqui nem nos gestos de clicar/quebrar.
+     */
+    public void applyCameraMotion(float dx, float dy) {
+        if (dx == 0 && dy == 0) return;
+        CallbackBridge.mouseX += (float) (dx * mSensitivity);
+        CallbackBridge.mouseY += (float) (dy * mSensitivity);
+        CallbackBridge.sendCursorPos(CallbackBridge.mouseX, CallbackBridge.mouseY);
+    }
+
     @Override
     public void cancelPendingActions() {
         cancelGestures(true);

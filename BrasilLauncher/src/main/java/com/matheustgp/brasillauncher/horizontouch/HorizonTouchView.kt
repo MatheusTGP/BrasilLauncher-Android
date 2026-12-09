@@ -37,6 +37,7 @@ import net.kdt.pojavlaunch.GrabListener
 import net.kdt.pojavlaunch.LwjglGlfwKeycode
 import net.kdt.pojavlaunch.customcontrols.ControlButtonMenuListener
 import net.kdt.pojavlaunch.customcontrols.ControlData
+import net.kdt.pojavlaunch.customcontrols.ControlLayout
 import com.matheustgp.brasillauncher.GameActivity
 import com.matheustgp.brasillauncher.controls.AutoClick
 import com.matheustgp.brasillauncher.controls.KeySkins
@@ -193,6 +194,12 @@ class HorizonTouchView(
         }
     }
 
+    /** Solta tudo (Activity pausada: o Android não entrega o "soltar" dos dedos que estavam na tela). */
+    fun releaseAll() {
+        resetFingers()
+        invalidate()
+    }
+
     private fun resetFingers() {
         handler.removeCallbacksAndMessages(null)
         fingers.clear()
@@ -268,6 +275,11 @@ class HorizonTouchView(
     @SuppressLint("ClickableViewAccessibility")
     override fun onTouchEvent(e: MotionEvent): Boolean {
         if (editing) return editTouch(e)
+        // Editando os botões do Pojav no jogo: o toque é do editor, não do Toque Horizon
+        if ((parent as? ControlLayout)?.modifiable == true) {
+            if (fingers.isNotEmpty()) resetFingers()
+            return false
+        }
         // Fora do jogo (menus, inventário, chat) o toque é do cursor de sempre, menos nos botões que aparecem nos menus
         if (!grabbing) return menuTouch(e)
         when (e.actionMasked) {

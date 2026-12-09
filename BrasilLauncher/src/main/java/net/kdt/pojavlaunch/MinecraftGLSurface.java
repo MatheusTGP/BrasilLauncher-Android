@@ -292,6 +292,12 @@ public class MinecraftGLSurface extends View implements GrabListener {
         return mCurrentTouchProcessor.processTouchEvent(e);
     }
 
+    /** Movimento de um botão com passagem do mouse: só gira a câmera, e só com o mouse preso (jogando). */
+    public void applyPassThruMotion(float dx, float dy) {
+        if (!CallbackBridge.isGrabbing()) return;
+        mIngameProcessor.applyCameraMotion(dx, dy);
+    }
+
     /** Solta botões e analógicos do controle físico (usado quando a Activity é pausada). */
     public void releaseGamepadInputs() {
         if (mGamepad != null) mGamepad.releaseAllInputs();

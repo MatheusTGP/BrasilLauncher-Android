@@ -648,6 +648,10 @@ public class GameActivity extends BaseActivity implements ControlButtonMenuListe
         // então o jogo continuava andando, quebrando bloco ou com o botão do controle preso ao voltar.
         binding.mainGameRenderView.releaseGamepadInputs();
         CallbackBridge.releaseAllPressed();
+        // Os botões também esquecem o que estava apertado/ligado; senão o próximo toque num botão que alterna
+        // (correr, agachar) só "desligava" uma tecla que já tinha sido solta e parecia não funcionar
+        binding.mainControlLayout.releaseAllButtons();
+        com.matheustgp.brasillauncher.horizontouch.HorizonTouch.releaseAll(binding.mainControlLayout);
         // quando pausado, vá temporariamente para o Menu do jogo
         if (CallbackBridge.isGrabbing()){
             sendKeyPress(LwjglGlfwKeycode.GLFW_KEY_ESCAPE);

@@ -27,6 +27,7 @@ import android.graphics.Paint
 import android.graphics.RectF
 import android.view.ViewGroup
 import android.widget.FrameLayout
+import net.kdt.pojavlaunch.customcontrols.ControlLayout
 import java.io.File
 import kotlin.math.min
 
@@ -35,7 +36,7 @@ import kotlin.math.min
  *
  * Na lista de controles ele é um layout como os outros (o arquivo [FILE_NAME] em `controlmap/`, vazio no formato do
  * Pojav, para quem lê a lista continuar funcionando). Quando esse é o layout escolhido, o jogo não mostra botões do
- * Pojav e põe a [HorizonTouchView] por cima; as posições e opções dele ficam em `horizon_touch.json`.
+ * Pojav (a não ser que o jogador tenha posto alguns pelo editor) e põe a [HorizonTouchView] sobre a tela do jogo; as posições e opções dele ficam em `horizon_touch.json`.
  */
 object HorizonTouch {
     const val PRESET_ID = "brasil_horizon"
@@ -46,14 +47,22 @@ object HorizonTouch {
     fun isHorizonLayout(path: String?): Boolean = path != null && File(path).name == FILE_NAME
 
     /**
-     * Mostra (ou tira) a camada do Toque Horizon no jogo, conforme o layout [path]. Ela entra logo acima dos controles
-     * do Pojav em [parent] (a hotbar continua por cima, para tocar nos espaços dela).
+     * Mostra (ou tira) a camada do Toque Horizon no jogo, conforme o layout [path].
+     *
+     * Ela entra DENTRO de [controlLayout], logo acima da tela do jogo e abaixo dos botões do Pojav. O arquivo do
+     * Toque Horizon pode ganhar botões do Pojav pelo "Editar controles" do jogo; com a camada por cima de tudo (como
+     * era), ela ficava com todo toque no jogo (ela aceita qualquer toque para girar a câmera) e esses botões paravam
+     * de responder — e o toque neles virava "usar item"/"quebrar" do Toque Horizon. Agora cada dedo que cai num botão
+     * do Pojav é dele, e o resto da tela continua do Toque Horizon. A hotbar ([parent]) continua por cima de ambos.
      */
     @JvmStatic
     fun sync(activity: Activity, parent: ViewGroup, controlLayout: android.view.View, path: String?) {
-        val existing = (0 until parent.childCount).map { parent.getChildAt(it) }.filterIsInstance<HorizonTouchView>().firstOrNull()
+        val host = controlLayout as? ViewGroup ?: parent
+        val existing = find(host)
+        // Uma camada que tenha ficado no lugar antigo (por cima dos controles) sai
+        if (host !== parent) find(parent)?.let { parent.removeView(it) }
         if (!isHorizonLayout(path)) {
-            existing?.let { parent.removeView(it) }
+            existing?.let { host.removeView(it) }
             return
         }
         if (existing != null) { existing.settings = HorizonTouchSettings.load(); return }
@@ -61,9 +70,24 @@ object HorizonTouch {
         view = HorizonTouchView(activity) {
             HorizonTouchOptionsDialog.show(activity, view.settings) { changed -> view.settings = changed }
         }
-        val index = parent.indexOfChild(controlLayout).let { if (it < 0) parent.childCount else it + 1 }
-        parent.addView(view, index, FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
+        val index = if (host === parent) {
+            parent.indexOfChild(controlLayout).let { if (it < 0) parent.childCount else it + 1 }
+        } else {
+            // Logo depois da tela do jogo: o touchpad do mouse virtual e os botões ficam por cima
+            val surface = (host as? ControlLayout)?.gameSurface
+            host.indexOfChild(surface).let { if (it < 0) 0 else it + 1 }
+        }
+        host.addView(view, index, FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
     }
+
+    /** Solta o que o Toque Horizon estiver segurando (a Activity foi pausada). */
+    @JvmStatic
+    fun releaseAll(controlLayout: android.view.View) {
+        (controlLayout as? ViewGroup)?.let { find(it) }?.releaseAll()
+    }
+
+    private fun find(group: ViewGroup): HorizonTouchView? =
+        (0 until group.childCount).map { group.getChildAt(it) }.filterIsInstance<HorizonTouchView>().firstOrNull()
 
     /** A miniatura do layout na lista de controles: os sprites nas posições do esquema atual, parados. */
     @JvmStatic
