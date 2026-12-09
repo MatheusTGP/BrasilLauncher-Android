@@ -1184,6 +1184,8 @@
     <string name="bl_paste_style">Paste style</string>
     <string name="bl_style_copied">Style copied.</string>
     <string name="bl_style_pasted">Style applied.</string>
+    <string name="bl_ctrl_saved_as_copy">Could not overwrite \"%1$s\" (no permission). The layout was saved as \"%2$s\".</string>
+    <string name="bl_ctrl_save_failed">Could not save the layout: no permission to write to the controls folder.</string>
     <string name="bl_style_nothing">Copy a button\'s style first.</string>
     <string name="bl_sel_count">%1$s selected</string>
     <string name="bl_sel_size">Size</string>

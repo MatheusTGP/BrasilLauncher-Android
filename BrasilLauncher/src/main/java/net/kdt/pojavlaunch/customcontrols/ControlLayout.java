@@ -648,8 +648,34 @@ public class ControlLayout extends FrameLayout {
 
 	public String saveToDirectory(String name) throws Exception{
 		String jsonPath = PathManager.DIR_CTRLMAP_PATH + "/" + name + ".json";
-		saveLayout(jsonPath);
-		return jsonPath;
+		try {
+			saveLayout(jsonPath);
+			return jsonPath;
+		} catch (IOException e) {
+			// O arquivo existente não pode ser regravado (sem permissão): salva uma cópia editável ao lado
+			Logging.e("ControlLayout", "Could not overwrite " + jsonPath + ": " + e);
+			String copyName = freeCopyName(name);
+			String copyPath = PathManager.DIR_CTRLMAP_PATH + "/" + copyName + ".json";
+			saveLayout(copyPath);
+			mLayoutFileName = copyName;
+			// Se o layout escolhido era o que não pôde ser gravado, passa a usar a cópia
+			String selected = AllSettings.getDefaultCtrl().getValue();
+			if (selected != null && new File(selected).getAbsolutePath().equals(new File(jsonPath).getAbsolutePath())) {
+				AllSettings.getDefaultCtrl().put(new File(copyPath).getAbsolutePath()).save();
+			}
+			Toast.makeText(getContext(), getContext().getString(R.string.bl_ctrl_saved_as_copy, name, copyName), Toast.LENGTH_LONG).show();
+			return copyPath;
+		}
+	}
+
+	/** Primeiro nome livre para a cópia: "nome (editado)", "nome (editado 2)"... */
+	private static String freeCopyName(String name) {
+		String base = name + " (editado)";
+		String candidate = base;
+		for (int i = 2; new File(PathManager.DIR_CTRLMAP_PATH, candidate + ".json").exists() && i < 100; i++) {
+			candidate = name + " (editado " + i + ")";
+		}
+		return candidate;
 	}
 
 	private void saveDialog(String title, Task<?> confirmTask) {
@@ -662,6 +688,11 @@ public class ControlLayout extends FrameLayout {
 				String jsonPath = saveToDirectory(fileName);
 				Toast.makeText(getContext(), getContext().getString(R.string.generic_save) + ": " + jsonPath, Toast.LENGTH_SHORT).show();
 				if (confirmTask != null) confirmTask.execute();
+			} catch (IOException e) {
+				// Mensagem clara em vez da pilha de erro
+				Logging.e("ControlLayout", "Failed to save layout: " + e);
+				Toast.makeText(getContext(), getContext().getString(R.string.bl_ctrl_save_failed), Toast.LENGTH_LONG).show();
+				return;
 			} catch (Throwable th) {
 				Tools.showError(getContext(), th, true);
 			}

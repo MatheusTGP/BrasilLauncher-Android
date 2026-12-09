@@ -34,6 +34,33 @@ public class CustomControls {
 	public void save(String path) throws IOException {
 		//Current version is the V3.2 so the version as to be marked as 8 !
 		version = 8;
-		Tools.write(path, Tools.GLOBAL_GSON.toJson(this));
+		writeReplacing(new java.io.File(path), Tools.GLOBAL_GSON.toJson(this));
+	}
+
+	/**
+	 * Grava num arquivo temporário e troca pelo destino. Assim um arquivo que o app não pode abrir para escrita
+	 * (ex.: criado por outra instalação do app ou pelo adb, EACCES) é substituído em vez de dar erro, e um salvamento
+	 * interrompido não deixa o layout pela metade.
+	 */
+	private static void writeReplacing(java.io.File target, String content) throws IOException {
+		java.io.File parent = target.getAbsoluteFile().getParentFile();
+		if (parent != null && !parent.exists() && !parent.mkdirs() && !parent.exists()) {
+			throw new IOException("Cannot create directory " + parent);
+		}
+		java.io.File temp = new java.io.File(parent, target.getName() + ".tmp");
+		try {
+			Tools.write(temp.getAbsolutePath(), content);
+		} catch (IOException e) {
+			// Pasta sem permissão de escrita: tenta gravar direto no arquivo (comportamento antigo)
+			temp.delete();
+			Tools.write(target.getAbsolutePath(), content);
+			return;
+		}
+		if (temp.renameTo(target)) return;
+		// Alguns sistemas não trocam por cima de um arquivo existente: apaga o antigo e tenta de novo
+		target.delete();
+		if (temp.renameTo(target)) return;
+		temp.delete();
+		throw new IOException(target.getAbsolutePath() + ": open failed: EACCES (Permission denied)");
 	}
 }

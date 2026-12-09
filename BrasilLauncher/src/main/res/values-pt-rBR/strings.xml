@@ -1179,6 +1179,8 @@
     <string name="bl_paste_style">Colar estilo</string>
     <string name="bl_style_copied">Estilo copiado.</string>
     <string name="bl_style_pasted">Estilo aplicado.</string>
+    <string name="bl_ctrl_saved_as_copy">Não deu para gravar por cima de \"%1$s\" (sem permissão). O layout foi salvo como \"%2$s\".</string>
+    <string name="bl_ctrl_save_failed">Não foi possível salvar o layout: sem permissão para gravar na pasta de controles.</string>
     <string name="bl_style_nothing">Copie o estilo de um botão primeiro.</string>
     <string name="bl_sel_count">Selecionados: %1$s</string>
     <string name="bl_sel_size">Tamanho</string>
