@@ -31,6 +31,7 @@
 #include "utils.h"
 #include "ctxbridges/bridge_tbl.h"
 #include "ctxbridges/osm_bridge.h"
+#include "bigcoreaffinity.h"
 
 #define GLFW_CLIENT_API 0x22001
 /* Consider GLFW_NO_API as Vulkan API */
@@ -120,6 +121,10 @@ void load_vulkan() {
 
 // From Amethist in 08/06/26
 int pojavInitOpenGL() {
+    // Opção "afinidade de núcleo grande": prende a thread de renderização (a que chama
+    // pojavInitOpenGL, tanto pelo GLFW quanto pelo SDL) no núcleo mais rápido.
+    if(getenv("POJAV_BIG_CORE_AFFINITY") != NULL) bigcore_set_affinity();
+
     // Only affects GL4ES as of now
     const char *forceVsync = getenv("FORCE_VSYNC");
     if (strcmp(forceVsync, "true") == 0)
