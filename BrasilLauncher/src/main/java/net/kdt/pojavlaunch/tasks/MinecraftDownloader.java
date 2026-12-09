@@ -299,6 +299,8 @@ public class MinecraftDownloader {
      */
     private void downloadAndProcessMetadata(JMinecraftVersionList.Version verInfo, String versionName) throws IOException, MirrorTamperedException {
         File versionJsonFile;
+        if(verInfo == null && !createGameJsonPath(versionName).canRead())
+            verInfo = AsyncMinecraftDownloader.getListedVersionBlocking(versionName);
         if(verInfo != null) versionJsonFile = downloadGameJson(verInfo);
         else versionJsonFile = createGameJsonPath(versionName);
         if(versionJsonFile.canRead())  {
@@ -317,7 +319,11 @@ public class MinecraftDownloader {
         if(verInfo.libraries != null) scheduleLibraryDownloads(verInfo.libraries);
 
         if(Tools.isValidString(verInfo.inheritsFrom)) {
+            // Fabric/Quilt/Forge herdam a versão vanilla: se ela não estiver instalada (apagada, pasta de perfil
+            // trocada...), procura na lista oficial, carregando-a se preciso, para baixá-la em vez de falhar
             JMinecraftVersionList.Version inheritedVersion = AsyncMinecraftDownloader.getListedVersion(verInfo.inheritsFrom);
+            if(inheritedVersion == null && !createGameJsonPath(verInfo.inheritsFrom).canRead())
+                inheritedVersion = AsyncMinecraftDownloader.getListedVersionBlocking(verInfo.inheritsFrom);
             // Infinite inheritance !?! :noway:
             downloadAndProcessMetadata(inheritedVersion, verInfo.inheritsFrom);
         }

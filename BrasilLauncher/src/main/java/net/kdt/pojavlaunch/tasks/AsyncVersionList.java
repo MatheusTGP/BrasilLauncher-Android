@@ -37,6 +37,43 @@ public class AsyncVersionList {
         return cached;
     }
 
+    /**
+     * Carrega a lista de versões na thread atual (nunca chamar na thread de UI): usa a que já está em memória, senão o
+     * arquivo salvo, e só baixa do servidor se não houver nenhuma das duas ou se ela não tiver a versão pedida.
+     * @param requiredVersion versão que precisa constar na lista (ou null); se faltar, tenta baixar uma lista mais nova
+     */
+    @Nullable
+    public static JMinecraftVersionList loadBlocking(@Nullable String requiredVersion) {
+        JMinecraftVersionList list = cached;
+        File versionFile = new File(PathManager.FILE_VERSION_LIST);
+        if (list == null && versionFile.isFile()) {
+            try (FileReader reader = new FileReader(versionFile)) {
+                list = Tools.GLOBAL_GSON.fromJson(new JsonReader(reader), JMinecraftVersionList.class);
+            } catch (Exception e) {
+                Logging.e("AsyncVersionList", Tools.printToString(e));
+                list = null;
+            }
+        }
+        if (list == null || list.versions == null || (requiredVersion != null && !contains(list, requiredVersion))) {
+            // Lista ausente ou antiga (ex.: versão lançada depois do último download da lista): busca a atual
+            JMinecraftVersionList downloaded = new AsyncVersionList().downloadVersionList();
+            if (downloaded != null) list = downloaded;
+        }
+        if (list != null && list.versions != null) {
+            cached = list;
+            cachedStamp = versionFile.lastModified();
+            return list;
+        }
+        return null;
+    }
+
+    private static boolean contains(JMinecraftVersionList list, String id) {
+        for (JMinecraftVersionList.Version version : list.versions) {
+            if (version != null && id.equals(version.id)) return true;
+        }
+        return false;
+    }
+
     // Pega a lista de versões online ou localmente
     public void getVersionList(@Nullable VersionDoneListener listener, boolean secondPass){
         Task.runTask(() -> {
