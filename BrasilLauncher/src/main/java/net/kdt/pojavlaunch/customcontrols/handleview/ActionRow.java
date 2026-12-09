@@ -112,8 +112,12 @@ public class ActionRow extends LinearLayout {
         if(mFollowedView == null) return;
         int side = pickSide();
 
-        setX(MathUtils.clamp(getXPosition(side), 0, currentDisplayMetrics.widthPixels - getWidth()));
-        setY(getYPosition(side));
+        ViewGroup parent = (ViewGroup) getParent();
+        int parentWidth = parent != null && parent.getWidth() > 0 ? parent.getWidth() : currentDisplayMetrics.widthPixels;
+        int parentHeight = parent != null && parent.getHeight() > 0 ? parent.getHeight() : currentDisplayMetrics.heightPixels;
+        setX(MathUtils.clamp(getXPosition(side), 0, Math.max(0, parentWidth - getWidth())));
+        // Sempre dentro da tela (antes podia ficar meio cortada em cima)
+        setY(MathUtils.clamp(getYPosition(side), 0, Math.max(0, parentHeight - getHeight())));
     }
 
     private int pickSide(){
@@ -124,15 +128,8 @@ public class ActionRow extends LinearLayout {
         ViewGroup parent = ((ViewGroup) mFollowedView.getParent());
         if(parent == null) return mSide;//Value should not matter
 
-        int side = SIDE_TOP;
-        float futurePos = getYPosition(side);
-        if(futurePos + getHeight() > (parent.getHeight() + getHeight()/2f)){
-            side = SIDE_TOP;
-        }else if (futurePos < -getHeight()/2f){
-            side = SIDE_BOTTOM;
-        }
-
-        return side;
+        // Em cima do botão; se não couber, embaixo
+        return getYPosition(SIDE_TOP) < 0 ? SIDE_BOTTOM : SIDE_TOP;
     }
 
     public void hide(){

@@ -1178,7 +1178,7 @@
     <string name="bl_style_copied">Style copié.</string>
     <string name="bl_style_pasted">Style appliqué.</string>
     <string name="bl_style_nothing">Copiez d\\x27abord le style d\\x27un bouton.</string>
-    <string name="bl_sel_count">%1$s sélectionnés</string>
+    <string name="bl_sel_count">Sélectionnés : %1$s</string>
     <string name="bl_sel_size">Taille</string>
     <string name="bl_sel_opacity">Opacité</string>
     <string name="bl_sel_align">Aligner</string>

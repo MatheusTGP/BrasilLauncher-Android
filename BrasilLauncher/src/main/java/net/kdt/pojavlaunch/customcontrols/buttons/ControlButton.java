@@ -113,8 +113,10 @@ public class ControlButton extends TextView implements ControlInterface {
 
     /** Remove any trace of this button from the layout */
     public void removeButton() {
-        getControlLayoutParent().getLayout().mControlDataList.remove(getProperties());
-        getControlLayoutParent().removeView(this);
+        ControlLayout layout = getControlLayoutParent();
+        if (layout == null) return; // já removido (ex.: sub-botão de uma gaveta excluída junto)
+        layout.getLayout().mControlDataList.remove(getProperties());
+        layout.removeView(this);
     }
 
 

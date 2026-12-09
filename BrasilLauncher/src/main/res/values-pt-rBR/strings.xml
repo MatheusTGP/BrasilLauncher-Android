@@ -1180,7 +1180,7 @@
     <string name="bl_style_copied">Estilo copiado.</string>
     <string name="bl_style_pasted">Estilo aplicado.</string>
     <string name="bl_style_nothing">Copie o estilo de um botão primeiro.</string>
-    <string name="bl_sel_count">%1$s selecionados</string>
+    <string name="bl_sel_count">Selecionados: %1$s</string>
     <string name="bl_sel_size">Tamanho</string>
     <string name="bl_sel_opacity">Opacidade</string>
     <string name="bl_sel_align">Alinhar</string>

@@ -29,7 +29,7 @@ public class ControlHandleView extends View {
 
     private final Drawable mDrawable = ResourcesCompat.getDrawable(getResources(), R.drawable.ic_view_handle, getContext().getTheme());
     private ControlInterface mView;
-    private float mXOffset, mYOffset;
+    private float mDownRawX, mDownRawY, mStartWidth, mStartHeight;
     /** altura / largura quando o cadeado de proporção está fechado; 0 = livre */
     private float mLockRatio = 0f;
     private final ViewTreeObserver.OnPreDrawListener mPositionListener = new ViewTreeObserver.OnPreDrawListener() {
@@ -40,11 +40,28 @@ public class ControlHandleView extends View {
                 return true;
             }
 
-            setX(mView.getControlView().getX() + mView.getControlView().getWidth());
-            setY(mView.getControlView().getY() + mView.getControlView().getHeight());
+            placeAtCorner();
             return true;
         }
     };
+
+    /**
+     * Põe a alça no canto inferior direito do botão, mas sempre dentro da tela: antes, num botão encostado
+     * na borda direita ou de baixo a alça ficava fora da tela e não dava para redimensionar.
+     */
+    private void placeAtCorner() {
+        View button = mView.getControlView();
+        float x = button.getX() + button.getWidth();
+        float y = button.getY() + button.getHeight();
+        View parent = (View) getParent();
+        if (parent != null && parent.getWidth() > 0) {
+            int size = getLayoutParams() != null ? getLayoutParams().width : getWidth();
+            x = Math.max(0, Math.min(x, parent.getWidth() - size));
+            y = Math.max(0, Math.min(y, parent.getHeight() - size));
+        }
+        setX(x);
+        setY(y);
+    }
 
     private void init(){
         int size = getResources().getDimensionPixelOffset(R.dimen._22sdp);
@@ -62,8 +79,7 @@ public class ControlHandleView extends View {
         mView = controlInterface;
         mView.getControlView().getViewTreeObserver().addOnPreDrawListener(mPositionListener);
 
-        setX(controlInterface.getControlView().getX() + controlInterface.getControlView().getWidth());
-        setY(controlInterface.getControlView().getY() + controlInterface.getControlView().getHeight());
+        placeAtCorner();
     }
 
     @SuppressLint("ClickableViewAccessibility")
@@ -71,25 +87,45 @@ public class ControlHandleView extends View {
     public boolean onTouchEvent(MotionEvent event) {
         switch (event.getActionMasked()){
             case MotionEvent.ACTION_DOWN:
-                mXOffset = event.getX();
-                mYOffset = event.getY();
+                if (mView == null) return false;
+                if (getParent() instanceof net.kdt.pojavlaunch.customcontrols.ControlLayout) {
+                    ((net.kdt.pojavlaunch.customcontrols.ControlLayout) getParent()).clearEditFieldFocus();
+                }
+                // O tamanho segue o quanto o dedo andou (não a posição da alça, que fica presa dentro da tela)
+                mDownRawX = event.getRawX();
+                mDownRawY = event.getRawY();
+                mStartWidth = mView.getProperties().getWidth();
+                mStartHeight = mView.getProperties().getHeight();
                 mLockRatio = 0f;
                 if (EditControlPopup.isSizeLocked() && mView.getProperties().getWidth() > 0) {
                     mLockRatio = mView.getProperties().getHeight() / mView.getProperties().getWidth();
                 }
                 break;
             case MotionEvent.ACTION_MOVE:
-                setX(getX() + event.getX() - mXOffset);
-                setY(getY() + event.getY() - mYOffset);
-
-                float width = Math.max(getX() - mView.getControlView().getX(), 20f);
-                float height = Math.max(getY() - mView.getControlView().getY(), 20f);
+                if (mView == null) return false;
+                float minSize = net.kdt.pojavlaunch.Tools.dpToPx(12);
+                float width = Math.max(mStartWidth + event.getRawX() - mDownRawX, minSize);
+                float height = Math.max(mStartHeight + event.getRawY() - mDownRawY, minSize);
                 if (mLockRatio > 0f) {
                     // Cadeado fechado: a proporção é mantida; cresce o lado que o dedo puxou mais
                     if (width * mLockRatio >= height) height = width * mLockRatio;
                     else width = height / mLockRatio;
-                    setX(mView.getControlView().getX() + width);
-                    setY(mView.getControlView().getY() + height);
+                }
+                // Não deixa o botão crescer para fora da tela
+                View parent = (View) getParent();
+                if (parent != null && parent.getWidth() > 0) {
+                    float maxW = Math.max(minSize, parent.getWidth() - mView.getControlView().getX());
+                    float maxH = Math.max(minSize, parent.getHeight() - mView.getControlView().getY());
+                    if (width > maxW || height > maxH) {
+                        if (mLockRatio > 0f) {
+                            float k = Math.min(maxW / width, maxH / height);
+                            width *= k;
+                            height *= k;
+                        } else {
+                            width = Math.min(width, maxW);
+                            height = Math.min(height, maxH);
+                        }
+                    }
                 }
                 mView.getProperties().setWidth(width);
                 mView.getProperties().setHeight(height);

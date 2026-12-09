@@ -71,7 +71,7 @@ public class ControlSubButton extends ControlButton {
 
     @Override
     public void removeButton() {
-        parentDrawer.drawerData.buttonProperties.remove(getProperties());
+        if (getControlLayoutParent() == null) return; // a gaveta já foi excluída junto com ele
         parentDrawer.drawerData.buttonProperties.remove(getProperties());
         parentDrawer.buttons.remove(this);
 

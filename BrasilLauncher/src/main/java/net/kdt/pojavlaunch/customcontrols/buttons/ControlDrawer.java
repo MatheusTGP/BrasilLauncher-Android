@@ -195,6 +195,7 @@ public class ControlDrawer extends ControlButton {
     @Override
     public void removeButton() {
         ControlLayout layout = getControlLayoutParent();
+        if (layout == null) return; // já removido
         for(ControlSubButton subButton : buttons){
             layout.removeView(subButton);
         }

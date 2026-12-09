@@ -344,73 +344,90 @@ public interface ControlInterface extends View.OnLongClickListener, GrabListener
 
     /**
      * Inject a touch listener on the view to make editing controls straight forward.
-     * Toque curto = editar o botão; toque longo = selecionar (edição múltipla); arrastar = mover
-     * (todos os selecionados juntos, se este estiver na seleção).
+     * Toque curto = editar o botão; segurar e soltar sem mover = selecionar (edição múltipla);
+     * arrastar = mover (todos os selecionados juntos, se este estiver na seleção).
+     * Segurar e depois arrastar só move: não entra no modo de seleção sem querer.
      */
     default void injectTouchEventBehavior() {
         getControlView().setOnTouchListener(new View.OnTouchListener() {
-            private boolean mCanTriggerLongClick = true;
+            /** Ainda é um toque parado (não passou da folga de arraste). */
+            private boolean mIsTap = true;
+            /** O dedo ficou parado o tempo do toque longo: ao soltar, seleciona. */
+            private boolean mLongPressed = false;
             private float downX, downY;
             private float downRawX, downRawY;
             private float lastRawX, lastRawY;
-            private final Runnable mSelectRunnable = () -> {
-                if (!mCanTriggerLongClick || !getControlLayoutParent().getModifiable()) return;
-                mCanTriggerLongClick = false;
+            private final int mTouchSlop = android.view.ViewConfiguration.get(getControlView().getContext()).getScaledTouchSlop();
+            private final Runnable mLongPressRunnable = () -> {
+                if (!mIsTap || getControlLayoutParent() == null || !getControlLayoutParent().getModifiable()) return;
+                mLongPressed = true;
                 getControlView().performHapticFeedback(android.view.HapticFeedbackConstants.LONG_PRESS);
-                getControlLayoutParent().toggleSelection(ControlInterface.this);
             };
 
             @SuppressLint("ClickableViewAccessibility")
             @Override
             public boolean onTouch(View view, MotionEvent event) {
-                if (!getControlLayoutParent().getModifiable()) {
+                ControlLayout layout = getControlLayoutParent();
+                if (layout == null) return false;
+                if (!layout.getModifiable()) {
                     // Basically, editing behavior is forced while in game behavior is specific
                     view.onTouchEvent(event);
                     return true;
                 }
 
-                ControlLayout layout = getControlLayoutParent();
                 switch (event.getActionMasked()) {
                     case MotionEvent.ACTION_DOWN:
-                        mCanTriggerLongClick = true;
+                        mIsTap = true;
+                        mLongPressed = false;
                         downRawX = lastRawX = event.getRawX();
                         downRawY = lastRawY = event.getRawY();
                         downX = downRawX - view.getX();
                         downY = downRawY - view.getY();
-                        view.postDelayed(mSelectRunnable, android.view.ViewConfiguration.getLongPressTimeout());
+                        view.postDelayed(mLongPressRunnable, android.view.ViewConfiguration.getLongPressTimeout());
                         break;
 
                     case MotionEvent.ACTION_MOVE:
-                        if (Math.abs(event.getRawX() - downRawX) > 8 || Math.abs(event.getRawY() - downRawY) > 8) {
-                            mCanTriggerLongClick = false;
-                            view.removeCallbacks(mSelectRunnable);
+                        if (mIsTap) {
+                            // Folga do sistema (em dp): em telas densas 8 px viravam arraste num toque comum
+                            if (Math.abs(event.getRawX() - downRawX) <= mTouchSlop && Math.abs(event.getRawY() - downRawY) <= mTouchSlop) break;
+                            mIsTap = false;
+                            mLongPressed = false;
+                            view.removeCallbacks(mLongPressRunnable);
+                            // Arrastar outro botão fecha o painel do botão que estava aberto (ele mostrava o botão errado)
+                            ControlInterface edited = layout.getEditedButton();
+                            if (edited != null && edited != ControlInterface.this) layout.removeEditWindow();
                         }
-                        if (mCanTriggerLongClick) break; // ainda é um toque: não move
-                        layout.adaptPanelPosition();
                         if (layout.isSelected(ControlInterface.this) && layout.getSelection().size() > 1) {
                             // Arrastar um selecionado move todos
                             layout.moveSelection(event.getRawX() - lastRawX, event.getRawY() - lastRawY);
                         } else {
                             snapAndAlign(
-                                    MathUtils.clamp(event.getRawX() - downX, 0, CallbackBridge.physicalWidth - view.getWidth()),
-                                    MathUtils.clamp(event.getRawY() - downY, 0, CallbackBridge.physicalHeight - view.getHeight())
+                                    MathUtils.clamp(event.getRawX() - downX, 0, Math.max(0, layout.getWidth() - view.getWidth())),
+                                    MathUtils.clamp(event.getRawY() - downY, 0, Math.max(0, layout.getHeight() - view.getHeight()))
                             );
                         }
+                        layout.adaptPanelPosition();
                         lastRawX = event.getRawX();
                         lastRawY = event.getRawY();
                         break;
 
                     case MotionEvent.ACTION_UP:
-                        view.removeCallbacks(mSelectRunnable);
-                        if (mCanTriggerLongClick) {
+                        view.removeCallbacks(mLongPressRunnable);
+                        if (mLongPressed) {
+                            layout.toggleSelection(ControlInterface.this);
+                        } else if (mIsTap) {
                             // Toque curto: com seleção ativa soma/tira da seleção; senão abre o editor do botão
                             if (layout.isSelectionMode()) layout.toggleSelection(ControlInterface.this);
                             else onLongClick(view);
                         }
+                        mIsTap = false;
+                        mLongPressed = false;
                         break;
 
                     case MotionEvent.ACTION_CANCEL:
-                        view.removeCallbacks(mSelectRunnable);
+                        view.removeCallbacks(mLongPressRunnable);
+                        mIsTap = false;
+                        mLongPressed = false;
                         break;
                 }
 
@@ -436,8 +453,10 @@ public interface ControlInterface extends View.OnLongClickListener, GrabListener
 
     default void injectLayoutParamBehavior() {
         getControlView().addOnLayoutChangeListener((v, left, top, right, bottom, oldLeft, oldTop, oldRight, oldBottom) -> {
-            getProperties().setWidth(right - left);
-            getProperties().setHeight(bottom - top);
+            // Só grava se o tamanho real mudou de verdade: arredondar 155,3 para 155 a cada layout "mudava" o
+            // layout só de abrir o painel (desfazer aceso, Voltar pedindo para salvar e desfazer em ciclo)
+            if (Math.abs(getProperties().getWidth() - (right - left)) >= 1) getProperties().setWidth(right - left);
+            if (Math.abs(getProperties().getHeight() - (bottom - top)) >= 1) getProperties().setHeight(bottom - top);
             setBackground();
 
             // Re-calculate position

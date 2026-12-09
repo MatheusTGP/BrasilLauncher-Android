@@ -62,6 +62,9 @@ class ControlHistory(private val layout: ControlLayout) {
     fun commit() {
         val json = snapshot() ?: return
         if (index >= 0 && states[index] == json) return
+        // Mudou algo desde a última foto: sem isso, mover/redimensionar não marcava o layout como modificado
+        // e o "Sair" não oferecia salvar (as mudanças se perdiam).
+        if (index >= 0) layout.setModified(true)
         while (states.size > index + 1) states.removeAt(states.size - 1)
         states.add(json)
         if (states.size > LIMIT) states.removeAt(0)

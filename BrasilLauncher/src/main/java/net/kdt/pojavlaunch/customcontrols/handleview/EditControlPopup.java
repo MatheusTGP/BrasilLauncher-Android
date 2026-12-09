@@ -50,6 +50,8 @@ import java.util.List;
 public class EditControlPopup {
     private final Context context;
     protected final Spinner[] mKeycodeSpinners = new Spinner[4];
+    /** Posição posta por loadValues em cada spinner: o evento atrasado dessa seleção não deve reescrever a tecla. */
+    private final int[] mLoadedSpinnerPositions = {-1, -1, -1, -1};
     private KeyboardDialog keyboardDialog;
     private final DefocusableScrollView mScrollView;
     private final ColorSelector mColorSelector;
@@ -64,13 +66,15 @@ public class EditControlPopup {
             if (internalChanges) return;
 
             internalChanges = true;
+            // Compara com o tamanho (direita - esquerda), não com a coordenada "right": antes o texto era
+            // reescrito a cada mudança de layout e o cursor pulava para o começo enquanto se digitava.
+            // Também não mexe no campo que está sendo digitado.
             int width = (int) (safeParseFloat(mWidthEditText.getText().toString()));
-
-            if (width >= 0 && Math.abs(right - width) > 1) {
+            if (!mWidthEditText.hasFocus() && Math.abs((right - left) - width) > 1) {
                 mWidthEditText.setText(String.valueOf(right - left));
             }
             int height = (int) (safeParseFloat(mHeightEditText.getText().toString()));
-            if (height >= 0 && Math.abs(bottom - height) > 1) {
+            if (!mHeightEditText.hasFocus() && Math.abs((bottom - top) - height) > 1) {
                 mHeightEditText.setText(String.valueOf(bottom - top));
             }
 
@@ -337,15 +341,15 @@ public class EditControlPopup {
         mSizeLock.setChecked(sSizeLocked);
 
         mNameEditText.setText(data.name);
-        mWidthEditText.setText(String.valueOf(data.getWidth()));
-        mHeightEditText.setText(String.valueOf(data.getHeight()));
+        mWidthEditText.setText(formatSize(data.getWidth()));
+        mHeightEditText.setText(formatSize(data.getHeight()));
 
         mAlphaSeekbar.setProgress((int) (data.opacity * 100));
-        mStrokeWidthSeekbar.setProgress((int) data.strokeWidth * 10);
+        mStrokeWidthSeekbar.setProgress((int) (data.strokeWidth * 10));
         mCornerRadiusSeekbar.setProgress((int) data.cornerRadius);
 
         setPercentageText(mAlphaPercentTextView, (int) (data.opacity * 100));
-        setPercentageText(mStrokePercentTextView, (int) data.strokeWidth * 10);
+        setPercentageText(mStrokePercentTextView, (int) (data.strokeWidth * 10));
         setPercentageText(mCornerRadiusPercentTextView, (int) data.cornerRadius);
 
         mToggleSwitch.setChecked(data.isToggle);
@@ -361,12 +365,13 @@ public class EditControlPopup {
         mDisplayInGameCheckbox.setChecked(data.displayInGame);
         mDisplayInMenuCheckbox.setChecked(data.displayInMenu);
 
-        for (int i = 0; i < data.keycodes.length; i++) {
-            if (data.keycodes[i] < 0) {
-                mKeycodeSpinners[i].setSelection(data.keycodes[i] + mSpecialArray.size());
-            } else {
-                mKeycodeSpinners[i].setSelection(EfficientAndroidLWJGLKeycode.getIndexByValue(data.keycodes[i]) + mSpecialArray.size());
-            }
+        for (int i = 0; i < data.keycodes.length && i < mKeycodeSpinners.length; i++) {
+            int position = data.keycodes[i] < 0
+                    ? data.keycodes[i] + mSpecialArray.size()
+                    : EfficientAndroidLWJGLKeycode.getIndexByValue(data.keycodes[i]) + mSpecialArray.size();
+            mLoadedSpinnerPositions[i] = position;
+            mKeycodeSpinners[i].setSelection(position);
+            if (position >= 0 && position < mAdapter.getCount()) mKeycodeTextviews[i].setText(mAdapter.getItem(position));
         }
         updateCards();
     }
@@ -525,13 +530,14 @@ public class EditControlPopup {
 
             // Cheap and unoptimized, doesn't break the abstraction layer
             mCurrentlyEditedButton.setProperties(mCurrentlyEditedButton.getProperties(), false);
+            notifyEdited();
         });
 
         mWidthEditText.addTextChangedListener((SimpleTextWatcher) s -> {
             if (internalChanges) return;
 
             float width = safeParseFloat(s.toString());
-            if (width >= 0) {
+            if (width > 0) { // 0 fazia o botão sumir da tela
                 mCurrentlyEditedButton.getProperties().setWidth(width);
                 if (mCurrentlyEditedButton.getProperties() instanceof ControlJoystickData) {
                     // Joysticks are square
@@ -547,6 +553,8 @@ public class EditControlPopup {
                     mLockRatio = mCurrentlyEditedButton.getProperties().getHeight() / width;
                 }
                 mCurrentlyEditedButton.updateProperties();
+                updatePositionTexts(); // botões ancorados à direita/embaixo mudam de X/Y ao mudar o tamanho
+                notifyEdited();
             }
         });
 
@@ -554,7 +562,7 @@ public class EditControlPopup {
             if (internalChanges) return;
 
             float height = safeParseFloat(s.toString());
-            if (height >= 0) {
+            if (height > 0) {
                 mCurrentlyEditedButton.getProperties().setHeight(height);
                 if (mCurrentlyEditedButton.getProperties() instanceof ControlJoystickData) {
                     // Joysticks are square
@@ -569,6 +577,8 @@ public class EditControlPopup {
                     mLockRatio = height / mCurrentlyEditedButton.getProperties().getWidth();
                 }
                 mCurrentlyEditedButton.updateProperties();
+                updatePositionTexts(); // botões ancorados à direita/embaixo mudam de X/Y ao mudar o tamanho
+                notifyEdited();
             }
         });
 
@@ -679,6 +689,7 @@ public class EditControlPopup {
         for (int i = 0; i < mKeycodeSpinners.length; ++i) {
             int finalI = i;
             mKeycodeTextviews[i].setOnClickListener(v -> keyboardDialog.setOnKeycodeSelectListener(index -> {
+                mLoadedSpinnerPositions[finalI] = -1;
                 mKeycodeSpinners[finalI].setSelection(index);
                 updateKeycodeText(index, finalI);
             }).show());
@@ -686,6 +697,13 @@ public class EditControlPopup {
             mKeycodeSpinners[i].setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
                 @Override
                 public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
+                    // Evento da seleção feita pelo loadValues: só mostra, não muda o botão
+                    // (antes, só abrir o painel já "alterava" o layout e ativava o desfazer)
+                    if (position == mLoadedSpinnerPositions[finalI]) {
+                        mKeycodeTextviews[finalI].setText((String) mKeycodeSpinners[finalI].getSelectedItem());
+                        return;
+                    }
+                    mLoadedSpinnerPositions[finalI] = -1;
                     updateKeycodeText(position, finalI);
                 }
 
@@ -863,16 +881,40 @@ public class EditControlPopup {
     }
 
     private float safeParseFloat(String string) {
-        float out = -1; // -1
+        if (string == null || string.trim().isEmpty()) return -1; // campo vazio enquanto se digita: não é erro
         try {
-            out = Float.parseFloat(string);
+            return Float.parseFloat(string.trim().replace(',', '.'));
         } catch (NumberFormatException e) {
-            Logging.e("EditControlPopup", e.toString());
+            return -1;
         }
-        return out;
+    }
+
+    /** Tamanho para mostrar no campo: inteiro quando der, senão com uma casa (antes aparecia 155.75002). */
+    private static String formatSize(float value) {
+        float rounded = Math.round(value * 10f) / 10f;
+        if (rounded == Math.round(rounded)) return String.valueOf(Math.round(rounded));
+        return String.format(java.util.Locale.US, "%.1f", rounded);
+    }
+
+    public ControlInterface getCurrentlyEditedButton() {
+        return mDisplaying ? mCurrentlyEditedButton : null;
+    }
+
+    /** Atualiza o desfazer/refazer logo depois de uma edição pelo teclado (antes só no próximo toque). */
+    private void notifyEdited() {
+        if (mCurrentlyEditedButton == null || mCurrentlyEditedButton.getControlLayoutParent() == null) return;
+        mCurrentlyEditedButton.getControlLayoutParent().commitHistoryDelayed();
+    }
+
+    /** Tira o foco dos campos de texto (senão o campo focado deixava de acompanhar a alça e os outros botões). */
+    public void clearFieldFocus() {
+        mNameEditText.clearFocus();
+        mWidthEditText.clearFocus();
+        mHeightEditText.clearFocus();
     }
 
     public void setCurrentlyEditedButton(ControlInterface button) {
+        clearFieldFocus();
         if (mCurrentlyEditedButton != null)
             mCurrentlyEditedButton.getControlView().removeOnLayoutChangeListener(mLayoutChangedListener);
         mCurrentlyEditedButton = button;

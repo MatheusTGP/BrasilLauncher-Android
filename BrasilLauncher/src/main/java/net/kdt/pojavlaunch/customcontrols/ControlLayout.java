@@ -303,6 +303,8 @@ public class ControlLayout extends FrameLayout {
 		if(isModifiable){
 			// In edit mode, all controls have to be shown
 			for(ControlInterface button : getButtonChildren()){
+				// Gavetas fechadas no jogo escondiam os sub-botões no editor (não dava para editá-los)
+				if (button instanceof ControlDrawer) ((ControlDrawer) button).areButtonsVisible = true;
 				button.setVisible(true);
 			}
 		}
@@ -388,12 +390,23 @@ public class ControlLayout extends FrameLayout {
 		updateSelectionBar();
 	}
 
+	/**
+	 * Sub-botão de gaveta que não é "livre": a posição dele é sempre a da gaveta, então não pode ser movido sozinho
+	 * (se a gaveta também estiver selecionada, ele já vai junto com ela).
+	 */
+	public static boolean isLockedToDrawer(ControlInterface button) {
+		return button instanceof ControlSubButton
+				&& ((ControlSubButton) button).parentDrawer != null
+				&& ((ControlSubButton) button).parentDrawer.drawerData.orientation != ControlDrawerData.Orientation.FREE;
+	}
+
 	/** Move todos os selecionados pelo mesmo deslocamento (arrastar um deles). */
 	public void moveSelection(float dx, float dy) {
 		for (ControlInterface button : mSelection) {
+			if (isLockedToDrawer(button)) continue;
 			View view = button.getControlView();
-			float nx = androidx.core.math.MathUtils.clamp(view.getX() + dx, 0, Math.max(0, org.lwjgl.glfw.CallbackBridge.physicalWidth - view.getWidth()));
-			float ny = androidx.core.math.MathUtils.clamp(view.getY() + dy, 0, Math.max(0, org.lwjgl.glfw.CallbackBridge.physicalHeight - view.getHeight()));
+			float nx = androidx.core.math.MathUtils.clamp(view.getX() + dx, 0, Math.max(0, getWidth() - view.getWidth()));
+			float ny = androidx.core.math.MathUtils.clamp(view.getY() + dy, 0, Math.max(0, getHeight() - view.getHeight()));
 			view.setX(nx);
 			view.setY(ny);
 			button.regenerateDynamicCoordinates();
@@ -481,6 +494,16 @@ public class ControlLayout extends FrameLayout {
 		mHandleView.setControlButton(button);
 	}
 
+	/** Tira o foco dos campos do painel de edição (ex.: ao puxar a alça de redimensionar). */
+	public void clearEditFieldFocus() {
+		if (mControlPopup != null) mControlPopup.clearFieldFocus();
+	}
+
+	/** Botão aberto no painel de edição agora (null se o painel está fechado). */
+	public ControlInterface getEditedButton() {
+		return mControlPopup == null ? null : mControlPopup.getCurrentlyEditedButton();
+	}
+
 	/** Swap the panel if the button position requires it */
 	public void adaptPanelPosition(){
 		if(mControlPopup != null) mControlPopup.adaptPanelPosition();
@@ -511,7 +534,6 @@ public class ControlLayout extends FrameLayout {
 
 		//Optimization pass to avoid looking at all children again
 		if (lastControlButton != null) {
-			System.out.println("last control button check" + ev.getX() + "-" + ev.getY() + "-" + lastControlButton.getControlView().getX() + "-" + lastControlButton.getControlView().getY());
 			if (ev.getX() > lastControlButton.getControlView().getX()
 					&& ev.getX() < lastControlButton.getControlView().getX() + lastControlButton.getControlView().getWidth()
 					&& ev.getY() > lastControlButton.getControlView().getY()
@@ -614,6 +636,9 @@ public class ControlLayout extends FrameLayout {
 	}
 
 	public void askToExit(EditorExitable editorExitable) {
+		// Guarda o que foi digitado/escolhido no painel depois do último toque (marca o layout como modificado)
+		removeCallbacks(mCommitHistory);
+		if (mHistory != null && mModifiable) mHistory.commit();
 		if(mIsModified) {
 			openSaveAndExitDialog(editorExitable);
 		}else{

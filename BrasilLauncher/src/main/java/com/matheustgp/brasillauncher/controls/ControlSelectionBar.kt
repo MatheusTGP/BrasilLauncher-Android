@@ -55,7 +55,8 @@ class ControlSelectionBar(context: Context, private val layout: ControlLayout) :
         translationZ = 12f
         elevation = 8f
         layoutParams = LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT, Gravity.BOTTOM or Gravity.CENTER_HORIZONTAL)
-            .apply { bottomMargin = dp(10f) }
+            // Margens laterais: em telas pequenas a barra ficava por cima do desfazer/refazer (canto esquerdo)
+            .apply { bottomMargin = dp(10f); marginStart = dp(112f); marginEnd = dp(112f) }
         background = GradientDrawable().apply {
             cornerRadius = dp(14f).toFloat()
             setColor(0xF2171120.toInt())
@@ -161,9 +162,13 @@ class ControlSelectionBar(context: Context, private val layout: ControlLayout) :
     private fun View.bounds() = floatArrayOf(x, y, x + width, y + height)
 
     private fun place(button: ControlInterface, x: Float, y: Float) {
+        // Sub-botão preso à gaveta: a posição dele vem da gaveta
+        if (ControlLayout.isLockedToDrawer(button)) return
         val view = button.controlView
-        val nx = x.coerceIn(0f, (CallbackBridge.physicalWidth - view.width).toFloat().coerceAtLeast(0f))
-        val ny = y.coerceIn(0f, (CallbackBridge.physicalHeight - view.height).toFloat().coerceAtLeast(0f))
+        val maxX = (if (layout.width > 0) layout.width else CallbackBridge.physicalWidth) - view.width
+        val maxY = (if (layout.height > 0) layout.height else CallbackBridge.physicalHeight) - view.height
+        val nx = x.coerceIn(0f, maxX.toFloat().coerceAtLeast(0f))
+        val ny = y.coerceIn(0f, maxY.toFloat().coerceAtLeast(0f))
         view.x = nx
         view.y = ny
         button.regenerateDynamicCoordinates()
@@ -171,7 +176,8 @@ class ControlSelectionBar(context: Context, private val layout: ControlLayout) :
 
     /** Muda o tamanho de todos mantendo o centro de cada botão (e a proporção). */
     private fun scale(factor: Float) {
-        selection.forEach { button ->
+        // Sub-botões presos a uma gaveta têm o tamanho da gaveta
+        selection.filterNot { ControlLayout.isLockedToDrawer(it) }.forEach { button ->
             val p = button.properties
             val view = button.controlView
             val cx = view.x + view.width / 2f
@@ -269,6 +275,7 @@ class ControlSelectionBar(context: Context, private val layout: ControlLayout) :
             .setMessage(AppStrings.get(R.string.bl_sel_delete_confirm, buttons.size.toString()))
             .setPositiveButton(AppStrings.get(R.string.bl_sel_delete)) { _, _ ->
                 layout.clearSelection()
+                // Sub-botões de uma gaveta excluída já saem junto com ela (removeButton ignora os já removidos)
                 buttons.forEach { it.removeButton() }
                 layout.commitHistoryDelayed()
             }
