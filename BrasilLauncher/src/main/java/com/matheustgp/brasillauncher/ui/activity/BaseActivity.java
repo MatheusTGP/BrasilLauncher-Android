@@ -32,6 +32,7 @@ import org.greenrobot.eventbus.EventBus;
 import org.greenrobot.eventbus.Subscribe;
 
 public abstract class BaseActivity extends AppCompatActivity {
+    private static ProgressServiceKeeper sServiceKeeper;
 
     @Override
     protected void attachBaseContext(Context newBase) {
@@ -53,8 +54,12 @@ public abstract class BaseActivity extends AppCompatActivity {
         PluginLoader.loadAllPlugins(this, false);
         ProfilePathManager.INSTANCE.refreshPath();
 
-        ProgressServiceKeeper serviceKeeper = new ProgressServiceKeeper(getApplicationContext());
-        ProgressKeeper.addTaskCountListener(serviceKeeper);
+        // Um só para o processo: antes cada tela aberta registrava mais um (a lista nunca era limpa) e cada mudança no
+        // número de tarefas chamava ProgressService.startService uma vez por tela já aberta desde o início do app.
+        synchronized (BaseActivity.class) {
+            if (sServiceKeeper == null) sServiceKeeper = new ProgressServiceKeeper(getApplicationContext());
+        }
+        ProgressKeeper.addTaskCountListener(sServiceKeeper);
     }
 
     @Override

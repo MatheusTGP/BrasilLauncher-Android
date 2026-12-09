@@ -76,7 +76,10 @@ public class ProgressKeeper {
 
     private static synchronized void updateTaskCount() {
         int count = sProgressStates.size();
-        for(TaskCountListener listener : sTaskCountListeners) {
+        // Cópia: o ouvinte de waitUntilDone() se remove de dentro do próprio aviso. Removendo da lista enquanto ela era
+        // percorrida, o ArrayList lançava ConcurrentModificationException (ou pulava o ouvinte seguinte) bem na hora
+        // em que os downloads terminavam e o jogo ia abrir.
+        for(TaskCountListener listener : sTaskCountListeners.toArray(new TaskCountListener[0])) {
             listener.onUpdateTaskCount(count);
         }
     }
@@ -122,16 +125,22 @@ public class ProgressKeeper {
             runnable.run();
             return;
         }
+        // Roda uma vez só. Se as tarefas acabassem entre o getTaskCount() acima e o addTaskCountListener(), o aviso
+        // imediato do add rodava o runnable, tentava remover um ouvinte que ainda não estava na lista e depois o
+        // adicionava: ele ficava registrado e rodava de novo (abrindo o jogo outra vez) no fim do próximo download.
+        final java.util.concurrent.atomic.AtomicBoolean done = new java.util.concurrent.atomic.AtomicBoolean(false);
         TaskCountListener listener = new TaskCountListener() {
             @Override
             public void onUpdateTaskCount(int taskCount) {
-                if(taskCount == 0) {
-                    runnable.run();
+                if(taskCount == 0 && done.compareAndSet(false, true)) {
                     removeTaskCountListener(this);
+                    runnable.run();
                 }
             }
         };
-        addTaskCountListener(listener);
+        addTaskCountListener(listener, false);
+        // Confere depois de registrar: se já zerou nesse meio tempo, roda agora (o done impede rodar duas vezes)
+        listener.onUpdateTaskCount(getTaskCount());
     }
 
     public static synchronized int getTaskCount() {
