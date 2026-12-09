@@ -399,13 +399,29 @@ public final class Tools {
         return true; // allow if none match
     }
 
+    /** Dígitos iniciais de parts[index] (ex.: "13" de "13-beta"); 0 se não houver. */
+    private static int leadingInt(String[] parts, int index) {
+        if (index >= parts.length) return 0;
+        String p = parts[index];
+        int value = 0;
+        for (int i = 0; i < p.length() && i < 9 && Character.isDigit(p.charAt(i)); i++) value = value * 10 + (p.charAt(i) - '0');
+        return value;
+    }
+
     public static void preProcessLibraries(DependentLibrary[] libraries) {
         for (DependentLibrary libItem : libraries) {
-            String[] version = libItem.name.split(":")[2].split("\\.");
+            if (libItem == null || libItem.name == null) continue;
+            String[] coords = libItem.name.split(":");
+            // Nome sem versão (group:artifact) ou com versão fora do padrão numérico: antes era índice inválido /
+            // NumberFormatException e a versão inteira deixava de abrir.
+            if (coords.length < 3) continue;
+            String[] version = coords[2].split("[.\\-+_]");
+            int verMajor = leadingInt(version, 0), verMinor = leadingInt(version, 1);
             if (libItem.name.startsWith("net.java.dev.jna:jna:")) {
                 // Special handling for LabyMod 1.8.9, Forge 1.12.2(?) and oshi
                 // we have libjnidispatch 5.13.0 in jniLibs directory
-                if (Integer.parseInt(version[0]) >= 5 && Integer.parseInt(version[1]) >= 13)
+                // (6.x continua: antes "6.0" tinha minor < 13 e era rebaixado para 5.13.0)
+                if (verMajor > 5 || (verMajor == 5 && verMinor >= 13))
                     continue;
                 Logging.d(InfoDistributor.LAUNCHER_NAME, "Library " + libItem.name + " has been changed to version 5.13.0");
                 createLibraryInfo(libItem);
@@ -416,7 +432,7 @@ public final class Tools {
             } else if (libItem.name.startsWith("com.github.oshi:oshi-core:")) {
                 // FIXME: ensure compatibility
 
-                if (Integer.parseInt(version[0]) != 6 || Integer.parseInt(version[1]) != 2)
+                if (verMajor != 6 || verMinor != 2)
                     continue;
                 Logging.d(InfoDistributor.LAUNCHER_NAME, "Library " + libItem.name + " has been changed to version 6.3.0");
                 createLibraryInfo(libItem);
@@ -428,7 +444,7 @@ public final class Tools {
                 // Early versions of the ASM library get repalced with 5.0.4 because Pojav's LWJGL is compiled for
                 // Java 8, which is not supported by old ASM versions. Mod loaders like Forge, which depend on this
                 // library, often include lwjgl in their class transformations, which causes errors with old ASM versions.
-                if (Integer.parseInt(version[0]) >= 5) continue;
+                if (verMajor >= 5 || version[0].isEmpty()) continue;
                 Logging.d(InfoDistributor.LAUNCHER_NAME, "Library " + libItem.name + " has been changed to version 5.0.4");
                 createLibraryInfo(libItem);
                 libItem.name = "org.ow2.asm:asm-all:5.0.4";

@@ -237,14 +237,18 @@ public class MultiRTUtils {
             String javaVersion = Tools.extractUntilCharacter(content, JAVA_VERSION_STR, '"');
             String osArch = Tools.extractUntilCharacter(content, OS_ARCH_STR, '"');
             if(javaVersion != null && osArch != null) {
-                String[] javaVersionSplit = javaVersion.split("\\.");
-                int javaVersionInt;
-                if (javaVersionSplit[0].equals("1")) {
-                    javaVersionInt = Integer.parseInt(javaVersionSplit[1]);
-                } else {
-                    javaVersionInt = Integer.parseInt(javaVersionSplit[0]);
+                // Versões como "17-ea", "21+35" ou "1.8.0_392": só os dígitos iniciais contam. Antes um sufixo
+                // derrubava o launcher (NumberFormatException não era capturada) ao listar os Javas instalados.
+                String[] javaVersionSplit = javaVersion.split("[.\\-+_]");
+                String major = javaVersionSplit[0].equals("1") && javaVersionSplit.length > 1
+                        ? javaVersionSplit[1] : javaVersionSplit[0];
+                int javaVersionInt = 0;
+                for (int i = 0; i < major.length() && Character.isDigit(major.charAt(i)); i++) {
+                    javaVersionInt = javaVersionInt * 10 + (major.charAt(i) - '0');
                 }
-                returnRuntime = new Runtime(name, javaVersion, osArch, javaVersionInt);
+                returnRuntime = javaVersionInt > 0
+                        ? new Runtime(name, javaVersion, osArch, javaVersionInt)
+                        : new Runtime(name);
             }else{
                 returnRuntime =  new Runtime(name);
             }

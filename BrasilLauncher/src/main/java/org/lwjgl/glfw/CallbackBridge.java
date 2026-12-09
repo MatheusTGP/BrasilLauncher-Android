@@ -80,8 +80,10 @@ public class CallbackBridge {
                     }
                     Logger.appendToLog("BrasilLauncher: SDL support enabled!");
                     return true;
-                } catch (Exception e) {
-                    Logger.appendToLog("BrasilLauncher: Failed to initialize SDL launcher-side integration! We will likely crash");
+                } catch (Throwable e) {
+                    // UnsatisfiedLinkError (biblioteca SDL ausente/ABI errada) é Error, não Exception: antes escapava para o
+                    // código nativo que chamou e o jogo caía sem dizer o motivo no log.
+                    Logger.appendToLog("BrasilLauncher: Failed to initialize SDL launcher-side integration! We will likely crash: " + e);
                 }
             }
             if (action[0] == ACTION_SEND_TEXTBOX_RECT) {

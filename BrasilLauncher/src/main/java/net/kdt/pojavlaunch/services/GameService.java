@@ -20,7 +20,6 @@ import androidx.core.app.NotificationCompat;
 import com.matheustgp.brasillauncher.InfoCenter;
 import com.matheustgp.brasillauncher.R;
 
-import com.matheustgp.brasillauncher.ui.MainActivity;
 import net.kdt.pojavlaunch.Tools;
 import net.kdt.pojavlaunch.utils.NotificationUtils;
 
@@ -44,7 +43,11 @@ public class GameService extends Service {
     @Override
     public int onStartCommand(Intent intent, int flags, int startId) {
         if(intent != null && intent.getBooleanExtra("kill", false)) {
-            onDestroy();
+            // Botão "Encerrar" da notificação. Antes só chamava onDestroy(), que aqui não faz nada: o jogo seguia
+            // rodando e a notificação ficava. Igual ao PojavLauncher/Amethyst: encerra o processo do jogo.
+            stopForeground(true);
+            stopSelf();
+            Process.killProcess(Process.myPid());
             return START_NOT_STICKY;
         }
         Intent killIntent = new Intent(getApplicationContext(), GameService.class);
@@ -53,7 +56,9 @@ public class GameService extends Service {
                 , killIntent, PendingIntent.FLAG_IMMUTABLE);
 
         PendingIntent contentIntent = PendingIntent.getActivity(this, 0,
-                new Intent(this, MainActivity.class).setFlags(Intent.FLAG_ACTIVITY_REORDER_TO_FRONT),
+                // A tela do jogo é a GameActivity. O import apontava para a MainActivity do launcher (outro processo):
+                // tocar na notificação "jogo rodando" abria o launcher em vez de voltar para o jogo.
+                new Intent(this, com.matheustgp.brasillauncher.GameActivity.class).setFlags(Intent.FLAG_ACTIVITY_REORDER_TO_FRONT),
                 PendingIntent.FLAG_IMMUTABLE);
 
         NotificationCompat.Builder notificationBuilder = new NotificationCompat.Builder(this, Tools.NOTIFICATION_CHANNEL_DEFAULT)

@@ -134,7 +134,11 @@ public class ColorSelector implements HueSelectionListener, RectangleSelectionLi
     public void afterTextChanged(Editable s) {
         if(mWatch) {
             try {
-                int color = Integer.parseInt(s.toString(), 16);
+                // O campo mostra ARGB com 8 dígitos (%08X): qualquer cor com alfa >= 0x80 (todas as opacas, "FF...")
+                // passa do limite do int com sinal e Integer.parseInt falhava, então editar o código hex não funcionava.
+                String hex = s.toString().trim();
+                if (hex.isEmpty() || hex.length() > 8) throw new NumberFormatException(hex);
+                int color = (int) Long.parseLong(hex, 16);
                 mTextView.setTextColor(mTextColors);
                 runColor(color);
             }catch (NumberFormatException exception) {
