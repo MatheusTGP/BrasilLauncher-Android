@@ -1301,6 +1301,9 @@
     <string name="bl_aumentar">Aumentar</string>
     <string name="bl_diminuir_opacidade">Diminuir a opacidade dos popups</string>
     <string name="bl_aumentar_opacidade">Aumentar a opacidade dos popups</string>
+    <string name="bl_opacidade_controles">Opacidade dos controles</string>
+    <string name="bl_diminuir_opacidade_controles">Diminuir a opacidade dos controles</string>
+    <string name="bl_aumentar_opacidade_controles">Aumentar a opacidade dos controles</string>
     <string name="bl_secao_adicionar">Adicionar</string>
     <string name="bl_tile_botao">Botão</string>
     <string name="bl_tile_combo">Combinação</string>

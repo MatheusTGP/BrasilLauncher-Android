@@ -108,6 +108,10 @@ class AllSettings {
         @JvmStatic
         val gamePopupOpacity = IntSettingUnit("gamePopupOpacity", 95)
 
+        /** Opacidade geral dos controles na tela (botões do Pojav e Toque Horizon), de 10 a 100; multiplica a de cada botão. */
+        @JvmStatic
+        val controlsOpacity = IntSettingUnit("controlsOpacity", 100)
+
         @JvmStatic
         val gyroSampleRate = IntSettingUnit("gyroSampleRate", 16)
 

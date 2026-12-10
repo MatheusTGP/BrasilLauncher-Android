@@ -1297,6 +1297,9 @@
     <string name="bl_aumentar">Tăng</string>
     <string name="bl_diminuir_opacidade">Giảm độ mờ cửa sổ bật lên</string>
     <string name="bl_aumentar_opacidade">Tăng độ mờ cửa sổ bật lên</string>
+    <string name="bl_opacidade_controles">Độ mờ của nút điều khiển</string>
+    <string name="bl_diminuir_opacidade_controles">Giảm độ mờ nút điều khiển</string>
+    <string name="bl_aumentar_opacidade_controles">Tăng độ mờ nút điều khiển</string>
     <string name="bl_secao_adicionar">Thêm</string>
     <string name="bl_tile_botao">Nút</string>
     <string name="bl_tile_combo">Tổ hợp</string>

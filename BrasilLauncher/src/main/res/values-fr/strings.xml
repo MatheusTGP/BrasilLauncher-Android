@@ -1297,6 +1297,9 @@
     <string name="bl_aumentar">Augmenter</string>
     <string name="bl_diminuir_opacidade">Diminuer l\\x27opacité des fenêtres</string>
     <string name="bl_aumentar_opacidade">Augmenter l\\x27opacité des fenêtres</string>
+    <string name="bl_opacidade_controles">Opacité des contrôles</string>
+    <string name="bl_diminuir_opacidade_controles">Diminuer l\'opacité des contrôles</string>
+    <string name="bl_aumentar_opacidade_controles">Augmenter l\'opacité des contrôles</string>
     <string name="bl_secao_adicionar">Ajouter</string>
     <string name="bl_tile_botao">Bouton</string>
     <string name="bl_tile_combo">Combinaison</string>

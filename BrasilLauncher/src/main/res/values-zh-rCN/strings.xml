@@ -1332,6 +1332,9 @@
     <string name="bl_aumentar">增大</string>
     <string name="bl_diminuir_opacidade">降低弹窗不透明度</string>
     <string name="bl_aumentar_opacidade">提高弹窗不透明度</string>
+    <string name="bl_opacidade_controles">控件不透明度</string>
+    <string name="bl_diminuir_opacidade_controles">降低控件不透明度</string>
+    <string name="bl_aumentar_opacidade_controles">提高控件不透明度</string>
     <string name="bl_secao_adicionar">添加</string>
     <string name="bl_tile_botao">按钮</string>
     <string name="bl_tile_combo">组合键</string>

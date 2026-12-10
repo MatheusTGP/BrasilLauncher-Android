@@ -1297,6 +1297,9 @@
     <string name="bl_aumentar">زيادة</string>
     <string name="bl_diminuir_opacidade">تقليل شفافية النوافذ المنبثقة</string>
     <string name="bl_aumentar_opacidade">زيادة شفافية النوافذ المنبثقة</string>
+    <string name="bl_opacidade_controles">شفافية عناصر التحكم</string>
+    <string name="bl_diminuir_opacidade_controles">تقليل شفافية عناصر التحكم</string>
+    <string name="bl_aumentar_opacidade_controles">زيادة شفافية عناصر التحكم</string>
     <string name="bl_secao_adicionar">إضافة</string>
     <string name="bl_tile_botao">زر</string>
     <string name="bl_tile_combo">تركيبة</string>

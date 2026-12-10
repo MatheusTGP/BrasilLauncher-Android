@@ -40,6 +40,7 @@ import net.kdt.pojavlaunch.customcontrols.ControlData
 import net.kdt.pojavlaunch.customcontrols.ControlLayout
 import com.matheustgp.brasillauncher.GameActivity
 import com.matheustgp.brasillauncher.controls.AutoClick
+import com.matheustgp.brasillauncher.controls.ControlsOpacity
 import com.matheustgp.brasillauncher.controls.KeySkins
 import android.graphics.drawable.Drawable
 import org.lwjgl.glfw.CallbackBridge
@@ -651,7 +652,8 @@ class HorizonTouchView(
             if (!shown && !editing) continue
             if (controlsHidden && !editing) continue
             val p = settings.placement(c)
-            var alpha = (p.opacity * 255).toInt().coerceIn(0, 255)
+            // Fora do editor vale a opacidade geral dos controles (menu do jogo)
+            var alpha = ((if (editing) p.opacity else ControlsOpacity.of(p.opacity)) * 255).toInt().coerceIn(0, 255)
             // No editor, os escondidos aparecem bem apagados e nenhum some de vez (dá para achar e mexer)
             if (editing) alpha = if (shown) alpha.coerceAtLeast(70) else 45
             if (alpha == 0) continue
@@ -686,7 +688,7 @@ class HorizonTouchView(
         val r = RectF()
         for (b in settings.customButtons) {
             val p = settings.placement(b)
-            var alpha = (p.opacity * 255).toInt().coerceIn(0, 255)
+            var alpha = ((if (editing) p.opacity else ControlsOpacity.of(p.opacity)) * 255).toInt().coerceIn(0, 255)
             if (editing) alpha = alpha.coerceAtLeast(70)
             if (alpha == 0) continue
             rectOf(b, r)

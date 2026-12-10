@@ -1297,6 +1297,9 @@
     <string name="bl_aumentar">Увеличить</string>
     <string name="bl_diminuir_opacidade">Уменьшить непрозрачность окон</string>
     <string name="bl_aumentar_opacidade">Увеличить непрозрачность окон</string>
+    <string name="bl_opacidade_controles">Прозрачность управления</string>
+    <string name="bl_diminuir_opacidade_controles">Уменьшить непрозрачность управления</string>
+    <string name="bl_aumentar_opacidade_controles">Увеличить непрозрачность управления</string>
     <string name="bl_secao_adicionar">Добавить</string>
     <string name="bl_tile_botao">Кнопка</string>
     <string name="bl_tile_combo">Комбинация</string>

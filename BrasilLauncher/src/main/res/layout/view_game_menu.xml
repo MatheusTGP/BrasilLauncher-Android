@@ -663,6 +663,95 @@
                     </LinearLayout>
                 </LinearLayout>
 
+                <LinearLayout
+                    android:id="@+id/controls_opacity_layout"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_8sdp"
+                    android:orientation="vertical">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingHorizontal="@dimen/_4sdp">
+
+                        <ImageView android:layout_width="@dimen/_18sdp" android:layout_height="@dimen/_18sdp" android:contentDescription="@null" android:importantForAccessibility="no" android:src="@drawable/ic_gm_opacity" app:tint="?attr/themeAccent" />
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginHorizontal="@dimen/_8sdp"
+                            android:layout_weight="1"
+                            android:singleLine="true"
+                            android:text="@string/bl_opacidade_controles"
+                            android:textColor="@color/black_or_white"
+                            android:textSize="@dimen/_11ssp" />
+
+                        <TextView
+                            android:id="@+id/controls_opacity_value"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:background="@drawable/bg_game_value"
+                            android:gravity="center"
+                            android:minWidth="@dimen/_40sdp"
+                            android:paddingHorizontal="@dimen/_8sdp"
+                            android:paddingVertical="@dimen/_2sdp"
+                            android:textColor="?attr/themeAccent"
+                            android:textSize="@dimen/_10ssp"
+                            android:textStyle="bold"
+                            tools:text="100%" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/_2sdp"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:id="@+id/controls_opacity_remove"
+                            android:layout_width="@dimen/_24sdp"
+                            android:layout_height="@dimen/_24sdp"
+                            android:background="@drawable/bg_game_step"
+                            android:contentDescription="@string/bl_diminuir_opacidade_controles"
+                            android:gravity="center"
+                            android:text="−"
+                            android:textColor="@color/black_or_white"
+                            android:textSize="@dimen/_14ssp"
+                            tools:ignore="HardcodedText" />
+
+                        <SeekBar
+                            android:id="@+id/controls_opacity"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginHorizontal="@dimen/_6sdp"
+                            android:layout_weight="1"
+                            android:min="10"
+                            android:max="100"
+                            android:paddingTop="8dp"
+                            android:paddingBottom="8dp"
+                            android:progressDrawable="@drawable/seekbar_track"
+                            android:splitTrack="false"
+                            android:thumb="@drawable/seekbar_thumb"
+                            android:thumbTint="@null" />
+
+                        <TextView
+                            android:id="@+id/controls_opacity_add"
+                            android:layout_width="@dimen/_24sdp"
+                            android:layout_height="@dimen/_24sdp"
+                            android:background="@drawable/bg_game_step"
+                            android:contentDescription="@string/bl_aumentar_opacidade_controles"
+                            android:gravity="center"
+                            android:text="+"
+                            android:textColor="@color/black_or_white"
+                            android:textSize="@dimen/_14ssp"
+                            tools:ignore="HardcodedText" />
+                    </LinearLayout>
+                </LinearLayout>
+
                 <com.matheustgp.brasillauncher.ui.view.AnimTextView
                     android:id="@+id/custom_mouse"
                     android:layout_width="match_parent"

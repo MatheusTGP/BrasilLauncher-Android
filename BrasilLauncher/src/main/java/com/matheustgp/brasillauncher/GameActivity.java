@@ -1017,6 +1017,7 @@ public class GameActivity extends BaseActivity implements ControlButtonMenuListe
             MenuUtils.initSeekBarValue(this.binding.resolutionScaler, PowerSaver.ratio(), this.binding.resolutionScalerValue, "%");
             MenuUtils.initSeekBarValue(this.binding.timeLongPressTrigger, AllSettings.getTimeLongPressTrigger().getValue(), this.binding.timeLongPressTriggerValue, "ms");
             MenuUtils.initSeekBarValue(this.binding.mouseSpeed, AllSettings.getMouseSpeed().getValue(), this.binding.mouseSpeedValue, "%");
+            MenuUtils.initSeekBarValue(this.binding.controlsOpacity, com.matheustgp.brasillauncher.controls.ControlsOpacity.load(), this.binding.controlsOpacityValue, "%");
             MenuUtils.initSeekBarValue(this.binding.popupOpacity, com.matheustgp.brasillauncher.ui.view.PopupOpacity.current(), this.binding.popupOpacityValue, "%");
             MenuUtils.initSeekBarValue(this.binding.gyroSensitivity, AllSettings.getGyroSensitivity().getValue(), this.binding.gyroSensitivityValue, "%");
             MenuUtils.initSeekBarValue(this.binding.hotbarHeight, AllSettings.getHotbarHeight().getValue().getValue(), this.binding.hotbarHeightValue, "px");
@@ -1066,6 +1067,10 @@ public class GameActivity extends BaseActivity implements ControlButtonMenuListe
             this.binding.mouseSpeed.setOnSeekBarChangeListener(this);
             this.binding.mouseSpeedRemove.setOnClickListener(this);
             this.binding.mouseSpeedAdd.setOnClickListener(this);
+
+            this.binding.controlsOpacity.setOnSeekBarChangeListener(this);
+            this.binding.controlsOpacityRemove.setOnClickListener(this);
+            this.binding.controlsOpacityAdd.setOnClickListener(this);
 
             this.binding.customMouse.setOnClickListener(this);
             this.binding.replacementCustomcontrol.setOnClickListener(this);
@@ -1176,6 +1181,8 @@ public class GameActivity extends BaseActivity implements ControlButtonMenuListe
             else if (v == binding.timeLongPressTriggerAdd) MenuUtils.adjustSeekbar(binding.timeLongPressTrigger, 1);
             else if (v == binding.mouseSpeedRemove) MenuUtils.adjustSeekbar(binding.mouseSpeed, -1);
             else if (v == binding.mouseSpeedAdd) MenuUtils.adjustSeekbar(binding.mouseSpeed, 1);
+            else if (v == binding.controlsOpacityRemove) MenuUtils.adjustSeekbar(binding.controlsOpacity, -1);
+            else if (v == binding.controlsOpacityAdd) MenuUtils.adjustSeekbar(binding.controlsOpacity, 1);
             else if (v == binding.customMouse) new SelectMouseDialog(GameActivity.this, () -> GameActivity.binding.mainTouchpad.updateMouseDrawable()).show();
             else if (v == binding.replacementCustomcontrol) replacementCustomControls();
             else if (v == binding.editControl) openCustomControls();
@@ -1222,6 +1229,12 @@ public class GameActivity extends BaseActivity implements ControlButtonMenuListe
                 MenuUtils.updateSeekbarValue(progress, binding.popupOpacityValue, "%");
                 // Ao vivo: o painel muda enquanto você arrasta, e dá para ver o jogo por trás
                 com.matheustgp.brasillauncher.ui.view.PopupOpacity.apply(binding.getRoot(), progress);
+            } else if (seekbar == binding.controlsOpacity) {
+                if (saveValue) AllSettings.getControlsOpacity().put(progress).save();
+
+                MenuUtils.updateSeekbarValue(progress, binding.controlsOpacityValue, "%");
+                // Ao vivo: os botões do Pojav e o Toque Horizon mudam enquanto você arrasta
+                com.matheustgp.brasillauncher.controls.ControlsOpacity.set(GameActivity.binding.mainControlLayout, progress);
             } else if (seekbar == binding.mouseSpeed) {
                 if (saveValue) AllSettings.getMouseSpeed().put(progress).save();
 

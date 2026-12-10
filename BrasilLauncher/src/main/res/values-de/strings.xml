@@ -1297,6 +1297,9 @@
     <string name="bl_aumentar">Erhöhen</string>
     <string name="bl_diminuir_opacidade">Deckkraft der Popups verringern</string>
     <string name="bl_aumentar_opacidade">Deckkraft der Popups erhöhen</string>
+    <string name="bl_opacidade_controles">Deckkraft der Steuerung</string>
+    <string name="bl_diminuir_opacidade_controles">Deckkraft der Steuerung verringern</string>
+    <string name="bl_aumentar_opacidade_controles">Deckkraft der Steuerung erhöhen</string>
     <string name="bl_secao_adicionar">Hinzufügen</string>
     <string name="bl_tile_botao">Taste</string>
     <string name="bl_tile_combo">Kombination</string>
