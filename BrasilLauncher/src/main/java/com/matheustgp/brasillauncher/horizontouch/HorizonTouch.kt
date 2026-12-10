@@ -77,6 +77,11 @@ object HorizonTouch {
             val surface = (host as? ControlLayout)?.gameSurface
             host.indexOfChild(surface).let { if (it < 0) 0 else it + 1 }
         }
+        if (host !== parent) {
+            // A tela do jogo (TextureView) é adicionada ao ControlLayout depois, por cima de tudo em Z 0; os botões do
+            // Pojav ficam em Z 10. Z 1 põe a camada acima da tela e abaixo do touchpad do mouse virtual e dos botões.
+            view.translationZ = 1f
+        }
         host.addView(view, index, FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
     }
 
