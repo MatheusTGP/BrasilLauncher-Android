@@ -5,7 +5,7 @@
      cortados/sumindo). Aqui, abaixo de 400dp de altura, os tamanhos (sdp) encolhem
      na proporção da altura, até no mínimo 0.75; o texto (ssp) encolhe só metade disso
      para continuar legível ao lado de ícones e textos em dp/sp fixos. Faixa 360-379dp de altura: escala 0.90 (texto 0.950). -->
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingDefaultResource">
     <dimen name="_minus1sdp">-0.90dp</dimen>
     <dimen name="_minus2sdp">-1.80dp</dimen>
     <dimen name="_minus3sdp">-2.70dp</dimen>
