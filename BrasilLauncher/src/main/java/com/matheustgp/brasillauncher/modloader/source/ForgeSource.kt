@@ -55,9 +55,16 @@ class ForgeSource : ModLoaderSource {
             .sortedWith(compareBy(SourceUtils.NEWEST_FIRST) { SourceUtils.buildNumbers(it.label) })
     }
 
-    /** Minecraft 26.1+ (numeração nova, sem o "1."): o instalador do Forge é outro. */
-    private fun isNewVersioning(minecraftVersion: String): Boolean =
-        (SourceUtils.buildNumbers(minecraftVersion).getOrNull(0) ?: 0) >= 26
+    /**
+     * Minecraft 1.13+ (inclui a numeração nova, 26.x): o instalador do Forge é o SimpleInstaller 2.x, que aceita
+     * `--installClient <pasta>` e instala sem janela (testado do 1.20.1 ao 26.3, inclusive no Java 8). Pela janela, o
+     * agente que clica nos botões dava NullPointerException (botão sem texto) e não gravava o perfil do Forge.
+     */
+    private fun usesHeadlessInstaller(minecraftVersion: String): Boolean {
+        val parts = SourceUtils.buildNumbers(minecraftVersion)
+        val major = parts.getOrNull(0) ?: 0
+        return major >= 26 || (major == 1 && (parts.getOrNull(1) ?: 0) >= 13)
+    }
 
     /** Minecraft 1.0 a 1.6.x (o Forge só passou a ter instalador em todas as versões a partir da 1.7). */
     private fun isOldMinecraft(minecraftVersion: String): Boolean {
@@ -96,7 +103,7 @@ class ForgeSource : ModLoaderSource {
         }
         val installer = SourceUtils.downloadToCache(url, "forge-installer.jar", progress)
         InstallerProfile.renameVersion(installer, customName) {}
-        return InstallOutcome.RunInstaller(installer, if (isNewVersioning(version.minecraftVersion)) GuiInstall.forgeHeadless(installer) else GuiInstall.forge(installer, version.id))
+        return InstallOutcome.RunInstaller(installer, if (usesHeadlessInstaller(version.minecraftVersion)) GuiInstall.forgeHeadless(installer) else GuiInstall.forge(installer, version.id))
     }
 
     private companion object {

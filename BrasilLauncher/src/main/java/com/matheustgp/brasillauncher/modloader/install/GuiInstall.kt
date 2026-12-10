@@ -33,8 +33,8 @@ class GuiInstall private constructor(
         )
 
         /**
-         * Forge do Minecraft 26.x em diante: o instalador novo tem outra janela (o agente que clica nos botões não a
-         * reconhece), então roda em modo "instalar cliente", sem janela, como o NeoForge.
+         * Forge do Minecraft 1.13 em diante: roda em modo "instalar cliente", sem janela, como o NeoForge (o agente
+         * que clica nos botões da janela falhava com botões sem texto).
          */
         fun forgeHeadless(installer: File) = GuiInstall(
             "-jar ${installer.absolutePath} --installClient \"${ProfilePathHome.getGameHome()}\"",
