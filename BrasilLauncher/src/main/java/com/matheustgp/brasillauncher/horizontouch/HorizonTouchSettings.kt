@@ -340,7 +340,7 @@ class HorizonTouchSettings {
 
         /**
          * O layout padrão do BrasilLauncher (`assets/horizon_touch/default_layout.json`: o esquema com mira, a passagem
-         * do mouse no pular/usar/escudo e os botões Q, PRI, SEC, M e SHIFT). Sem o arquivo, as posições do Starling.
+         * do mouse no pular/usar/escudo e os botões Q, PRI, SEC, M, SHIFT, ESC, INPUT, TAB e GUI). Sem o arquivo, as posições do Starling.
          */
         private fun defaults(): HorizonTouchSettings = runCatching {
             ContextExecutor.getApplication().assets.open(DEFAULT_ASSET).reader().use {

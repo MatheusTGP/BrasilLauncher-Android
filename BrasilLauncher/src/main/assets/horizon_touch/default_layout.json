@@ -134,8 +134,8 @@
       "place": {
         "opacity": 0.65,
         "size": 0.1,
-        "x": 0.074182115,
-        "y": 0.08468786
+        "x": 0.9333,
+        "y": 0.0933
       },
       "strokeColor": -1,
       "strokeWidth": 0.0,
@@ -169,6 +169,114 @@
       "style": 0,
       "swipeable": false,
       "toggle": true,
+      "widthScale": 1.0
+    },
+    {
+      "autoClickCps": 0,
+      "bgColor": 1291845632,
+      "cornerRadius": 0.0,
+      "displayInGame": true,
+      "displayInMenu": true,
+      "keycodes": [
+        256,
+        0,
+        0,
+        0
+      ],
+      "label": "ESC",
+      "passThrough": false,
+      "place": {
+        "opacity": 0.65,
+        "size": 0.1,
+        "x": 0.0685,
+        "y": 0.1111
+      },
+      "strokeColor": -1,
+      "strokeWidth": 0.0,
+      "style": 0,
+      "swipeable": false,
+      "toggle": false,
+      "widthScale": 1.0
+    },
+    {
+      "autoClickCps": 0,
+      "bgColor": 1291845632,
+      "cornerRadius": 0.0,
+      "displayInGame": true,
+      "displayInMenu": true,
+      "keycodes": [
+        -1,
+        0,
+        0,
+        0
+      ],
+      "label": "INPUT",
+      "passThrough": false,
+      "place": {
+        "opacity": 0.65,
+        "size": 0.1,
+        "x": 0.129,
+        "y": 0.1089
+      },
+      "strokeColor": -1,
+      "strokeWidth": 0.0,
+      "style": 0,
+      "swipeable": false,
+      "toggle": false,
+      "widthScale": 1.0
+    },
+    {
+      "autoClickCps": 0,
+      "bgColor": 1291845632,
+      "cornerRadius": 0.0,
+      "displayInGame": true,
+      "displayInMenu": true,
+      "keycodes": [
+        258,
+        0,
+        0,
+        0
+      ],
+      "label": "TAB",
+      "passThrough": false,
+      "place": {
+        "opacity": 0.65,
+        "size": 0.1,
+        "x": 0.069,
+        "y": 0.2422
+      },
+      "strokeColor": -1,
+      "strokeWidth": 0.0,
+      "style": 0,
+      "swipeable": false,
+      "toggle": false,
+      "widthScale": 1.0
+    },
+    {
+      "autoClickCps": 0,
+      "bgColor": 1291845632,
+      "cornerRadius": 0.0,
+      "displayInGame": true,
+      "displayInMenu": true,
+      "keycodes": [
+        -2,
+        0,
+        0,
+        0
+      ],
+      "label": "GUI",
+      "passThrough": false,
+      "place": {
+        "opacity": 0.65,
+        "size": 0.1,
+        "x": 0.8667,
+        "y": 0.0933
+      },
+      "strokeColor": -1,
+      "strokeWidth": 0.0,
+      "style": 0,
+      "swipeable": false,
+      "toggle": false,
       "widthScale": 1.0
     }
   ],
