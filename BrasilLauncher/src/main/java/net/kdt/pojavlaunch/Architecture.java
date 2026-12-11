@@ -25,7 +25,10 @@ public class Architecture {
 	}
 
 	public static boolean is64BitsDevice(){
-		return Build.SUPPORTED_64_BIT_ABIS.length != 0;
+		// Conta o processo, não o aparelho: o APK armeabi-v7a ("32 bits") instalado num celular 64 bits roda em 32 bits.
+		// Antes valia o aparelho: o launcher procurava o Java e o LWJGL de arm64, que esse APK não traz, a instalação do
+		// Java falhava calada e toda versão abria com "Selected runtime is broken!" (issue #43).
+		return android.os.Process.is64Bit();
 	}
 
 	/**
