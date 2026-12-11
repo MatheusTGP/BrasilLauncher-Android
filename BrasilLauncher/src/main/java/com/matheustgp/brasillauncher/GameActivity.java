@@ -172,6 +172,14 @@ public class GameActivity extends BaseActivity implements ControlButtonMenuListe
         ContextCompat.startForegroundService(this, gameServiceIntent);
 
         initLayout();
+        // Sessão do jogo: se este processo morrer sem passar pelas saídas tratadas (falta de memória, crash do driver),
+        // o launcher mostra o motivo na próxima vez que aparecer
+        String rendererName = null;
+        try {
+            if (Renderers.INSTANCE.isCurrentRendererValid()) rendererName = Renderers.INSTANCE.getCurrentRenderer().getRendererName();
+        } catch (Throwable ignored) { }
+        com.matheustgp.brasillauncher.game.GameExitWatch.markStarted(minecraftVersion.getVersionName(), rendererName,
+                AllSettings.getRamAllocation().getValue().getValue());
         CallbackBridge.addGrabListener(binding.mainTouchpad);
         CallbackBridge.addGrabListener(binding.mainGameRenderView);
         mGyroControl = new GyroControl(this);
@@ -305,6 +313,7 @@ public class GameActivity extends BaseActivity implements ControlButtonMenuListe
             // do jogo no log também vale (as texturas são montadas logo antes de a tela do jogo aparecer)
             if (!rendering) rendering = logShowsGameLoading();
             boolean timedOut = System.currentTimeMillis() - mLaunchSplashStart > LAUNCH_SPLASH_TIMEOUT_MS;
+            if (rendering) mLaunchReachedGame = true;
             if (rendering || timedOut) {
                 finishLaunchSplash();
             } else {
@@ -391,6 +400,7 @@ public class GameActivity extends BaseActivity implements ControlButtonMenuListe
                 }
             } catch (Throwable ignored) { /* arquivo sendo escrito: tenta de novo */ }
             if (!found) found = fmlStalledDuringLoading();
+            if (!found) checkNoProgress();
             if (found) {
                 mFatalHandled = true;
                 // Espera um pouco para o stacktrace inteiro chegar ao arquivo
@@ -441,6 +451,52 @@ public class GameActivity extends BaseActivity implements ControlButtonMenuListe
         if (lines.length == 0 || !FML_PHASE_LINE.matcher(lines[lines.length - 1]).find()) return false;
         String gameTail = tailOf(game, 8 * 1024);
         return gameTail.contains("cpw.mods.fml.common.Loader.") && (gameTail.contains("Exception") || gameTail.contains("Error"));
+    }
+
+    // ---- Jogo parado sem avançar: nenhum quadro desenhado e o log sem crescer por muito tempo ----
+    // (tela preta/branca "carregando" sem fim: renderizador que não funciona no aparelho, driver travado, falta de memória)
+    private static final long NO_PROGRESS_MS = 90_000L;
+    /** O jogo já desenhou ou já chegou ao carregamento das texturas (vale para o Minecraft 26.x em Vulkan, sem FPS). */
+    private volatile boolean mLaunchReachedGame;
+    private volatile boolean mNoProgressAsked;
+
+    /** Roda na thread "LogWatch". Pergunta uma vez se o jogador quer continuar esperando ou fechar e ver o log. */
+    private void checkNoProgress() {
+        if (mNoProgressAsked || mLaunchReachedGame) return;
+        try {
+            if (CallbackBridge.getCurrentFps() > 0) { mLaunchReachedGame = true; return; }
+        } catch (Throwable ignored) { /* biblioteca nativa ainda não carregada */ }
+        long now = System.currentTimeMillis();
+        if (now - mFatalWatchStart < NO_PROGRESS_MS) return;
+        File log = PathManager.FILE_LATEST_LOG;
+        long lastWrite = log.isFile() ? log.lastModified() : mFatalWatchStart;
+        if (now - Math.max(lastWrite, mFatalWatchStart) < NO_PROGRESS_MS) return;
+        mNoProgressAsked = true;
+        Logging.w("GameActivity", "No frame and no log output for " + NO_PROGRESS_MS + " ms; asking the player");
+        runOnUiThread(this::askNoProgress);
+    }
+
+    private void askNoProgress() {
+        if (isFinishing() || isDestroyed() || mLaunchReachedGame) return;
+        String renderer = "?";
+        try {
+            if (Renderers.INSTANCE.isCurrentRendererValid()) renderer = Renderers.INSTANCE.getCurrentRenderer().getRendererName();
+        } catch (Throwable ignored) { }
+        new com.matheustgp.brasillauncher.ui.dialog.TipDialog.Builder(this)
+                .setTitle(R.string.bl_hang_title)
+                .setMessage(getString(R.string.bl_hang_message, (int) (NO_PROGRESS_MS / 1000), renderer))
+                .setWarning()
+                .setCenterMessage(false)
+                .setCancelable(false)
+                .setCancel(R.string.bl_hang_wait)
+                .setConfirm(R.string.bl_hang_close)
+                .setConfirmClickListener(checked -> {
+                    Logging.w("GameActivity", "Player closed a game stuck without progress");
+                    ErrorActivity.showSilentExit(this, getString(R.string.bl_hang_error));
+                    finishAndRemoveTask();
+                    mLaunchHandler.postDelayed(ZHTools::killProcess, 800);
+                })
+                .showDialog();
     }
 
     private void handleGameHang() {
@@ -727,6 +783,7 @@ public class GameActivity extends BaseActivity implements ControlButtonMenuListe
      * e removida da lista de tarefas antes, esperando a conclusão (a thread do jogo morre logo depois).
      */
     public static void finishForProcessExit() {
+        com.matheustgp.brasillauncher.game.GameExitWatch.markEnded();
         GameActivity activity = sInstance == null ? null : sInstance.get();
         if (activity == null) return;
         final java.util.concurrent.CountDownLatch done = new java.util.concurrent.CountDownLatch(1);
@@ -751,6 +808,8 @@ public class GameActivity extends BaseActivity implements ControlButtonMenuListe
     @Override
     protected void onDestroy() {
         super.onDestroy();
+        // Tela fechada de propósito (erro mostrado, saída do jogo...): se o processo morrer depois, não é um fechamento sem aviso
+        if (isFinishing()) com.matheustgp.brasillauncher.game.GameExitWatch.markEnded();
         mLaunchHandler.removeCallbacks(mLaunchPoll);
         if (mLogWatchHandler != null) {
             mLogWatchHandler.removeCallbacks(mFatalPoll);

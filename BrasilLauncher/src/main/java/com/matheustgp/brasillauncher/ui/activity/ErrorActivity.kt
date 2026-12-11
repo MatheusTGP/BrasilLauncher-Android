@@ -85,7 +85,8 @@ class ErrorActivity : BaseActivity() {
 
     private fun showGameCrash(extras: Bundle) {
         val code = extras.getInt(BUNDLE_CODE, 0)
-        if (code == 0) {
+        val customMessage = extras.getString(BUNDLE_MESSAGE)
+        if (code == 0 && customMessage == null) {
             finish()
             return
         }
@@ -96,7 +97,7 @@ class ErrorActivity : BaseActivity() {
         binding.apply {
             this.errorTitle.setText(R.string.generic_wrong_tip)
             this.errorText.apply {
-                text = if (isHang) getString(R.string.bl_crash_hang_message) else getString(errorText, code)
+                text = customMessage ?: if (isHang) getString(R.string.bl_crash_hang_message) else getString(errorText, code)
                 textSize = 14f
             }
             this.errorTip.visibility = View.VISIBLE
@@ -443,9 +444,27 @@ class ErrorActivity : BaseActivity() {
         private const val BUNDLE_CODE = "code"
         private const val BUNDLE_THROWABLE = "throwable"
         private const val BUNDLE_SAVE_PATH = "save_path"
+        private const val BUNDLE_MESSAGE = "message"
+
+        /**
+         * O jogo morreu sem passar por nenhuma tela de erro (o Android o encerrou por falta de memória, o driver gráfico
+         * derrubou o processo...). Chamado pelo launcher com o motivo já explicado em [message]; o log do jogo vem junto.
+         */
+        @JvmStatic
+        fun showSilentExit(ctx: Context, message: String) {
+            val intent = Intent(ctx, ErrorActivity::class.java)
+            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            intent.putExtra(BUNDLE_CODE, 0)
+            intent.putExtra(BUNDLE_MESSAGE, message)
+            intent.putExtra(BUNDLE_IS_LAUNCHER_CRASH, false)
+            intent.putExtra(BUNDLE_IS_SIGNAL, false)
+            intent.putExtra(BUNDLE_IS_GAME_CRASH, true)
+            ctx.startActivity(intent)
+        }
 
         @JvmStatic
         fun showLauncherCrash(ctx: Context, savePath: String?, th: Throwable?) {
+            com.matheustgp.brasillauncher.game.GameExitWatch.markEnded()
             val intent = Intent(ctx, ErrorActivity::class.java)
             intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK)
             intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
@@ -476,6 +495,7 @@ class ErrorActivity : BaseActivity() {
          */
         @JvmStatic
         fun showGameHang(ctx: Context) {
+            com.matheustgp.brasillauncher.game.GameExitWatch.markEnded()
             val intent = Intent(ctx, ErrorActivity::class.java)
             intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK)
             intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
@@ -493,6 +513,7 @@ class ErrorActivity : BaseActivity() {
             code: Int,
             isSignal: Boolean
         ) {
+            com.matheustgp.brasillauncher.game.GameExitWatch.markEnded()
             if (isInstallerShutdownAbort(code, isSignal)) {
                 Logging.i("ErrorActivity", "Ignoring SIGABRT while the mod loader installer was shutting down")
                 return

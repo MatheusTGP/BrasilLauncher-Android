@@ -1748,4 +1748,18 @@
     <string name="bl_optifine_sem_build_compativel">Nenhuma build do OptiFine funciona com o Forge %1$s. Para usar OptiFine, escolha o Forge %2$s ou mais novo.</string>
     <string name="bl_instalar_so_forge">Instalar só o Forge</string>
     <string name="bl_forge_optifine_isolada">O OptiFine vai para a pasta mods desta versão (versão isolada).</string>
+    <!-- Jogo fechou sem tela de erro (GameExitWatch) -->
+    <string name="bl_exit_unknown">O jogo fechou de repente, sem mostrar um erro. O log do jogo está abaixo.</string>
+    <string name="bl_exit_low_memory">O Android fechou o jogo porque o celular ficou sem memória. O jogo estava usando %1$d MB de RAM (total do celular: %2$d MB). Feche outros apps antes de jogar ou diminua a RAM nas Configurações.</string>
+    <string name="bl_exit_low_memory_high">O Android fechou o jogo porque o celular ficou sem memória. O jogo estava com %1$d MB de RAM, mais do que este celular aguenta (total: %2$d MB). Diminua para %3$d MB ou menos nas Configurações e feche outros apps antes de jogar.</string>
+    <string name="bl_exit_signaled_hint">Alguns celulares (Xiaomi, Samsung e outros) também fecham jogos em segundo plano ou para economizar bateria: tire a restrição de bateria do BrasilLauncher se isso continuar.</string>
+    <string name="bl_exit_native">O jogo travou dentro do driver gráfico ou de uma biblioteca nativa (renderizador: %1$s). Isso costuma indicar que o renderizador não funciona bem neste celular: troque o renderizador desta instância (por exemplo para GL4ES/Krypton ou MobileGlues) e tente de novo.</string>
+    <string name="bl_exit_anr">O Android fechou o jogo porque ele parou de responder (renderizador: %1$s). Se ficou muito tempo em tela preta ou branca, tente outro renderizador ou menos RAM.</string>
+    <string name="bl_exit_resources">O Android fechou o jogo por usar recursos demais (CPU ou memória) em segundo plano.</string>
+    <string name="bl_exit_details">Versão: %1$s · Renderizador: %2$s · RAM: %3$d MB · Tempo aberto: %4$d min</string>
+    <string name="bl_hang_title">O jogo não está respondendo</string>
+    <string name="bl_hang_message">O jogo está parado nesta tela há mais de %1$d segundos sem avançar (renderizador: %2$s). Ele ainda pode terminar de carregar, ou o renderizador pode não funcionar neste celular. Você pode continuar esperando ou fechar e ver o log.</string>
+    <string name="bl_hang_wait">Continuar esperando</string>
+    <string name="bl_hang_close">Fechar e ver o log</string>
+    <string name="bl_hang_error">O jogo ficou parado sem avançar e foi fechado. Se isso continuar, troque o renderizador desta instância (por exemplo para GL4ES/Krypton ou MobileGlues) ou diminua a RAM. O log do jogo está abaixo.</string>
 </resources>

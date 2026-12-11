@@ -1751,4 +1751,18 @@
     <string name="bl_optifine_sem_build_compativel">No OptiFine build works with Forge %1$s. To use OptiFine, pick Forge %2$s or newer.</string>
     <string name="bl_instalar_so_forge">Install Forge only</string>
     <string name="bl_forge_optifine_isolada">OptiFine goes into this version\'s mods folder (isolated version).</string>
+    <!-- Jogo fechou sem tela de erro (GameExitWatch) -->
+    <string name="bl_exit_unknown">The game closed unexpectedly, without showing an error. The game log is below.</string>
+    <string name="bl_exit_low_memory">Android closed the game because the phone ran out of memory. The game was using %1$d MB of RAM (phone total: %2$d MB). Close other apps before playing, or lower the RAM in Settings.</string>
+    <string name="bl_exit_low_memory_high">Android closed the game because the phone ran out of memory. The game was set to %1$d MB of RAM, which is too much for this phone (total: %2$d MB). Lower it to %3$d MB or less in Settings and close other apps before playing.</string>
+    <string name="bl_exit_signaled_hint">Some phones (Xiaomi, Samsung and others) also close games in the background or to save battery: remove the battery restriction for BrasilLauncher if this keeps happening.</string>
+    <string name="bl_exit_native">The game crashed inside the graphics driver or a native library (renderer: %1$s). This usually means the renderer does not work well on this phone: change the renderer of this instance (for example to GL4ES/Krypton or MobileGlues) and try again.</string>
+    <string name="bl_exit_anr">Android closed the game because it stopped responding (renderer: %1$s). If it was on a black or white screen for a long time, try another renderer or less RAM.</string>
+    <string name="bl_exit_resources">Android closed the game for using too many resources (CPU or memory) in the background.</string>
+    <string name="bl_exit_details">Version: %1$s · Renderer: %2$s · RAM: %3$d MB · Running for: %4$d min</string>
+    <string name="bl_hang_title">The game is not responding</string>
+    <string name="bl_hang_message">The game has been stuck on this screen for more than %1$d seconds without progress (renderer: %2$s). It may still finish loading, or the renderer may not work on this phone. You can keep waiting or close it and see the log.</string>
+    <string name="bl_hang_wait">Keep waiting</string>
+    <string name="bl_hang_close">Close and see the log</string>
+    <string name="bl_hang_error">The game was stuck without progress and was closed. If this keeps happening, change the renderer of this instance (for example to GL4ES/Krypton or MobileGlues) or lower the RAM. The game log is below.</string>
 </resources>

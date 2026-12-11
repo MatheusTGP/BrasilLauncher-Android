@@ -45,6 +45,7 @@ public class GameService extends Service {
         if(intent != null && intent.getBooleanExtra("kill", false)) {
             // Botão "Encerrar" da notificação. Antes só chamava onDestroy(), que aqui não faz nada: o jogo seguia
             // rodando e a notificação ficava. Igual ao PojavLauncher/Amethyst: encerra o processo do jogo.
+            com.matheustgp.brasillauncher.game.GameExitWatch.markEnded();
             stopForeground(true);
             stopSelf();
             Process.killProcess(Process.myPid());
@@ -87,6 +88,7 @@ public class GameService extends Service {
     @Override
     public void onTaskRemoved(Intent rootIntent) {
         //At this point in time  only the game runs and the user poofed the window, time to die
+        com.matheustgp.brasillauncher.game.GameExitWatch.markEnded();
         stopSelf();
         Process.killProcess(Process.myPid());
     }

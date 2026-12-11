@@ -131,6 +131,7 @@ class LaunchGame {
         fun runGame(activity: AppCompatActivity, minecraftVersion: Version, version: JMinecraftVersionList.Version) {
             // (a instância pode ter renderizador próprio e o "Auto" depende da versão do Minecraft)
             Renderers.setCurrentRendererFor(activity, minecraftVersion)
+            com.matheustgp.brasillauncher.game.GameExitWatch.updateRenderer(Renderers.getCurrentRenderer().getRendererName())
 
             var account = AccountsManager.currentAccount
                 ?: throw IllegalStateException(com.matheustgp.brasillauncher.utils.AppStrings.get(R.string.bl_adicione_uma_conta_antes_de_jogar))
@@ -243,7 +244,8 @@ class LaunchGame {
             capeFile: File? = null,
             skinSlim: Boolean? = null
         ) {
-            checkMemory(activity)
+            // A tela do jogo foi fechada enquanto o aviso de memória estava aberto: não abre o Java numa tela que já saiu
+            if (!checkMemory(activity)) return
 
             val runtime = MultiRTUtils.forceReread(javaRuntime)
             val versionInfo = Tools.getVersionInfo(minecraftVersion)
@@ -280,7 +282,8 @@ class LaunchGame {
             JREUtils.launchWithUtils(activity, runtime, minecraftVersion, launchArgs, customArgs)
         }
 
-        private fun checkMemory(activity: AppCompatActivity) {
+        /** Avisa quando a RAM escolhida passa da memória livre. Devolve false se a tela fechou durante o aviso. */
+        private fun checkMemory(activity: AppCompatActivity): Boolean {
             var freeDeviceMemory = Tools.getFreeDeviceMemory(activity)
             val freeAddressSpace =
                 if (Architecture.is32BitsDevice())
@@ -300,11 +303,13 @@ class LaunchGame {
                     .setWarning()
                     .setCenterMessage(false)
                     .setShowCancel(false)
-                if (LifecycleAwareTipDialog.haltOnDialog(activity.lifecycle, builder)) return
                 // If the dialog's lifecycle has ended, return without
                 // actually launching the game, thus giving us the opportunity
                 // to start after the activity is shown again
+                // (antes o return só saía desta função e o jogo abria mesmo assim)
+                if (LifecycleAwareTipDialog.haltOnDialog(activity.lifecycle, builder)) return false
             }
+            return true
         }
     }
 }

@@ -594,6 +594,8 @@ public final class JREUtils {
 
         final int exitCode = VMLauncher.launchJVM(userArgs.toArray(new String[0]));
         Logger.appendToLog("Java Exit code: " + exitCode);
+        // A JVM terminou por conta própria (com ou sem erro, que é mostrado logo abaixo): não é um fechamento sem aviso
+        com.matheustgp.brasillauncher.game.GameExitWatch.markEnded();
         if (exitCode != 0) {
             ErrorActivity.showExitMessage(activity, exitCode, false);
         }

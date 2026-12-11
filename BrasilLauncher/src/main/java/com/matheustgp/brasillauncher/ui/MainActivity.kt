@@ -149,6 +149,8 @@ class MainActivity : BaseActivity() {
         if (ModLoaders.consumeVersionsChanged()) VersionsManager.refresh("ModLoaderInstalled", true)
         // Voltando da permissão de instalar apps: segue com a atualização baixada
         com.matheustgp.brasillauncher.feature.update.LauncherUpdater.onResume(this)
+        // A última partida sumiu sem tela de erro (falta de memória, crash do driver...)? Mostra o motivo
+        com.matheustgp.brasillauncher.game.GameExitWatch.checkLastSession(this)
     }
 
     private companion object {

@@ -29,6 +29,8 @@ import java.util.Locale;
 
 public final class ZHTools {
     public static void killProcess() {
+        // Saída pedida pelo app: no processo do jogo não é um fechamento "sem aviso" (veja GameExitWatch)
+        com.matheustgp.brasillauncher.game.GameExitWatch.markEnded();
         android.os.Process.killProcess(android.os.Process.myPid());
     }
 
