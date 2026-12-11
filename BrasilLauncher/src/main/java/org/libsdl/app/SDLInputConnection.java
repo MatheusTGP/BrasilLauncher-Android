@@ -89,8 +89,14 @@ class SDLInputConnection extends BaseInputConnection
                     - content.toString().codePointCount(0, content.length())) : 0;
             // Sem texto interno para apagar (campo vazio deste lado), ainda assim o jogo recebe o backspace pedido
             int backspaces = removed > 0 ? removed : beforeLength;
-            while (backspaces-- > 0) {
-                nativeGenerateScancodeForUnichar('\b');
+            // Sem o Ctrl de correr do launcher: Ctrl+Backspace apagaria a palavra inteira
+            int released = SDLActivity.releaseLauncherModifiers();
+            try {
+                while (backspaces-- > 0) {
+                    nativeGenerateScancodeForUnichar('\b');
+                }
+            } finally {
+                SDLActivity.restoreLauncherModifiers(released);
             }
             if (content != null) mCommittedText = content.toString();
             return true;
@@ -108,6 +114,17 @@ class SDLInputConnection extends BaseInputConnection
         if (content == null) {
             return;
         }
+        // BrasilLauncher: as teclas simuladas abaixo (backspace e uma tecla por letra) não podem chegar ao jogo junto com o
+        // Ctrl que um controle do launcher deixou apertado (correr): Ctrl+A selecionava tudo e "opa" virava "a".
+        int released = SDLActivity.releaseLauncherModifiers();
+        try {
+            updateTextInternal(content);
+        } finally {
+            SDLActivity.restoreLauncherModifiers(released);
+        }
+    }
+
+    private void updateTextInternal(Editable content) {
 
         String text = content.toString();
         int compareLength = Math.min(text.length(), mCommittedText.length());

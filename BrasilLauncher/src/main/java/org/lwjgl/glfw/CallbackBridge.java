@@ -129,6 +129,14 @@ public class CallbackBridge {
         }
     }
 
+    /** Se o launcher deixou esta tecla (código GLFW) apertada no jogo. */
+    public static boolean isKeyPressed(int keycode) {
+        if (keycode <= 0 || keycode >= sPressedKeys.length) return false;
+        synchronized (sPressedLock) {
+            return sPressedKeys[keycode];
+        }
+    }
+
     private static void trackMouseButton(int button, boolean isDown) {
         if (button < 0 || button > 7) return;
         synchronized (sPressedLock) {
@@ -207,6 +215,7 @@ public class CallbackBridge {
             if (androidKeycode != KeyEvent.KEYCODE_UNKNOWN) {
                 if (isDown) SDLActivity.onNativeKeyDown(androidKeycode);
                 else SDLActivity.onNativeKeyUp(androidKeycode);
+                SDLActivity.trackLauncherKey(androidKeycode, isDown);
             }
             // O jogo só insere caracteres em SDL_EVENT_TEXT_INPUT: só o KEYDOWN não digita nada
             if (isDown && isTextEventChar(keychar, modifiers)) sdlCommitText(String.valueOf(keychar));

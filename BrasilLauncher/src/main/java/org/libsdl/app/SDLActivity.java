@@ -920,6 +920,55 @@ public class SDLActivity extends Activity implements View.OnSystemUiVisibilityCh
         return mDispatchingKeyEvent;
     }
 
+    /*
+     * BrasilLauncher: Ctrl/Alt/Meta que os controles do launcher deixaram apertados no SDL (botão de correr em modo
+     * alternar, trava de correr do joystick, botão Ctrl...). O teclado virtual digita no SDL mandando, além do texto, a
+     * tecla de cada letra e o backspace. Com o Ctrl de correr ainda apertado o jogo via Ctrl+A (seleciona tudo, e o "a"
+     * substituía a frase: "opa" virava "a"), Ctrl+Backspace (apaga a palavra inteira), Ctrl+V/X etc.
+     */
+    private static final int[] LAUNCHER_MODIFIER_KEYCODES = {
+            KeyEvent.KEYCODE_CTRL_LEFT, KeyEvent.KEYCODE_CTRL_RIGHT,
+            KeyEvent.KEYCODE_ALT_LEFT, KeyEvent.KEYCODE_ALT_RIGHT,
+            KeyEvent.KEYCODE_META_LEFT, KeyEvent.KEYCODE_META_RIGHT
+    };
+    private static int sLauncherHeldModifiers = 0; // bit i = LAUNCHER_MODIFIER_KEYCODES[i] apertado
+
+    private static int launcherModifierBit(int androidKeycode) {
+        for (int i = 0; i < LAUNCHER_MODIFIER_KEYCODES.length; i++) {
+            if (LAUNCHER_MODIFIER_KEYCODES[i] == androidKeycode) return 1 << i;
+        }
+        return 0;
+    }
+
+    /** Chamado quando um controle do launcher aperta/solta uma tecla no SDL. */
+    public static synchronized void trackLauncherKey(int androidKeycode, boolean isDown) {
+        int bit = launcherModifierBit(androidKeycode);
+        if (bit == 0) return;
+        if (isDown) sLauncherHeldModifiers |= bit;
+        else sLauncherHeldModifiers &= ~bit;
+    }
+
+    /**
+     * Solta no SDL os modificadores que o launcher deixou apertados, antes das teclas simuladas do teclado virtual.
+     * @return o que foi solto, para {@link #restoreLauncherModifiers(int)} apertar de novo depois
+     */
+    static synchronized int releaseLauncherModifiers() {
+        int held = sLauncherHeldModifiers;
+        if (held == 0) return 0;
+        for (int i = 0; i < LAUNCHER_MODIFIER_KEYCODES.length; i++) {
+            if ((held & (1 << i)) != 0) onNativeKeyUp(LAUNCHER_MODIFIER_KEYCODES[i]);
+        }
+        return held;
+    }
+
+    /** Aperta de novo o que {@link #releaseLauncherModifiers()} soltou, se o controle ainda estiver segurando. */
+    static synchronized void restoreLauncherModifiers(int released) {
+        int toPress = released & sLauncherHeldModifiers;
+        for (int i = 0; i < LAUNCHER_MODIFIER_KEYCODES.length; i++) {
+            if ((toPress & (1 << i)) != 0) onNativeKeyDown(LAUNCHER_MODIFIER_KEYCODES[i]);
+        }
+    }
+
     /* Transition to next state */
     public static void handleNativeState() {
 
