@@ -4,12 +4,10 @@ import com.matheustgp.brasillauncher.utils.AppStrings
 import android.content.Context
 import android.widget.Toast
 import com.kdt.ProgressLayout
-import com.matheustgp.brasillauncher.game.PathUtils
 import com.matheustgp.brasillauncher.R
 import com.matheustgp.brasillauncher.event.AccountUpdateEvent
 import com.matheustgp.brasillauncher.feature.accounts.AccountUtils
 import com.matheustgp.brasillauncher.feature.accounts.AccountsManager
-import com.matheustgp.brasillauncher.utils.Logging
 import com.matheustgp.brasillauncher.feature.version.Version
 import com.matheustgp.brasillauncher.task.TaskExecutors
 import com.matheustgp.brasillauncher.ui.dialog.TipDialog
@@ -25,7 +23,7 @@ import org.greenrobot.eventbus.EventBus
  * GameLauncher - pré-lançamento do jogo (a execução da JVM fica em [com.matheustgp.brasillauncher.launch.LaunchGame]).
  *
  * - [preLaunch]: login da conta, download dos arquivos do Minecraft e avisos de rede;
- * - [validateEnvironment]: confere se as bibliotecas e agentes necessários existem antes de abrir o jogo.
+ * - A conferência dos arquivos do launcher antes de abrir o jogo fica em [GameEnvironment].
  */
 class GameLauncher private constructor() {
 
@@ -136,16 +134,5 @@ class GameLauncher private constructor() {
                 callback.onError(errorMessage ?: AppStrings.get(R.string.bl_erro_desconhecido_no_login))
             }
         )
-    }
-
-    /**
-     * Valida paths críticos antes do launch.
-     */
-    fun validateEnvironment(): Boolean {
-        if (!PathUtils.validateCriticalPaths()) {
-            Logging.e("GameLauncher", "Critical paths missing: ${PathUtils.getMissingPaths().joinToString(", ")}")
-            return false
-        }
-        return true
     }
 }

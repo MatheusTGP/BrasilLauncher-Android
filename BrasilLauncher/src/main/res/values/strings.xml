@@ -545,6 +545,12 @@
     <string name="bl_equilibrado">Balanced</string>
     <string name="bl_equilibrio_distancia_media_nuvens_rapidas_e">Balance: medium distance, fast clouds and soft lighting.</string>
     <string name="bl_erro_ambiente_de_jogo_nao_configurado">Error: the game environment is not configured correctly.</string>
+    <string name="bl_ambiente_reparado">Some launcher files were missing and have been restored.</string>
+    <string name="bl_ambiente_faltando">These launcher files are missing and could not be restored:</string>
+    <string name="bl_ambiente_sem_espaco_ou_permissao">Check that there is free storage space, then tap \"Reinstall components\". If it keeps happening, clear the app data or reinstall BrasilLauncher.</string>
+    <string name="bl_ambiente_reinstale_o_app">The app installation is damaged. Reinstall BrasilLauncher (same version or newer).</string>
+    <string name="bl_ambiente_reinstalar_componentes">Reinstall components</string>
+    <string name="bl_ambiente_bibliotecas_do_app">App native libraries (APK)</string>
     <string name="bl_erro_ao_buscar">Error while searching.</string>
     <string name="bl_erro_ao_buscar_a_skin">Error %1$s while fetching the skin.</string>
     <string name="bl_erro_ao_buscar_arquivos">Error while searching for files.</string>

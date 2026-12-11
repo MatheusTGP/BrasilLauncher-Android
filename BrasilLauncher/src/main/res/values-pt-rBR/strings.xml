@@ -540,6 +540,12 @@
     <string name="bl_equilibrado">Equilibrado</string>
     <string name="bl_equilibrio_distancia_media_nuvens_rapidas_e">Equilíbrio: distância média, nuvens rápidas e iluminação suave.</string>
     <string name="bl_erro_ambiente_de_jogo_nao_configurado">Erro: ambiente de jogo não configurado corretamente.</string>
+    <string name="bl_ambiente_reparado">Alguns arquivos do launcher tinham sumido e foram restaurados.</string>
+    <string name="bl_ambiente_faltando">Estes arquivos do launcher estão faltando e não puderam ser restaurados:</string>
+    <string name="bl_ambiente_sem_espaco_ou_permissao">Confira se há espaço livre no armazenamento e toque em \"Reinstalar componentes\". Se continuar, limpe os dados do app ou reinstale o BrasilLauncher.</string>
+    <string name="bl_ambiente_reinstale_o_app">A instalação do app está danificada. Reinstale o BrasilLauncher (mesma versão ou mais nova).</string>
+    <string name="bl_ambiente_reinstalar_componentes">Reinstalar componentes</string>
+    <string name="bl_ambiente_bibliotecas_do_app">Bibliotecas nativas do app (APK)</string>
     <string name="bl_erro_ao_buscar">Erro ao buscar.</string>
     <string name="bl_erro_ao_buscar_a_skin">Erro %1$s ao buscar a skin.</string>
     <string name="bl_erro_ao_buscar_arquivos">Erro ao buscar arquivos.</string>

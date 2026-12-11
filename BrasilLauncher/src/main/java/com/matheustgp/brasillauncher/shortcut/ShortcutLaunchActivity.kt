@@ -153,13 +153,13 @@ class ShortcutLaunchActivity : BaseActivity() {
 
         val launcher = GameLauncher.getInstance()
         Renderers.setCurrentRenderer(this, AllSettings.renderer.getValue())
-        if (!launcher.validateEnvironment()) {
-            toast(AppStrings.get(R.string.bl_erro_ambiente_de_jogo_nao_configurado))
-            finish()
-            return
-        }
-
         launching = true
+        statusText.text = AppStrings.get(R.string.bl_verificando_arquivos_do_jogo)
+        // Confere os arquivos do launcher que o jogo usa e extrai de novo os que sumiram; se não der, mostra o que fazer
+        com.matheustgp.brasillauncher.game.GameEnvironment.ensureReady(this, onGaveUp = { finish() }) { startLaunch(launcher, name, version) }
+    }
+
+    private fun startLaunch(launcher: GameLauncher, name: String, version: Version) {
         statusText.text = AppStrings.get(R.string.bl_verificando_arquivos_do_jogo)
         QuickPlay.clear()
         // Mantém a escolha do launcher coerente com o que está sendo jogado

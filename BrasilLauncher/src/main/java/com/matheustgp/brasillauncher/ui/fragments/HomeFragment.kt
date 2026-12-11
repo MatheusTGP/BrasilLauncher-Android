@@ -417,11 +417,13 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
 
         // Renderizador escolhido na tela Renderizador; sem escolha válida, cai no primeiro compatível (Krypton).
         Renderers.setCurrentRenderer(requireContext(), AllSettings.renderer.getValue())
-        if (!gameLauncher.validateEnvironment()) {
-            showToast(AppStrings.get(R.string.bl_erro_ambiente_de_jogo_nao_configurado))
-            return
+        // Confere os arquivos do launcher que o jogo usa e extrai de novo os que sumiram; se não der, mostra o que fazer
+        com.matheustgp.brasillauncher.game.GameEnvironment.ensureReady(requireActivity()) {
+            if (isAdded && _binding != null) startLaunch(version)
         }
+    }
 
+    private fun startLaunch(version: Version) {
         requireContext().getSharedPreferences("br_home", android.content.Context.MODE_PRIVATE).edit()
             .putLong("last_play_at", System.currentTimeMillis()).putString("last_play_version", version.getVersionName()).apply()
         gameLauncher.preLaunch(
