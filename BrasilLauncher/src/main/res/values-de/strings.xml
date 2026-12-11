@@ -915,6 +915,7 @@
     <string name="bl_predefinicoes">Voreinstellungen</string>
     <string name="bl_preencha_o_nome_e_o_endereco">Gib den Namen und die Adresse ein.</string>
     <string name="bl_preferir_driver_do_sistema">Systemtreiber bevorzugen</string>
+    <string name="bl_driver_do_sistema">Systemtreiber</string>
     <string name="bl_preparando">Wird vorbereitet …</string>
     <string name="bl_preparando_o_ambiente">Umgebung wird vorbereitet …</string>
     <string name="bl_preparando_o_brasillauncher">BrasilLauncher wird vorbereitet</string>

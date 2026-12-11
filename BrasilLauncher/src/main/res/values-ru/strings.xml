@@ -915,6 +915,7 @@
     <string name="bl_predefinicoes">Пресеты</string>
     <string name="bl_preencha_o_nome_e_o_endereco">Заполните название и адрес.</string>
     <string name="bl_preferir_driver_do_sistema">Предпочитать системный драйвер</string>
+    <string name="bl_driver_do_sistema">Системный драйвер</string>
     <string name="bl_preparando">Подготовка…</string>
     <string name="bl_preparando_o_ambiente">Подготовка среды…</string>
     <string name="bl_preparando_o_brasillauncher">Подготовка BrasilLauncher</string>

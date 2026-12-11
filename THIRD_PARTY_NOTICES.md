@@ -53,6 +53,7 @@ the third-party projects listed below. Each entry shows its license and where to
 | NG-GL4ES (Krypton Wrapper) | MIT | <https://github.com/BZLZHH/NG-GL4ES> |
 | GL4ES | MIT | <https://github.com/ptitSeb/gl4es> |
 | Mesa 3D (OSMesa, Zink, Kopper, Turnip), virglrenderer, libepoxy. Zink 25.0.7 e Turnip 26.3.1 compilados do código oficial: veja `BrasilLauncher/tools/mesa` | MIT | <https://docs.mesa3d.org/license.html> |
+| PanVK para Mali (`libvulkan_panfrost.so`, Mesa 26.3.0-devel, release panvk-kbase-v26.3.1, sha256 `62c2b3f9...3c5348`). Usa os cabeçalhos UAPI do mali_kbase (GPL-2.0 WITH Linux-syscall-note) | MIT (Mesa) | <https://github.com/zenithblue-oss/panvk-kbase-android> |
 | ANGLE | BSD-3-Clause | <https://github.com/google/angle> |
 | SPIRV-Cross, glslang, shaderc | Apache-2.0 / BSD-3-Clause | <https://github.com/KhronosGroup/SPIRV-Cross> |
 | GLFW | zlib | <https://github.com/glfw/glfw> |

@@ -915,6 +915,7 @@
     <string name="bl_predefinicoes">Préréglages</string>
     <string name="bl_preencha_o_nome_e_o_endereco">Renseignez le nom et l\\x27adresse.</string>
     <string name="bl_preferir_driver_do_sistema">Préférer le pilote du système</string>
+    <string name="bl_driver_do_sistema">Pilote du système</string>
     <string name="bl_preparando">Préparation…</string>
     <string name="bl_preparando_o_ambiente">Préparation de l\\x27environnement…</string>
     <string name="bl_preparando_o_brasillauncher">Préparation de BrasilLauncher</string>

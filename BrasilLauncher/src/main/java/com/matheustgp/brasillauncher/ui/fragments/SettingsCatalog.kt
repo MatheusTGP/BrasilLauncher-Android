@@ -381,7 +381,7 @@ object SettingsCatalog {
                     add(
                         SettingItem.Choice(
                             "Driver Vulkan", AppStrings.get(R.string.bl_driver_usado_pelo_renderizador_vulkan_zink),
-                            AllSettings.driver, drivers, drivers
+                            AllSettings.driver, drivers.map { DriverPluginManager.displayName(it) }, drivers
                         )
                     )
                 }

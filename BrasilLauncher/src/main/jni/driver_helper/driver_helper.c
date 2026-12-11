@@ -13,7 +13,13 @@
 //#define ADRENO_POSSIBLE
 #ifdef ADRENO_POSSIBLE
 
-bool checkAdrenoGraphics() {
+/*
+ * Confere a GPU pelo GL_RENDERER antes de carregar um driver Vulkan próprio:
+ *  - "adreno": Turnip (vendor Qualcomm, renderer "Adreno ...");
+ *  - "mali": PanVK kbase (renderer "Mali-G..." ou "Immortalis-G..."; Bifrost, Valhall e 5ª geração).
+ *    Midgard (Mali-T) e Utgard (Mali-4xx) não têm PanVK e caem no driver do sistema.
+ */
+static bool checkGpuGraphics(bool want_mali) {
     EGLDisplay eglDisplay = eglGetDisplay(EGL_DEFAULT_DISPLAY);
     if (eglDisplay == EGL_NO_DISPLAY || eglInitialize(eglDisplay, NULL, NULL) != EGL_TRUE) 
         return false;
@@ -49,17 +55,35 @@ bool checkAdrenoGraphics() {
     const char* vendor = (const char*)glGetString(GL_VENDOR);
     const char* renderer = (const char*)glGetString(GL_RENDERER);
 
-    bool is_adreno = (vendor && renderer && strcmp(vendor, "Qualcomm") == 0 && strstr(renderer, "Adreno") != NULL);
+    bool matches;
+    if (want_mali)
+        matches = renderer != NULL && (strstr(renderer, "Mali-G") != NULL || strstr(renderer, "Immortalis-G") != NULL);
+    else
+        matches = (vendor && renderer && strcmp(vendor, "Qualcomm") == 0 && strstr(renderer, "Adreno") != NULL);
 
     eglMakeCurrent(eglDisplay, EGL_NO_SURFACE, EGL_NO_SURFACE, EGL_NO_CONTEXT);
     eglDestroyContext(eglDisplay, context);
     eglTerminate(eglDisplay);
 
-    return is_adreno;
+    return matches;
 }
 
+/*
+ * Carrega o driver Vulkan do launcher (Turnip em Adreno, PanVK em Mali) no lugar do driver do sistema.
+ * DRIVER_VK_LIB: nome do .so do driver na pasta DRIVER_PATH (sem ela: "libvulkan_freedreno.so", o Turnip);
+ * vazio = usar o driver do sistema. DRIVER_GPU: "mali" para o PanVK, qualquer outro valor = Adreno.
+ * O liblinkerhook é o mesmo para os dois: ele devolve o handle do driver para qualquer "vulkan.*.so" do HAL.
+ */
 void* loadTurnipVulkan() {
-    if (!checkAdrenoGraphics())
+    const char* driver_lib = getenv("DRIVER_VK_LIB");
+    if (driver_lib == NULL)
+        driver_lib = "libvulkan_freedreno.so";
+    if (driver_lib[0] == '\0')
+        return NULL;
+
+    const char* driver_gpu = getenv("DRIVER_GPU");
+    bool want_mali = driver_gpu != NULL && strcmp(driver_gpu, "mali") == 0;
+    if (!checkGpuGraphics(want_mali))
         return NULL;
 
     const char* native_dir = getenv("DRIVER_PATH");
@@ -75,7 +99,7 @@ void* loadTurnipVulkan() {
     if (!linkerhook)
         return NULL;
 
-    void* turnip_driver_handle = linker_ns_dlopen("libvulkan_freedreno.so", RTLD_LOCAL | RTLD_NOW);
+    void* turnip_driver_handle = linker_ns_dlopen(driver_lib, RTLD_LOCAL | RTLD_NOW);
     if (!turnip_driver_handle) {
         dlclose(linkerhook);
         return NULL;

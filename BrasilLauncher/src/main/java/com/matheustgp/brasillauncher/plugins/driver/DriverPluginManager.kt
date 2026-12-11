@@ -2,12 +2,14 @@ package com.matheustgp.brasillauncher.plugins.driver
 
 import android.content.Context
 import android.content.pm.ApplicationInfo
+import com.matheustgp.brasillauncher.R
 import com.matheustgp.brasillauncher.setting.AllSettings
+import com.matheustgp.brasillauncher.utils.AppStrings
 import com.matheustgp.brasillauncher.utils.Logging
 import java.io.File
 
 /** Plugin de driver do FCL: [DriverPlugin.kt](https://github.com/FCL-Team/FoldCraftLauncher/blob/main/FCLauncher/src/main/java/com/tungsten/fclauncher/plugins/DriverPlugin.kt) */
-// Esse é aquele Drive Turnip para Vulkan... só tem ele praticamente
+// Drivers Vulkan do launcher: Turnip (Adreno), PanVK (Mali) e os de plugin
 object DriverPluginManager {
     private val driverList: MutableList<Driver> = mutableListOf()
 
@@ -15,13 +17,23 @@ object DriverPluginManager {
     fun getDriverNameList(): List<String> = driverList.map { it.driver }
 
     /**
-     * Drivers para mostrar na escolha (Configurações e instância). O Turnip só funciona em GPU Adreno (o código nativo
-     * nem o carrega em outra GPU), então num Mali/PowerVR ele não aparece: antes aparecia e parecia que estava em uso.
-     * Drivers de plugin aparecem sempre.
+     * Drivers para mostrar na escolha (Configurações e instância). O Turnip só funciona em GPU Adreno e o PanVK só em
+     * Mali suportada (o código nativo nem os carrega em outra GPU), então cada um só aparece na sua GPU: antes o
+     * Turnip aparecia num Mali e parecia que estava em uso. Num Mali com PanVK aparece também "Driver do sistema",
+     * para dar para voltar ao driver de fábrica. Drivers de plugin aparecem sempre.
      */
     @JvmStatic
-    fun getSelectableDriverNameList(): List<String> =
-        driverList.filter { isAdrenoDevice() || !it.driver.startsWith("Turnip") }.map { it.driver }
+    fun getSelectableDriverNameList(): List<String> {
+        val adreno = isAdrenoDevice()
+        val mali = !adreno && driverList.any { it.driver == PANVK } && MaliGpu.isPanVKSupported
+        return driverList.filter {
+            when {
+                it.driver.startsWith("Turnip") -> adreno
+                it.driver == PANVK || it.driver == SYSTEM_DRIVER -> mali
+                else -> true
+            }
+        }.map { it.driver }
+    }
 
     /** Aparelho com Snapdragon (GPU Adreno). */
     @JvmStatic
@@ -43,6 +55,26 @@ object DriverPluginManager {
 
     @JvmStatic
     fun getDriver(): Driver = currentDriver
+
+    /** PanVK (Mesa 26.3, panvk-kbase-android 26.3.1): driver Vulkan para GPU Mali, fala direto com /dev/mali0. */
+    const val PANVK = "PanVK (Mali)"
+    private const val PANVK_LIB = "libvulkan_panfrost.so"
+
+    /** Driver Vulkan de fábrica do aparelho (o launcher não carrega nenhum driver próprio). Nome na tela: [displayName]. */
+    const val SYSTEM_DRIVER = "System"
+
+    /** Nome para mostrar na tela (o "System" é traduzido). */
+    @JvmStatic
+    fun displayName(driverName: String): String =
+        if (driverName == SYSTEM_DRIVER) AppStrings.get(R.string.bl_driver_do_sistema) else driverName
+
+    /** Nome do .so que o código nativo deve abrir na pasta do driver atual ("" = driver do sistema). */
+    @JvmStatic
+    fun currentVkLib(): String = currentDriver.vkLib
+
+    /** GPU que o driver atual exige: "adreno" ou "mali". */
+    @JvmStatic
+    fun currentGpu(): String = currentDriver.gpu
 
     /** Nome do Turnip do Mesa 26.3 na lista de drivers. */
     const val TURNIP_MODERN = "Turnip (Mesa 26.3)"
@@ -82,6 +114,15 @@ object DriverPluginManager {
         // sempre "libvulkan_freedreno.so" da pasta do driver, então este fica numa pasta própria (veja [preparedPath])
         if (File(context.applicationInfo.nativeLibraryDir, TURNIP_MODERN_LIB).isFile) {
             driverList.add(Driver(TURNIP_MODERN, File(context.filesDir, "drivers/turnip-26.3").absolutePath))
+        }
+        // PanVK para Mali: fica na própria pasta de bibliotecas do app, junto do liblinkerhook (só arm64)
+        if (File(context.applicationInfo.nativeLibraryDir, PANVK_LIB).isFile) {
+            driverList.add(Driver(PANVK, context.applicationInfo.nativeLibraryDir, PANVK_LIB, "mali"))
+            driverList.add(Driver(SYSTEM_DRIVER, context.applicationInfo.nativeLibraryDir, ""))
+            // Fora do Adreno o Turnip (o padrão salvo) nunca é carregado: mostrar o que de fato roda, o do sistema
+            if (!isAdrenoDevice() && AllSettings.driver.getValue().startsWith("Turnip")) {
+                AllSettings.driver.put(SYSTEM_DRIVER).save()
+            }
         }
         setDriverByName(AllSettings.driver.getValue())
     }

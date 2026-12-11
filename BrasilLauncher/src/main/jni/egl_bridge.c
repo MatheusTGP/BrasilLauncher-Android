@@ -106,7 +106,7 @@ void load_vulkan() {
         void* result = loadTurnipVulkan();
         if (result != NULL)
         {
-            printf("AdrenoSupp: Loaded Turnip, loader address: %p\n", result);
+            printf("AdrenoSupp: Loaded %s, loader address: %p\n", getenv("DRIVER_VK_LIB") ? getenv("DRIVER_VK_LIB") : "Turnip", result);
             set_vulkan_ptr(result);
             return;
         }

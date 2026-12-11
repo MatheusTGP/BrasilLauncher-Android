@@ -915,6 +915,7 @@
     <string name="bl_predefinicoes">預設</string>
     <string name="bl_preencha_o_nome_e_o_endereco">請填寫名稱和位址。</string>
     <string name="bl_preferir_driver_do_sistema">優先使用系統驅動程式</string>
+    <string name="bl_driver_do_sistema">系統驅動程式</string>
     <string name="bl_preparando">正在準備…</string>
     <string name="bl_preparando_o_ambiente">正在準備環境…</string>
     <string name="bl_preparando_o_brasillauncher">正在準備 BrasilLauncher</string>

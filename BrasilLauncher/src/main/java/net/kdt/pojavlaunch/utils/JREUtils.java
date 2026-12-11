@@ -211,6 +211,9 @@ public final class JREUtils {
     private static void setJavaEnv(Map<String, String> envMap, String jreHome) {
         envMap.put("POJAV_NATIVEDIR", DIR_NATIVE_LIB);
         envMap.put("DRIVER_PATH", DriverPluginManager.preparedPath(DIR_NATIVE_LIB));
+        // Qual .so abrir nessa pasta (Turnip ou PanVK; vazio = driver do sistema) e em qual GPU ele roda
+        envMap.put("DRIVER_VK_LIB", DriverPluginManager.currentVkLib());
+        envMap.put("DRIVER_GPU", DriverPluginManager.currentGpu());
         envMap.put("JAVA_HOME", jreHome);
         envMap.put("HOME", PathManager.DIR_GAME_HOME);
         envMap.put("TMPDIR", PathManager.DIR_CACHE.getAbsolutePath());
