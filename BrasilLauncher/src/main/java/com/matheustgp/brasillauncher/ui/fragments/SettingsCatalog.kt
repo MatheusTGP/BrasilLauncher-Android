@@ -361,7 +361,7 @@ object SettingsCatalog {
     )
 
     private fun graphics(hasVulkan: Boolean, hasNotch: Boolean): SettingCategory {
-        val drivers = if (hasVulkan) runCatching { DriverPluginManager.getDriverNameList() }.getOrDefault(emptyList()) else emptyList()
+        val drivers = if (hasVulkan) runCatching { DriverPluginManager.getSelectableDriverNameList() }.getOrDefault(emptyList()) else emptyList()
         return SettingCategory(
             "graphics", AppStrings.get(R.string.bl_graficos), AppStrings.get(R.string.bl_renderizador_e_desempenho), R.drawable.ic_setting_video,
             buildList {

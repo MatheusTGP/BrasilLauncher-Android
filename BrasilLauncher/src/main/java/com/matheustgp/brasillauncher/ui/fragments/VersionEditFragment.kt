@@ -744,7 +744,9 @@ class VersionEditFragment : Fragment(R.layout.fragment_version_edit) {
             config.setRenderer(if (index == rendererNames.size - 1) "" else ids[index])
         }
 
-        val drivers = DriverPluginManager.getDriverNameList().toList()
+        val drivers = DriverPluginManager.getSelectableDriverNameList().toList()
+        // GPU que não é Adreno: o Turnip não roda nela, então não há driver para escolher
+        if (drivers.isEmpty()) return
         val driverNames = drivers + AppStrings.get(R.string.bl_padrao_do_launcher)
         val driverIndex = drivers.indexOf(config.getDriver()).takeIf { it >= 0 } ?: (driverNames.size - 1)
         choiceRow(parent, AppStrings.get(R.string.bl_driver), AppStrings.get(R.string.bl_driver_grafico_para_esta_instalacao), driverNames[driverIndex], driverNames) { index ->

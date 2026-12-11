@@ -14,6 +14,26 @@ object DriverPluginManager {
     @JvmStatic
     fun getDriverNameList(): List<String> = driverList.map { it.driver }
 
+    /**
+     * Drivers para mostrar na escolha (Configurações e instância). O Turnip só funciona em GPU Adreno (o código nativo
+     * nem o carrega em outra GPU), então num Mali/PowerVR ele não aparece: antes aparecia e parecia que estava em uso.
+     * Drivers de plugin aparecem sempre.
+     */
+    @JvmStatic
+    fun getSelectableDriverNameList(): List<String> =
+        driverList.filter { isAdrenoDevice() || !it.driver.startsWith("Turnip") }.map { it.driver }
+
+    /** Aparelho com Snapdragon (GPU Adreno). */
+    @JvmStatic
+    fun isAdrenoDevice(): Boolean {
+        if (android.os.Build.HARDWARE.equals("qcom", ignoreCase = true)) return true
+        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.S) {
+            val soc = android.os.Build.SOC_MANUFACTURER
+            if (soc.equals("QTI", ignoreCase = true) || soc.contains("Qualcomm", ignoreCase = true)) return true
+        }
+        return android.os.Build.BOARD.startsWith("msm", ignoreCase = true) || android.os.Build.BOARD.startsWith("sdm", ignoreCase = true)
+    }
+
     private lateinit var currentDriver: Driver
 
     @JvmStatic
