@@ -20,6 +20,8 @@ import com.matheustgp.brasillauncher.feature.unpack.UnpackJreTask
 import com.matheustgp.brasillauncher.feature.unpack.UnpackSingleFilesTask
 import com.matheustgp.brasillauncher.setting.AllSettings
 import com.matheustgp.brasillauncher.task.Task
+import com.matheustgp.brasillauncher.task.TaskExecutors
+import com.matheustgp.brasillauncher.utils.Logging
 import com.matheustgp.brasillauncher.ui.dialog.TipDialog
 import com.matheustgp.brasillauncher.utils.StoragePermissionsUtils
 import net.kdt.pojavlaunch.MissingStorageActivity
@@ -31,6 +33,8 @@ class SplashActivity : BaseActivity() {
     private lateinit var binding: ActivitySplashBinding
     private lateinit var installableAdapter: InstallableAdapter
     private val items: MutableList<InstallableItem> = ArrayList()
+    /** Zera quando a extração dos nativos do LWJGL (em segundo plano) termina, com ou sem erro. */
+    private val nativesReady = java.util.concurrent.CountDownLatch(1)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -134,10 +138,22 @@ class SplashActivity : BaseActivity() {
             }
         }
 
-        // Descompacta os nativos do LWJGL apenas uma vez.
+        // Descompacta os nativos do LWJGL apenas uma vez. Em segundo plano: na thread da tela, a cópia da primeira
+        // abertura (ou depois de uma atualização) deixava a tela preta até o "não está respondendo" em celular lento, e
+        // um erro de disco (memória cheia) derrubava o launcher em toda abertura, sem nunca chegar à tela principal.
         val lwjgl3Task = UnpackComponentsTask(this, Components.LWJGL3_3_3)
         if (!lwjgl3Task.isCheckFailed()) {
-            lwjgl3Task.unpackLwjglNatives()
+            TaskExecutors.getDefault().execute {
+                try {
+                    lwjgl3Task.unpackLwjglNatives()
+                } catch (e: Throwable) {
+                    Logging.e("SplashActivity", "LWJGL natives extraction failed", e)
+                } finally {
+                    nativesReady.countDown()
+                }
+            }
+        } else {
+            nativesReady.countDown()
         }
 
         // Inicializa as tarefas do Java.
@@ -187,6 +203,15 @@ class SplashActivity : BaseActivity() {
         Build.VERSION.SDK_INT <= Build.VERSION_CODES.P && !StoragePermissionsUtils.hasStoragePermissions(this)
 
     private fun navigateToMain() {
+        // O jogo precisa dos nativos do LWJGL: só segue quando a extração (em segundo plano) terminou
+        if (nativesReady.count > 0L) {
+            // Thread própria: esperar dentro do pool poderia ocupar a vaga que a extração precisa
+            Thread({
+                nativesReady.await()
+                TaskExecutors.runInUIThread { if (!isFinishing && !isDestroyed) navigateToMain() }
+            }, "WaitLwjglNatives").start()
+            return
+        }
         startActivity(Intent(this, MainActivity::class.java))
         finish()
     }
