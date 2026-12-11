@@ -34,6 +34,8 @@ object MCOptions {
                         versionGetter.getVersion().getGameDir().absolutePath,
                         false
                     )
+                    // Celular fraco: o padrão (4 chunks, gráficos detalhados, iluminação suave no máximo) derrubava o FPS
+                    if (isLowEndDevice(context)) applyLightDefaults(this)
                 } catch (e: Exception) {
                     Logging.e("MCOptions", "Failed to copy the default options.txt file.", e)
                 }
@@ -41,6 +43,48 @@ object MCOptions {
         }
 
         load()
+    }
+
+    /**
+     * Valores leves (os da 1.0.0) para o options.txt recém-copiado em aparelho fraco. Na 1.0.1 o padrão passou a
+     * 4 chunks, gráficos detalhados e iluminação suave no máximo: ótimo nos celulares fortes, mas em aparelhos de
+     * entrada (Moto G04s, Redmi 12...) o FPS caía de 60-90 para 5-20. Só vale para instância nova; quem já tem
+     * options.txt não é mexido.
+     */
+    private fun applyLightDefaults(file: File) {
+        runCatching {
+            val light = mapOf(
+                "renderDistance" to "2",
+                "fancyGraphics" to "false",
+                "graphicsMode" to "0",
+                "ao" to "0"
+            )
+            val lines = file.readLines().map { line ->
+                val key = line.substringBefore(':', "")
+                light[key]?.let { "$key:$it" } ?: line
+            }
+            file.writeText(lines.joinToString("\n", postfix = "\n"))
+            Logging.i("MCOptions", "Low-end device: light default options applied")
+        }.onFailure { Logging.w("MCOptions", "Could not apply light default options", it) }
+    }
+
+    /**
+     * Aparelho de entrada: até ~4 GB de RAM, sistema "low RAM" (Android Go) ou nenhum núcleo acima de 2,2 GHz
+     * (Helio G85/G88, Unisoc T606, Snapdragon 680 e parecidos).
+     */
+    fun isLowEndDevice(context: Context): Boolean {
+        val am = context.getSystemService(Context.ACTIVITY_SERVICE) as? android.app.ActivityManager ?: return false
+        if (am.isLowRamDevice) return true
+        val memInfo = android.app.ActivityManager.MemoryInfo().also { am.getMemoryInfo(it) }
+        // 4 GB anunciados aparecem como 3,5 a 3,8 GB; 6 GB como ~5,5
+        if (memInfo.totalMem in 1 until 5L * 1024 * 1024 * 1024) return true
+        // Todos os núcleos possíveis: um núcleo grande desligado na hora (hotplug) também conta
+        val maxKhz = (0 until 16).maxOfOrNull { cpu ->
+            runCatching {
+                File("/sys/devices/system/cpu/cpu$cpu/cpufreq/cpuinfo_max_freq").readText().trim().toLong()
+            }.getOrDefault(0L)
+        } ?: 0L
+        return maxKhz in 1 until 2_200_000L
     }
 
     private fun load() {
