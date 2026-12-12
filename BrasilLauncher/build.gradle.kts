@@ -153,8 +153,11 @@ android {
                         val task = tasks.named("merge${variantName}Assets").get() as MergeSourceSetFolders
                         // Ensure LWJGL modules are built before merging assets
                         task.dependsOn(":jre_lwjgl3glfw:jar")
+                        // A arquitetura decide quais Javas ficam: sem declarar como entrada, trocar de -Darch sem limpar o build
+                        // reaproveitava a pasta anterior e o APK saía com o Java da outra arquitetura
+                        val arch: String = System.getProperty("arch", "all")
+                        task.inputs.property("arch", arch)
                         task.doLast {
-                            val arch = System.getProperty("arch", "all")
                             val assetsDir = task.outputDir.get().asFile
                             val jreList = listOf("jre-8", "jre-17", "jre-21", "jre-25")
                             println("arch:$arch")
