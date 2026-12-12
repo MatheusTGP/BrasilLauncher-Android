@@ -813,6 +813,8 @@ class VersionEditFragment : Fragment(R.layout.fragment_version_edit) {
         val activity = requireActivity()
         Thread {
             val deleted = runCatching { FileUtils.deleteDirectory(folder) }.isSuccess
+            // A lista só é trocada no fim do refresh: sem isto a versão excluída ainda aparecia ao voltar para Instâncias
+            if (deleted) VersionsManager.forgetVersion(name)
             VersionsManager.refresh("VersionEditFragment:delete")
             activity.runOnUiThread {
                 Toast.makeText(

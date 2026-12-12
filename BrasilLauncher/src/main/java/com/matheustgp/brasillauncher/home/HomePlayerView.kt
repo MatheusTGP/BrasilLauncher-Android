@@ -102,10 +102,15 @@ class HomePlayerView(context: Context) : FrameLayout(context) {
 
         val faceView = face
         if (faceView != null) {
-            if (account == null) return
             val size = faceView.layoutParams.width
             TaskExecutors.getDefault().execute {
-                val drawable = runCatching { SkinLoader.getAvatarDrawable(appContext, account, size) }.getOrNull()
+                val drawable = runCatching {
+                    if (account != null) SkinLoader.getAvatarDrawable(appContext, account, size)
+                    // Sem conta: o rosto do Steve, como o boneco 3D faz
+                    else appContext.assets.open("steve.png").use { input ->
+                        android.graphics.drawable.BitmapDrawable(appContext.resources, SkinLoader.getAvatar(android.graphics.BitmapFactory.decodeStream(input), size))
+                    }
+                }.getOrNull()
                 TaskExecutors.runInUIThread { if (skinKey == key && drawable != null) faceView.setImageDrawable(drawable) }
             }
             return

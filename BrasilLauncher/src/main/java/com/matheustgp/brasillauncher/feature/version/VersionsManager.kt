@@ -162,11 +162,9 @@ object VersionsManager {
         // Sem a versão escolhida lida (primeiro refresh ainda rodando) não dá para saber qual é: não escolhe a primeira
         if (versions.isEmpty() || !::currentGameInfo.isInitialized) return null
 
-        fun returnVersionByFirst(): Version? {
-            return versions.find { it.isValid() }?.apply {
-                selectCurrentVersion(getVersionName())
-            }
-        }
+        // Não grava a primeira como escolhida: a salva pode só não estar na lista ainda (versão recém-baixada, com o
+        // refresh em andamento) e seria trocada para sempre pela primeira da lista
+        fun returnVersionByFirst(): Version? = versions.find { it.isValid() }
 
         return runCatching {
             val versionString = currentGameInfo.version
@@ -177,6 +175,11 @@ object VersionsManager {
             Logging.e("Get Current Version", Tools.printToString(e))
             returnVersionByFirst()
         }
+    }
+
+    /** Tira [versionName] da lista na hora (versão excluída), sem esperar o refresh que roda em segundo plano. */
+    fun forgetVersion(versionName: String) {
+        versions.removeAll { it.getVersionName() == versionName }
     }
 
     fun getBrasilVersionPath(version: Version) = PathManager.versionMetaDir(version.getVersionPath())
