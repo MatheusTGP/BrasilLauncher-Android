@@ -74,6 +74,11 @@ public class CallbackBridge {
                     System.loadLibrary("SDL2");
                     org.libsdl.app.SDL.setupJNI();
                     MinecraftGLSurface.sdlEnabled = true;
+                    // A varredura inicial de controles do SDL tem trava de 3 s e não zera entre partidas: sem esta
+                    // sincronização um controle já conectado podia não aparecer até ser reconectado (como no
+                    // ZalithLauncher2, SdlBridge.setupJNI)
+                    boolean devicesSynced = org.libsdl.app.SDLControllerManager.pollInputDevicesSafely("jni-setup");
+                    Logger.appendToLog("BrasilLauncher: SDL input devices synced: " + devicesSynced);
                     if (SDLActivity.getSDLSurface() != null) {
                         // Notifies SDL of native surface res which is needed for proper input handling
                         SDLActivity.getSDLSurface().nativeResize(windowWidth, windowHeight);

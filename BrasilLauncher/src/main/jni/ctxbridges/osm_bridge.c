@@ -3,6 +3,7 @@
 //
 #include <malloc.h>
 #include <string.h>
+#include <stdlib.h>
 #include <environ/environ.h>
 #include <android/log.h>
 #include "osm_bridge.h"
@@ -12,6 +13,8 @@ static __thread osm_render_window_t* currentBundle;
 // a tiny buffer for rendering when there's nowhere t render
 static char no_render_buffer[4];
 static bool hasSetNoRendererBuffer = false;
+// Último intervalo de troca pedido pelo jogo; -1 = nunca pedido
+static int osm_lastSwapInterval = -1;
 
 // Its not in a .h file because it is not supposed to be used outsife of this file.
 void setNativeWindowSwapInterval(struct ANativeWindow* nativeWindow, int swapInterval);
@@ -62,6 +65,11 @@ void osm_swap_surfaces(osm_render_window_t* bundle) {
         ANativeWindow_acquire(bundle->nativeSurface);
         ANativeWindow_setBuffersGeometry(bundle->nativeSurface, 0, 0, WINDOW_FORMAT_RGBX_8888);
         bundle->disable_rendering = false;
+        // Janela nova volta no modo padrão da BufferQueue (sincronizado com a tela): reaplica o último pedido do jogo,
+        // ou 0 (sem vsync) se "vsync no Zink" estiver desligado (como no ZalithLauncher2, commit e33cca70)
+        if (osm_lastSwapInterval >= 0 || !getenv("POJAV_VSYNC_IN_ZINK")) {
+            setNativeWindowSwapInterval(bundle->nativeSurface, osm_lastSwapInterval >= 0 ? osm_lastSwapInterval : 0);
+        }
         return;
     }else {
         __android_log_print(ANDROID_LOG_ERROR, g_LogTag,
@@ -142,6 +150,7 @@ void osm_setup_window() {
 }
 
 void osm_swap_interval(int swapInterval) {
+    osm_lastSwapInterval = swapInterval;
     if(pojav_environ->mainWindowBundle != NULL && pojav_environ->mainWindowBundle->nativeSurface != NULL) {
         setNativeWindowSwapInterval(pojav_environ->mainWindowBundle->nativeSurface, swapInterval);
     }

@@ -123,6 +123,19 @@ gl_render_window_t* gl_init_context(gl_render_window_t *share) {
     return bundle;
 }
 
+/*
+ * Último intervalo de troca (vsync) pedido pelo jogo; -1 = nunca pedido. O intervalo do EGL pertence à superfície:
+ * quando a janela é recriada (volta do segundo plano, rotação, tela dividida) a superfície nova nasce com o padrão
+ * (1 = vsync ligado) e o Minecraft não pede de novo, então quem tinha desligado o vsync ficava preso na taxa da
+ * tela. Como no ZalithLauncher2 (lastSwapInterval em egl_bridge.c), o valor é guardado e reaplicado.
+ */
+static int g_lastSwapInterval = -1;
+
+static void gl_reapply_swap_interval(gl_render_window_t* bundle) {
+    if (g_lastSwapInterval < 0 || bundle == NULL || bundle->nativeSurface == NULL) return;
+    eglSwapInterval_p(g_EglDisplay, g_lastSwapInterval);
+}
+
 void gl_swap_surface(gl_render_window_t* bundle) {
     /*
      * In some cases (see MinecraftGLSurface.start(), android kills the surface automatically for
@@ -194,12 +207,16 @@ void gl_make_current(gl_render_window_t* bundle) {
         hasSetMainWindow = true;
     }
 
-    if (bundle->surface == NULL)
+    bool surfaceSwitched = false;
+    if (bundle->surface == NULL) {
         gl_swap_surface(bundle);
+        surfaceSwitched = true;
+    }
 
     if (eglMakeCurrent_p(g_EglDisplay, bundle->surface, bundle->surface, bundle->context))
     {
         currentBundle = bundle;
+        if (surfaceSwitched) gl_reapply_swap_interval(bundle);
     } else {
         if (hasSetMainWindow)
         {
@@ -218,7 +235,8 @@ void gl_swap_buffers() {
     {
         eglMakeCurrent_p(g_EglDisplay, EGL_NO_SURFACE, EGL_NO_SURFACE, EGL_NO_CONTEXT);
         gl_swap_surface(currentBundle);
-        eglMakeCurrent_p(g_EglDisplay, currentBundle->surface, currentBundle->surface, currentBundle->context);
+        if (eglMakeCurrent_p(g_EglDisplay, currentBundle->surface, currentBundle->surface, currentBundle->context))
+            gl_reapply_swap_interval(currentBundle);
         currentBundle->state = STATE_RENDERER_ALIVE;
     }
 
@@ -246,6 +264,7 @@ void gl_setup_window() {
 void gl_swap_interval(int swapInterval) {
     if (pojav_environ->force_vsync) swapInterval = 1;
 
+    g_lastSwapInterval = swapInterval;
     eglSwapInterval_p(g_EglDisplay, swapInterval);
 }
 

@@ -222,8 +222,10 @@ struct ANativeWindow_real
 // endregion
 
 void setNativeWindowSwapInterval(struct ANativeWindow* nativeWindow, int swapInterval) {
+    // Na BufferQueue sincronizada o dequeueBuffer espera o vsync e o FPS fica preso na taxa da tela; com "vsync no
+    // Zink" desligado o pedido vira 0 (modo assíncrono) em vez de ser ignorado (como no ZalithLauncher2, e33cca70)
     if(!getenv("POJAV_VSYNC_IN_ZINK")) {
-        return;
+        swapInterval = 0;
     }
     struct ANativeWindow_real* nativeWindowReal = (struct ANativeWindow_real*) nativeWindow;
     if(nativeWindowReal->common.magic != ANDROID_NATIVE_WINDOW_MAGIC) {

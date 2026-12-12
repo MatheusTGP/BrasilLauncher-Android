@@ -125,6 +125,9 @@ object MCOptions {
     fun gameDir(): File = versionGetter.getVersion().getGameDir()
 
     /** Versão do Minecraft (ex.: "1.7.2") da instância em execução, se conhecida. */
+    /** Versão e loaders (Forge, NeoForge...) da instância em execução, se conhecidos. */
+    fun versionInfo(): com.matheustgp.brasillauncher.feature.version.VersionInfo? = versionGetter.getVersion().getVersionInfo()
+
     fun minecraftVersion(): String? = versionGetter.getVersion().getVersionInfo()?.minecraftVersion?.takeIf { it.isNotBlank() }
 
     fun containsKey(key: String): Boolean = key in parameterMap

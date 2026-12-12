@@ -697,6 +697,11 @@ public final class JREUtils {
         overridableArguments.put("loader.disable_forked_guis", "true");
         overridableArguments.put("jdk.lang.Process.launchMechanism", "FORK");
         overridableArguments.put("sodium.checks.issue2561", "false");
+        // Texto do jogo sempre em UTF-8 (Android não tem locale de JVM definido; mods da linha FTB não iniciavam). Como no
+        // ZalithLauncher2 (commit 07550b01). O log do jogo já é lido como UTF-8 (stdio_is.c).
+        overridableArguments.put("file.encoding", "UTF-8");
+        overridableArguments.put("sun.stdout.encoding", "UTF-8");
+        overridableArguments.put("sun.stderr.encoding", "UTF-8");
 
         List<String> additionalArguments = new ArrayList<>();
         for (Map.Entry<String, String> entry : overridableArguments.entrySet()) {

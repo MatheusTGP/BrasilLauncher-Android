@@ -62,6 +62,23 @@ import fr.spse.gamepad_remapper.RemapperView;
  * Class dealing with showing minecraft surface and taking inputs to dispatch them to minecraft
  */
 public class MinecraftGLSurface extends View implements GrabListener {
+
+    /** O jogo já pediu o modo da tela (realStart rodou); volta a pedir se a view for reanexada. */
+    private boolean mRefreshRateRequested = false;
+
+    @Override
+    protected void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        if (mRefreshRateRequested && getContext() instanceof Activity) {
+            com.matheustgp.brasillauncher.game.DisplayRefreshRate.attach((Activity) getContext());
+        }
+    }
+
+    @Override
+    protected void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        com.matheustgp.brasillauncher.game.DisplayRefreshRate.detach();
+    }
     /**
      * Executor exclusivo, de uma única thread, para repassar eventos de controle ao SDL.
      * O pool compartilhado (PojavApplication.sExecutorService) tem 4 threads e podia
@@ -549,11 +566,19 @@ public class MinecraftGLSurface extends View implements GrabListener {
             else if (PowerSaver.enabled()) maxHz = PowerSaver.fpsLimit();
             surface.setFrameRate(maxHz, Surface.FRAME_RATE_COMPATIBILITY_DEFAULT, Surface.CHANGE_FRAME_RATE_ONLY_IF_SEAMLESS);
         }
+        // O voto acima é ignorado em muitos aparelhos (troca que não é "sem emenda"): pede o modo da tela pela janela,
+        // que é um pedido firme, e refaz quando a ROM baixa a taxa no meio do jogo (como no ZalithLauncher2)
+        if (getContext() instanceof Activity) {
+            mRefreshRateRequested = true;
+            com.matheustgp.brasillauncher.game.DisplayRefreshRate.attach((Activity) getContext());
+        }
 
         //Load Minecraft options:
         // Modo economia: limita o FPS e a distância de renderização no options.txt (e desfaz quando desligado)
         PowerSaver.applyToOptions(MCOptions.INSTANCE.gameDir());
         com.matheustgp.brasillauncher.game.LegacyFbo.applyToOptions();
+        // NeoForge 26.2+: a tela de carregamento dele (fml.toml) trava a interface com Vulkan
+        com.matheustgp.brasillauncher.game.NeoForgeEarlyWindow.apply();
         MCOptions.INSTANCE.set("fullscreen", "false");
         MCOptions.INSTANCE.set("overrideWidth", String.valueOf(windowWidth));
         MCOptions.INSTANCE.set("overrideHeight", String.valueOf(windowHeight));
