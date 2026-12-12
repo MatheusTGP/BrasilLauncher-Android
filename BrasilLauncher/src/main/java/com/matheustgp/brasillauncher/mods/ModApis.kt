@@ -45,6 +45,10 @@ interface ModApi {
     @Throws(ModApiException::class)
     fun gallery(project: ModProject): List<ModImage>
 
+    /** Categorias que dá para filtrar na busca de [kind], em ordem alfabética do nome traduzido. */
+    @Throws(ModApiException::class)
+    fun categories(kind: ModKind): List<ModCategory>
+
     /** Descrição completa, versões do Minecraft com arquivo, categorias e imagens (para a página do projeto). */
     @Throws(ModApiException::class)
     fun details(project: ModProject): ModDetails
@@ -151,6 +155,7 @@ object ModrinthApi : ModApi {
             if (query.kind == ModKind.MOD && query.loader != ModLoaderFilter.ANY) {
                 add(JsonArray().apply { add("categories:${query.loader.modrinth}") })
             }
+            query.category?.let { add(JsonArray().apply { add("categories:${it.id}") }) }
         }
         val url = "$BASE/search".toHttpUrl().newBuilder()
             .addQueryParameter("query", query.text)
@@ -172,9 +177,26 @@ object ModrinthApi : ModApi {
                 author = hit.str("author"),
                 description = hit.str("description"),
                 iconUrl = hit.str("icon_url").ifEmpty { null },
-                downloads = hit.long("downloads")
+                downloads = hit.long("downloads"),
+                categories = ModCategories.cleanModrinth(
+                    (hit.getAsJsonArray("display_categories") ?: hit.getAsJsonArray("categories")).strings()
+                )
             )
         }
+    }
+
+    /** Lista de categorias do Modrinth (uma consulta só por sessão; vale para todos os tipos). */
+    @Volatile private var categoryTags: List<JsonObject>? = null
+
+    override fun categories(kind: ModKind): List<ModCategory> {
+        val tags = categoryTags ?: httpGetJson("$BASE/tag/category".toHttpUrl(), headers).asJsonArray
+            .map { it.asJsonObject }.also { categoryTags = it }
+        val type = projectType(kind)
+        // Só o grupo "categories" (resoluções, recursos e impacto no desempenho ficam de fora)
+        return tags.filter { it.str("project_type") == type && it.str("header") == "categories" }
+            .map { ModCategory(it.str("name"), it.str("name"), it.str("name")) }
+            .distinctBy { it.id }
+            .sortedBy { it.label.lowercase() }
     }
 
     /** Projeto pelo slug ou id (o id de um mod quase sempre é o slug dele); null se não existir ou não for um mod. */
@@ -200,7 +222,7 @@ object ModrinthApi : ModApi {
         return ModDetails(
             bodyHtml = markdownToHtml(info.str("body")),
             gameVersions = sortMinecraftVersions(info.getAsJsonArray("game_versions").strings()),
-            categories = info.getAsJsonArray("categories").strings(),
+            categories = ModCategories.cleanModrinth(info.getAsJsonArray("categories").strings()),
             images = galleryOf(info),
             updated = info.str("updated")
         )
@@ -303,7 +325,9 @@ object CurseForgeApi : ModApi {
         if (query.kind == ModKind.MOD && query.loader != ModLoaderFilter.ANY) {
             builder.addQueryParameter("modLoaderType", query.loader.curseforge.toString())
         }
+        query.category?.let { builder.addQueryParameter("categoryId", it.id) }
         val data = httpGetJson(builder.build(), headers).asJsonObject.getAsJsonArray("data") ?: return emptyList()
+        val classId = classId(query.kind).toLong()
         return data.map { it.asJsonObject }.map { hit ->
             ModProject(
                 platform = platform,
@@ -312,9 +336,39 @@ object CurseForgeApi : ModApi {
                 author = hit.getAsJsonArray("authors")?.firstOrNull()?.asJsonObject?.str("name").orEmpty(),
                 description = hit.str("summary"),
                 iconUrl = hit.getAsJsonObject("logo")?.str("thumbnailUrl")?.ifEmpty { null },
-                downloads = hit.long("downloadCount")
+                downloads = hit.long("downloadCount"),
+                categories = categoryLabels(hit, classId)
             )
         }
+    }
+
+    /** Categorias de um projeto, traduzidas; a categoria principal (primaryCategoryId) vem primeiro. */
+    private fun categoryLabels(project: JsonObject, classId: Long): List<String> {
+        val primary = project.long("primaryCategoryId")
+        return project.getAsJsonArray("categories")?.map { it.asJsonObject }
+            ?.filter { it.long("id") != classId && it.get("isClass")?.takeIf { c -> !c.isJsonNull }?.asBoolean != true }
+            ?.sortedByDescending { it.long("id") == primary }
+            ?.map { ModCategories.label(it.str("slug"), it.str("name")) }
+            ?.distinct()
+            .orEmpty()
+    }
+
+    private val categoryCache = java.util.concurrent.ConcurrentHashMap<ModKind, List<ModCategory>>()
+
+    override fun categories(kind: ModKind): List<ModCategory> = categoryCache[kind] ?: run {
+        val classId = classId(kind)
+        val url = "$BASE/categories".toHttpUrl().newBuilder()
+            .addQueryParameter("gameId", MINECRAFT_GAME_ID.toString())
+            .addQueryParameter("classId", classId.toString())
+            .build()
+        val data = httpGetJson(url, headers).asJsonObject.getAsJsonArray("data") ?: return emptyList()
+        // Só as categorias de primeiro nível do tipo (as subcategorias, como "Energia" dentro de "Tecnologia", não)
+        data.map { it.asJsonObject }
+            .filter { it.long("parentCategoryId") == classId.toLong() && it.get("isClass")?.takeIf { c -> !c.isJsonNull }?.asBoolean != true }
+            .map { ModCategory(it.long("id").toString(), it.str("slug"), it.str("name")) }
+            .distinctBy { it.id }
+            .sortedBy { it.label.lowercase() }
+            .also { if (it.isNotEmpty()) categoryCache[kind] = it }
     }
 
     override fun gallery(project: ModProject): List<ModImage> {
@@ -335,7 +389,7 @@ object CurseForgeApi : ModApi {
         return ModDetails(
             bodyHtml = body,
             gameVersions = sortMinecraftVersions(versions),
-            categories = data.getAsJsonArray("categories")?.map { it.asJsonObject.str("name") }?.filter { it.isNotBlank() }.orEmpty(),
+            categories = categoryLabels(data, data.long("classId")).filter { it.isNotBlank() },
             images = screenshotsOf(data),
             updated = data.str("dateModified")
         )

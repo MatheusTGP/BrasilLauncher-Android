@@ -82,6 +82,8 @@ class ModProjectAdapter(
             val author = if (project.author.isNotBlank()) AppStrings.get(R.string.bl_por, project.author) else ""
             binding.modMeta.text = AppStrings.get(R.string.bl_downloads, author, formatCount(project.downloads))
             binding.modDescription.text = project.description
+            binding.modCategories.text = project.categories.take(4).joinToString("  ·  ")
+            binding.modCategories.visibility = if (project.categories.isEmpty()) android.view.View.GONE else android.view.View.VISIBLE
             Glide.with(binding.modIcon).load(project.iconUrl)
                 .placeholder(R.drawable.ic_profile_mods).error(R.drawable.ic_profile_mods)
                 .into(binding.modIcon)

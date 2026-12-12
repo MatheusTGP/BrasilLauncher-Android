@@ -63,7 +63,9 @@ data class ModQuery(
     val mcVersion: String?,
     val loader: ModLoaderFilter,
     val sort: ModSort,
-    val page: Int
+    val page: Int,
+    /** Só projetos desta categoria (null = todas). */
+    val category: ModCategory? = null
 )
 
 data class ModProject(
@@ -73,7 +75,9 @@ data class ModProject(
     val author: String,
     val description: String,
     val iconUrl: String?,
-    val downloads: Long
+    val downloads: Long,
+    /** Categorias já traduzidas, para mostrar no resultado da busca. */
+    val categories: List<String> = emptyList()
 )
 
 data class ModFile(

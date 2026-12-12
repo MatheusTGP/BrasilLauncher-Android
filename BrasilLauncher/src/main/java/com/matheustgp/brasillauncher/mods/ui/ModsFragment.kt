@@ -19,6 +19,7 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import com.google.android.material.tabs.TabLayout
 import com.matheustgp.brasillauncher.mods.ModApi
 import com.matheustgp.brasillauncher.mods.ModApiException
+import com.matheustgp.brasillauncher.mods.ModCategory
 import com.matheustgp.brasillauncher.mods.ModFile
 import com.matheustgp.brasillauncher.mods.ModImage
 import com.matheustgp.brasillauncher.mods.ModInstaller
@@ -61,6 +62,9 @@ class ModsFragment : Fragment(R.layout.fragment_brasil_mods) {
     private var loader = ModLoaderFilter.ANY
     private var sort = ModSort.DOWNLOADS
     private var text = ""
+    /** Categoria escolhida nos chips (null = todas). Volta a null ao trocar de plataforma ou tipo. */
+    private var category: ModCategory? = null
+    private var categoriesRequest = 0
 
     private var page = 0
     private var loading = false
@@ -99,10 +103,11 @@ class ModsFragment : Fragment(R.layout.fragment_brasil_mods) {
 
         ModPlatform.entries.forEach { binding.modsPlatformTab.addTab(binding.modsPlatformTab.newTab().setText(it.displayName)) }
         ModKind.entries.forEach { binding.modsKindTab.addTab(binding.modsKindTab.newTab().setText(it.displayName)) }
-        binding.modsPlatformTab.addOnTabSelectedListener(tabListener { platform = ModPlatform.entries[it]; restart() })
+        binding.modsPlatformTab.addOnTabSelectedListener(tabListener { platform = ModPlatform.entries[it]; loadCategories(); restart() })
         binding.modsKindTab.addOnTabSelectedListener(tabListener {
             kind = ModKind.entries[it]
             updateFilterLabels()
+            loadCategories()
             restart()
         })
 
@@ -132,7 +137,72 @@ class ModsFragment : Fragment(R.layout.fragment_brasil_mods) {
         instance = VersionsManager.getCurrentVersion() ?: VersionsManager.getVersions().firstOrNull()
         applyInstanceLoader()
         updateFilterLabels()
+        loadCategories()
         restart()
+    }
+
+    /**
+     * Busca as categorias da plataforma/tipo atuais e monta os chips ("Todas" + uma por categoria). Se a plataforma não
+     * responder (sem rede, CurseForge sem chave), a fileira some e a busca continua sem esse filtro.
+     */
+    private fun loadCategories() {
+        val b = _binding ?: return
+        val id = ++categoriesRequest
+        category = null
+        b.modsCategories.removeAllViews()
+        b.modsCategoriesScroll.visibility = View.GONE
+        val api = ModApi.of(platform)
+        val currentKind = kind
+        scope?.launch {
+            val result = withContext(Dispatchers.IO) { runCatching { api.categories(currentKind) } }
+            if (id != categoriesRequest || _binding == null) return@launch
+            result.onSuccess { showCategories(it) }
+                .onFailure { Logging.e(TAG, "Categorias indisponíveis (${platform.displayName}, $currentKind)", it) }
+        }
+    }
+
+    private fun showCategories(list: List<ModCategory>) {
+        val b = _binding ?: return
+        b.modsCategories.removeAllViews()
+        if (list.isEmpty()) return
+        val all = listOf<ModCategory?>(null) + list
+        all.forEach { item ->
+            val chip = android.widget.TextView(requireContext()).apply {
+                text = item?.label ?: getString(R.string.bl_mod_categoria_todas)
+                gravity = android.view.Gravity.CENTER
+                maxLines = 1
+                setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, resources.getDimension(R.dimen._9ssp))
+                val padH = resources.getDimensionPixelSize(R.dimen._10sdp)
+                setPadding(padH, 0, padH, 0)
+                tag = item
+                setOnClickListener {
+                    if (category == item) return@setOnClickListener
+                    category = item
+                    styleCategoryChips()
+                    restart()
+                }
+            }
+            val params = android.widget.LinearLayout.LayoutParams(
+                android.widget.LinearLayout.LayoutParams.WRAP_CONTENT, resources.getDimensionPixelSize(R.dimen._24sdp)
+            ).apply { marginEnd = resources.getDimensionPixelSize(R.dimen._6sdp) }
+            b.modsCategories.addView(chip, params)
+        }
+        styleCategoryChips()
+        b.modsCategoriesScroll.scrollTo(0, 0)
+        b.modsCategoriesScroll.visibility = View.VISIBLE
+    }
+
+    /** Chip escolhido com a cor de destaque, os outros neutros. */
+    private fun styleCategoryChips() {
+        val b = _binding ?: return
+        for (i in 0 until b.modsCategories.childCount) {
+            val chip = b.modsCategories.getChildAt(i) as android.widget.TextView
+            val selected = chip.tag == category
+            chip.setBackgroundResource(if (selected) R.drawable.bg_button_accent else R.drawable.bg_button_neutral)
+            if (selected) chip.setTextColor(android.graphics.Color.WHITE)
+            else chip.setTextColor(androidx.core.content.ContextCompat.getColorStateList(requireContext(), R.color.primary_text))
+            chip.setTypeface(null, if (selected) android.graphics.Typeface.BOLD else android.graphics.Typeface.NORMAL)
+        }
     }
 
     private fun tabListener(onSelect: (Int) -> Unit) = object : TabLayout.OnTabSelectedListener {
@@ -204,7 +274,7 @@ class ModsFragment : Fragment(R.layout.fragment_brasil_mods) {
         val id = requestId
         // Modpack traz a própria versão e loader: nada de filtrar pela instância escolhida
         val modpack = kind == ModKind.MODPACK
-        val query = ModQuery(text, kind, if (modpack) null else mcVersion(), if (modpack) ModLoaderFilter.ANY else loader, sort, page)
+        val query = ModQuery(text, kind, if (modpack) null else mcVersion(), if (modpack) ModLoaderFilter.ANY else loader, sort, page, category)
         val api = ModApi.of(platform)
         if (page == 0) setStatus(AppStrings.get(R.string.bl_buscando_em, platform.displayName))
         scope?.launch {
@@ -217,7 +287,7 @@ class ModsFragment : Fragment(R.layout.fragment_brasil_mods) {
                 page++
                 setStatus(if (adapter.itemCount == 0) AppStrings.get(R.string.bl_nada_encontrado) else null)
             }.onFailure { e ->
-                Logging.e(TAG, "Busca falhou (${platform.displayName}, ${query.kind}, mc=${query.mcVersion}, loader=${query.loader})", e)
+                Logging.e(TAG, "Busca falhou (${platform.displayName}, ${query.kind}, mc=${query.mcVersion}, loader=${query.loader}, categoria=${query.category?.slug})", e)
                 endReached = true
                 if (page == 0) setStatus(null, error = true)
                 else Toast.makeText(requireContext(), e.message ?: AppStrings.get(R.string.bl_erro_ao_buscar), Toast.LENGTH_SHORT).show()
