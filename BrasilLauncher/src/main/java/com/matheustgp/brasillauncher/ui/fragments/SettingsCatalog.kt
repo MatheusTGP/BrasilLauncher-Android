@@ -151,6 +151,11 @@ object SettingsCatalog {
             ),
             SettingItem.Switch(AppStrings.get(R.string.bl_minecraft_font_title), AppStrings.get(R.string.bl_minecraft_font_summary), AllSettings.minecraftFont),
             SettingItem.Switch(AppStrings.get(R.string.bl_cenario_home_title), AppStrings.get(R.string.bl_cenario_home_summary), AllSettings.homeScenery),
+            SettingItem.Choice(
+                AppStrings.get(R.string.bl_personagem_home_title), AppStrings.get(R.string.bl_personagem_home_summary),
+                AllSettings.homePlayerStyle,
+                listOf(AppStrings.get(R.string.bl_personagem_home_completa), AppStrings.get(R.string.bl_personagem_home_rosto)), listOf("full", "face")
+            ),
             SettingItem.Switch(AppStrings.get(R.string.bl_animacoes),AppStrings.get(R.string.bl_ativa_as_animacoes_do_launcher), AllSettings.animation),
             SettingItem.Slider(
                 AppStrings.get(R.string.bl_velocidade_das_animacoes), AppStrings.get(R.string.bl_duracao_das_animacoes_menor_e_mais),

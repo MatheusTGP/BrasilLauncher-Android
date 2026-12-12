@@ -50,16 +50,21 @@ import java.io.File
  * - o OpenGL só desenha quando algo muda ([MeshView] em RENDERMODE_WHEN_DIRTY): parado, não gasta GPU nem bateria;
  * - a animação de entrada dura [INTRO_SECONDS] e para sozinha (o desenho contínuo só existe nesses segundos);
  * - a skin é lida e decodificada em segundo plano, e só de novo quando a conta ou o arquivo mudam;
- * - em aparelhos com pouca RAM (isLowRamDevice) não há 3D: mostra o rosto da skin, como antes.
+ * - em aparelhos com pouca RAM (isLowRamDevice), ou com "Só o rosto" nos ajustes (AllSettings.homePlayerStyle), não há
+ *   3D nem OpenGL: mostra o rosto da skin;
+ * - o contexto OpenGL é mantido quando o app vai para segundo plano (setPreserveEGLContextOnPause): ao voltar, o boneco
+ *   não refaz shaders e texturas. Ao trocar de tela a Home é recriada e a superfície também (isso é do GLSurfaceView).
  *
  * A superfície OpenGL fica por cima da janela (setZOrderMediaOverlay) para o fundo transparente funcionar; por isso
  * quem a usa esconde o boneco ([setSurfaceVisible]) quando um painel da própria tela passa por cima dele.
  */
 class HomePlayerView(context: Context) : FrameLayout(context) {
 
-    private val lite = (context.getSystemService(Context.ACTIVITY_SERVICE) as? ActivityManager)?.isLowRamDevice == true
+    private val lite = (context.getSystemService(Context.ACTIVITY_SERVICE) as? ActivityManager)?.isLowRamDevice == true ||
+        com.matheustgp.brasillauncher.setting.AllSettings.homePlayerStyle.getValue() == "face"
     private val meshView: MeshView? = if (lite) null else MeshView(context).apply {
         setZOrderOnTop(true)
+        preserveEGLContextOnPause = true
         holder.setFormat(PixelFormat.TRANSLUCENT)
         touchMode = MeshView.TouchMode.ORBIT
         lockPitch = true // gira só para os lados: o boneco não sai do plano do chão

@@ -99,7 +99,7 @@ class SplashActivity : BaseActivity() {
         setContentView(brand.root)
         brand.splashVersion.text = "v" + com.matheustgp.brasillauncher.utils.ZHTools.getVersionName()
         brand.splashBlocks.fill(BRAND_SPLASH_MS)
-        brand.root.postDelayed({ if (!isFinishing) navigateToMain() }, BRAND_SPLASH_MS + 150)
+        brand.root.postDelayed({ if (!isFinishing) navigateToMain() }, BRAND_SPLASH_MS + 50)
     }
 
     private fun requestStoragePermissions() {
@@ -218,6 +218,6 @@ class SplashActivity : BaseActivity() {
 
     companion object {
         private const val STORAGE_PERMISSION_REQUEST_CODE: Int = 100
-        private const val BRAND_SPLASH_MS = 900L
+        private const val BRAND_SPLASH_MS = 350L
     }
 }

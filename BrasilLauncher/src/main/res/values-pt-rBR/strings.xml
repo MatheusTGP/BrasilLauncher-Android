@@ -1724,6 +1724,10 @@
     <string name="bl_home_last_played">Último jogo: %1$s</string>
     <string name="bl_cenario_home_title">Cenário da Home</string>
     <string name="bl_cenario_home_summary">Céu de dia, de tarde e de noite com chão de grama atrás da sua skin. Desligue para um fundo simples (mais leve em aparelhos fracos).</string>
+    <string name="bl_personagem_home_title">Personagem na Home</string>
+    <string name="bl_personagem_home_summary">Skin completa em 3D (gira com o dedo) ou só o rosto, mais leve em aparelhos fracos.</string>
+    <string name="bl_personagem_home_completa">Skin completa (3D)</string>
+    <string name="bl_personagem_home_rosto">Só o rosto</string>
     <!-- Atualizações do launcher (LauncherUpdater) -->
     <string name="bl_atualizacoes">Atualizações</string>
     <string name="bl_verificar_atualizacoes_ao_abrir">Procurar atualizações ao abrir</string>

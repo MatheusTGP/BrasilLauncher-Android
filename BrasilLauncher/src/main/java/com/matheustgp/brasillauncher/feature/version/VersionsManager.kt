@@ -36,6 +36,9 @@ object VersionsManager {
     lateinit var currentGameInfo: CurrentGameInfo
         private set
 
+    /** Versões achadas pelo refresh em andamento: a lista pública só é trocada no fim, já ordenada e com a versão atual lida. */
+    private val pendingVersions = ArrayList<Version>()
+
     private val coroutineScope = CoroutineScope(Dispatchers.IO + CoroutineName("VersionsManager"))
     private val refreshMutex = Mutex()
     private var isRefreshing: Boolean = false
@@ -70,7 +73,7 @@ object VersionsManager {
         isRefreshing = true
         EventBus.getDefault().post(RefreshVersionsEvent(START))
 
-        versions.clear()
+        pendingVersions.clear()
 
         // Forge + OptiFine: o OptiFine entra em "mods" quando o instalador do Forge já terminou
         runCatching { ForgeOptiFine.applyPending() }
@@ -82,7 +85,7 @@ object VersionsManager {
             }
         }
 
-        versions.sortWith { o1, o2 ->
+        pendingVersions.sortWith { o1, o2 ->
             var sort = -SortStrings.compareClassVersions(
                 o1.getVersionInfo()?.minecraftVersion ?: o1.getVersionName(),
                 o2.getVersionInfo()?.minecraftVersion ?: o2.getVersionName()
@@ -95,6 +98,12 @@ object VersionsManager {
         if (!BuildConfig.DEBUG) infoReaderChanged = false
 
         currentGameInfo = CurrentGameInfo.refreshCurrentInfo()
+        // Antes a lista pública era esvaziada no começo e enchida aos poucos: o Início lia uma lista pela metade e pedia a
+        // versão atual antes de currentGameInfo existir (UninitializedPropertyAccessException a cada abertura) e, sem ela,
+        // salvava a primeira versão da lista como escolhida. Agora a troca acontece de uma vez, já com tudo pronto.
+        versions.clear()
+        versions.addAll(pendingVersions)
+        pendingVersions.clear()
 
         EventBus.getDefault().post(RefreshVersionsEvent(END))
         isRefreshing = false
@@ -141,7 +150,7 @@ object VersionsManager {
                 versionConfig,
                 isVersion
             )
-            versions.add(version)
+            pendingVersions.add(version)
 
             Logging.i("VersionsManager", "Identified and added version: ${version.getVersionName()}, " +
                     "Path: (${version.getVersionPath()}), " +
@@ -150,7 +159,8 @@ object VersionsManager {
     }
 
     fun getCurrentVersion(): Version? {
-        if (versions.isEmpty()) return null
+        // Sem a versão escolhida lida (primeiro refresh ainda rodando) não dá para saber qual é: não escolhe a primeira
+        if (versions.isEmpty() || !::currentGameInfo.isInitialized) return null
 
         fun returnVersionByFirst(): Version? {
             return versions.find { it.isValid() }?.apply {

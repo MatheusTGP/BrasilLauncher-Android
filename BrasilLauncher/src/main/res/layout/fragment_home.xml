@@ -11,14 +11,15 @@
     android:layout_height="match_parent"
     android:background="@color/background_app">
 
-    <!-- Fundo da Home (trocado pelo painel de fundos) -->
+    <!-- Fundo da Home (trocado pelo painel de fundos). Só tools:src: quem carrega é o HomeBackgrounds (Glide, no tamanho da
+         tela). Com android:src o JPEG era decodificado na thread da UI, ampliado pela densidade (~47 MB), a cada volta ao Início. -->
     <ImageView
         android:id="@+id/home_background"
         android:layout_width="0dp"
         android:layout_height="0dp"
         android:contentDescription="@null"
         android:scaleType="centerCrop"
-        android:src="@drawable/home_background"
+        tools:src="@drawable/home_background"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"

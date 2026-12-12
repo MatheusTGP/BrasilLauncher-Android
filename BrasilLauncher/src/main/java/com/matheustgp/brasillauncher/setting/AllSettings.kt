@@ -197,6 +197,10 @@ class AllSettings {
         @JvmStatic
         val homeScenery = BooleanSettingUnit("homeScenery", true)
 
+        /** Personagem da Home: "full" = skin completa em 3D (gira com o dedo); "face" = só o rosto, sem OpenGL (mais leve) */
+        @JvmStatic
+        val homePlayerStyle = StringSettingUnit("homePlayerStyle", "full")
+
         @JvmStatic
         val checkLibraries = BooleanSettingUnit("checkLibraries", true)
 
