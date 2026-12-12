@@ -3711,6 +3711,8 @@ public final class GLCapabilities {
         OpenGL44 = check_GL44(provider, caps, ext);
         OpenGL45 = check_GL45(provider, caps, ext);
         OpenGL46 = check_GL46(provider, caps, ext);
+        // BrasilLauncher: glShaderSource passa pela correção de shaders para GLSL ES (PojavRendererInit.wrapShaderSource)
+        caps.put(460, PojavRendererInit.wrapShaderSource(caps.get(460)));
         GL_3DFX_texture_compression_FXT1 = ext.contains("GL_3DFX_texture_compression_FXT1");
         GL_AMD_blend_minmax_factor = ext.contains("GL_AMD_blend_minmax_factor");
         GL_AMD_conservative_depth = ext.contains("GL_AMD_conservative_depth");
