@@ -1787,6 +1787,14 @@
     <string name="bl_crash_mixin_config">The mod %1$s (%2$s) could not change the game at %3$s (mixin error). It is usually the wrong version of the mod for this Minecraft/loader, or a conflict with another mod.</string>
     <string name="bl_crash_mixin_config_nojar">The mixins in %1$s could not change the game at %2$s (mixin error). It is usually the wrong version of a mod for this Minecraft/loader, or a conflict between mods.</string>
     <string name="bl_crash_btn_disable_optifine">Disable OptiFine</string>
+    <string name="bl_optifine_forge_novo_demais">Forge %1$s is too new for OptiFine %2$s: this OptiFine only works up to Forge %3$s and the game would crash while loading. Pick Forge %3$s or older to use OptiFine, or install only Forge and use Embeddium + Oculus for performance and shaders.</string>
+    <string name="bl_crash_forge_novo_para_optifine">Forge %1$s is too new for %2$s. OptiFine replaces Minecraft classes with its own older copies, so %3$s (which this Forge uses) no longer exists. This OptiFine only works up to Forge %4$s. Disable OptiFine to play with this Forge (for performance and shaders: Embeddium + Oculus), or create the version again with Forge %4$s or older.</string>
+    <string name="bl_crash_optifine_metodo_ausente">The game looked for %1$s and it does not exist. %2$s is in this version and replaces Minecraft classes with its own copies, so it is almost certainly older than Forge or one of the mods. Disable OptiFine (for performance and shaders: Embeddium + Oculus) or use an older Forge.</string>
+    <string name="bl_optifine_forge_aviso_titulo">OptiFine incompatible with this Forge</string>
+    <string name="bl_optifine_forge_aviso_mensagem">Forge %1$s is too new for %2$s, which only works up to Forge %3$s. The game will most likely crash while loading.
+
+Disable OptiFine to play now (for performance and shaders: Embeddium + Oculus), or create the version again with Forge %3$s or older.</string>
+    <string name="bl_optifine_forge_desativar_e_jogar">Disable OptiFine and play</string>
 
     <!-- Categorias de mods (Modrinth/CurseForge), filtro da tela de mods -->
     <string name="bl_mod_categoria_todas">All</string>

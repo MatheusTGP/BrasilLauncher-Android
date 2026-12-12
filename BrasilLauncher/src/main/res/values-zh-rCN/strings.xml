@@ -1711,4 +1711,12 @@
     <string name="bl_crash_mixin_config">模组 %1$s（%2$s）无法在 %3$s 处修改游戏（mixin 错误）。通常是模组版本与此 Minecraft/加载器不匹配，或与其他模组冲突。</string>
     <string name="bl_crash_mixin_config_nojar">%1$s 中的 mixin 无法在 %2$s 处修改游戏（mixin 错误）。通常是某个模组版本与此 Minecraft/加载器不匹配，或模组之间冲突。</string>
     <string name="bl_crash_btn_disable_optifine">禁用 OptiFine</string>
+    <string name="bl_optifine_forge_novo_demais">Forge %1$s 对 OptiFine %2$s 来说太新了：此 OptiFine 只支持到 Forge %3$s，游戏会在加载时崩溃。要使用 OptiFine，请选择 Forge %3$s 或更旧的版本；或者只安装 Forge，并使用 Embeddium + Oculus 获得性能和光影。</string>
+    <string name="bl_crash_forge_novo_para_optifine">Forge %1$s 对 %2$s 来说太新了。OptiFine 会用自己较旧的副本替换 Minecraft 的类，因此此 Forge 使用的 %3$s 不存在了。此 OptiFine 只支持到 Forge %4$s。请禁用 OptiFine 以使用此 Forge 游玩（性能和光影：Embeddium + Oculus），或使用 Forge %4$s 或更旧的版本重新创建此版本。</string>
+    <string name="bl_crash_optifine_metodo_ausente">游戏查找 %1$s 但没有找到。此版本中有 %2$s，它会用自己的副本替换 Minecraft 的类，所以它几乎肯定比 Forge 或某个模组旧。请禁用 OptiFine（性能和光影：Embeddium + Oculus）或使用更旧的 Forge。</string>
+    <string name="bl_optifine_forge_aviso_titulo">OptiFine 与此 Forge 不兼容</string>
+    <string name="bl_optifine_forge_aviso_mensagem">Forge %1$s 对 %2$s 来说太新了，后者只支持到 Forge %3$s。游戏很可能会在加载时崩溃。
+
+禁用 OptiFine 即可立即游玩（性能和光影：Embeddium + Oculus），或使用 Forge %3$s 或更旧的版本重新创建此版本。</string>
+    <string name="bl_optifine_forge_desativar_e_jogar">禁用 OptiFine 并开始游戏</string>
 </resources>

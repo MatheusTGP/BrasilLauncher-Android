@@ -1676,4 +1676,12 @@
     <string name="bl_crash_mixin_config">Mod %1$s (%2$s) không thể thay đổi trò chơi tại %3$s (lỗi mixin). Thường là do sai phiên bản mod cho Minecraft/loader này, hoặc xung đột với mod khác.</string>
     <string name="bl_crash_mixin_config_nojar">Các mixin trong %1$s không thể thay đổi trò chơi tại %2$s (lỗi mixin). Thường là do sai phiên bản mod cho Minecraft/loader này, hoặc xung đột giữa các mod.</string>
     <string name="bl_crash_btn_disable_optifine">Tắt OptiFine</string>
+    <string name="bl_optifine_forge_novo_demais">Forge %1$s quá mới cho OptiFine %2$s: OptiFine này chỉ chạy đến Forge %3$s và trò chơi sẽ bị lỗi khi tải. Hãy chọn Forge %3$s hoặc cũ hơn để dùng OptiFine, hoặc chỉ cài Forge và dùng Embeddium + Oculus cho hiệu năng và shader.</string>
+    <string name="bl_crash_forge_novo_para_optifine">Forge %1$s quá mới cho %2$s. OptiFine thay các lớp của Minecraft bằng bản sao cũ hơn của nó, nên %3$s (Forge này dùng) không còn tồn tại. OptiFine này chỉ chạy đến Forge %4$s. Hãy tắt OptiFine để chơi với Forge này (hiệu năng và shader: Embeddium + Oculus), hoặc tạo lại phiên bản với Forge %4$s hoặc cũ hơn.</string>
+    <string name="bl_crash_optifine_metodo_ausente">Trò chơi tìm %1$s nhưng không thấy. %2$s có trong phiên bản này và thay các lớp của Minecraft bằng bản sao của nó, nên gần như chắc chắn nó cũ hơn Forge hoặc một mod. Hãy tắt OptiFine (hiệu năng và shader: Embeddium + Oculus) hoặc dùng Forge cũ hơn.</string>
+    <string name="bl_optifine_forge_aviso_titulo">OptiFine không tương thích với Forge này</string>
+    <string name="bl_optifine_forge_aviso_mensagem">Forge %1$s quá mới cho %2$s, vốn chỉ chạy đến Forge %3$s. Trò chơi gần như chắc chắn sẽ bị lỗi khi tải.
+
+Hãy tắt OptiFine để chơi ngay (hiệu năng và shader: Embeddium + Oculus), hoặc tạo lại phiên bản với Forge %3$s hoặc cũ hơn.</string>
+    <string name="bl_optifine_forge_desativar_e_jogar">Tắt OptiFine và chơi</string>
 </resources>

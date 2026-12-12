@@ -1676,4 +1676,12 @@
     <string name="bl_crash_mixin_config">لم يتمكن المود %1$s (%2$s) من تعديل اللعبة في %3$s (خطأ mixin). غالبًا يكون إصدار المود خاطئًا لهذا الـ Minecraft/المحمّل، أو هناك تعارض مع مود آخر.</string>
     <string name="bl_crash_mixin_config_nojar">لم تتمكن mixins الموجودة في %1$s من تعديل اللعبة في %2$s (خطأ mixin). غالبًا يكون إصدار أحد المودات خاطئًا لهذا الـ Minecraft/المحمّل، أو هناك تعارض بين المودات.</string>
     <string name="bl_crash_btn_disable_optifine">تعطيل OptiFine</string>
+    <string name="bl_optifine_forge_novo_demais">Forge %1$s أحدث من اللازم لـ OptiFine %2$s: هذا الإصدار من OptiFine يعمل فقط حتى Forge %3$s وستتعطل اللعبة أثناء التحميل. اختر Forge %3$s أو أقدم لاستخدام OptiFine، أو ثبّت Forge فقط واستخدم Embeddium + Oculus للأداء والشيدرات.</string>
+    <string name="bl_crash_forge_novo_para_optifine">Forge %1$s أحدث من اللازم لـ %2$s. يستبدل OptiFine فئات Minecraft بنسخه الأقدم، لذا لم يعد %3$s (الذي يستخدمه Forge هذا) موجودًا. هذا OptiFine يعمل فقط حتى Forge %4$s. عطّل OptiFine للعب بهذا Forge (للأداء والشيدرات: Embeddium + Oculus) أو أنشئ الإصدار من جديد مع Forge %4$s أو أقدم.</string>
+    <string name="bl_crash_optifine_metodo_ausente">بحثت اللعبة عن %1$s ولم تجده. %2$s موجود في هذا الإصدار ويستبدل فئات Minecraft بنسخه، لذا فهو على الأرجح أقدم من Forge أو من أحد المودات. عطّل OptiFine (للأداء والشيدرات: Embeddium + Oculus) أو استخدم Forge أقدم.</string>
+    <string name="bl_optifine_forge_aviso_titulo">OptiFine غير متوافق مع هذا Forge</string>
+    <string name="bl_optifine_forge_aviso_mensagem">Forge %1$s أحدث من اللازم لـ %2$s، الذي يعمل فقط حتى Forge %3$s. ستتعطل اللعبة على الأرجح أثناء التحميل.
+
+عطّل OptiFine للعب الآن (للأداء والشيدرات: Embeddium + Oculus) أو أنشئ الإصدار من جديد مع Forge %3$s أو أقدم.</string>
+    <string name="bl_optifine_forge_desativar_e_jogar">تعطيل OptiFine واللعب</string>
 </resources>

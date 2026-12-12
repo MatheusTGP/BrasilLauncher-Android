@@ -154,7 +154,21 @@ class ModLoaderPanel(private val binding: ViewModloaderPanelBinding) {
             install(activity, forge, null)
             return
         }
-        val compatible = forForge.filter { ForgeOptiFine.fitsForge(it, forge.label) }
+        val minimumOk = forForge.filter { ForgeOptiFine.fitsForge(it, forge.label) }
+        // O site só diz o Forge mínimo: tira as builds que sabidamente não rodam num Forge tão novo (ex.: I6 no 47.4.x)
+        val tooNew = minimumOk.mapNotNull { of -> OptiFineForgeLimits.limitFor(forge.minecraftVersion, of.label, forge.label)?.let { of to it } }
+        val compatible = minimumOk.filter { of -> tooNew.none { it.first === of } }
+        if (compatible.isEmpty() && tooNew.isNotEmpty()) {
+            val (of, limit) = tooNew.first()
+            AlertDialog.Builder(activity, R.style.CustomAlertDialogTheme)
+                .setTitle(R.string.bl_forge_optifine_titulo)
+                .setMessage(AppStrings.get(R.string.bl_optifine_forge_novo_demais, forge.label,
+                    of.label.removePrefix("OptiFine").trim(), limit.lastGoodForge))
+                .setPositiveButton(R.string.bl_instalar_so_forge) { _, _ -> install(activity, forge, null) }
+                .setNegativeButton(android.R.string.cancel, null)
+                .show()
+            return
+        }
         if (compatible.isEmpty()) {
             AlertDialog.Builder(activity, R.style.CustomAlertDialogTheme)
                 .setTitle(R.string.bl_forge_optifine_titulo)

@@ -1784,6 +1784,14 @@
     <string name="bl_crash_mixin_config">O mod %1$s (%2$s) não conseguiu alterar o jogo em %3$s (erro de mixin). Costuma ser a versão errada do mod para este Minecraft/loader, ou conflito com outro mod.</string>
     <string name="bl_crash_mixin_config_nojar">Os mixins de %1$s não conseguiram alterar o jogo em %2$s (erro de mixin). Costuma ser a versão errada de um mod para este Minecraft/loader, ou conflito entre mods.</string>
     <string name="bl_crash_btn_disable_optifine">Desativar OptiFine</string>
+    <string name="bl_optifine_forge_novo_demais">O Forge %1$s é novo demais para o OptiFine %2$s: esse OptiFine só funciona até o Forge %3$s e o jogo fecharia no carregamento. Escolha o Forge %3$s ou anterior para usar o OptiFine, ou instale só o Forge e use Embeddium + Oculus para desempenho e shaders.</string>
+    <string name="bl_crash_forge_novo_para_optifine">O Forge %1$s é novo demais para o %2$s. O OptiFine troca classes do Minecraft por cópias próprias mais antigas, e por isso %3$s (que este Forge usa) deixa de existir. Esse OptiFine só funciona até o Forge %4$s. Desative o OptiFine para jogar com este Forge (para desempenho e shaders: Embeddium + Oculus) ou crie a versão de novo com o Forge %4$s ou anterior.</string>
+    <string name="bl_crash_optifine_metodo_ausente">O jogo procurou %1$s e não achou. O %2$s está nesta versão e troca classes do Minecraft por cópias próprias, então quase certamente ele é mais antigo que o Forge ou que algum mod. Desative o OptiFine (para desempenho e shaders: Embeddium + Oculus) ou use um Forge mais antigo.</string>
+    <string name="bl_optifine_forge_aviso_titulo">OptiFine incompatível com este Forge</string>
+    <string name="bl_optifine_forge_aviso_mensagem">O Forge %1$s é novo demais para o %2$s, que só funciona até o Forge %3$s. O jogo quase certamente vai fechar no carregamento.
+
+Desative o OptiFine para jogar agora (para desempenho e shaders: Embeddium + Oculus) ou crie a versão de novo com o Forge %3$s ou anterior.</string>
+    <string name="bl_optifine_forge_desativar_e_jogar">Desativar OptiFine e jogar</string>
 
     <!-- Categorias de mods (Modrinth/CurseForge), filtro da tela de mods -->
     <string name="bl_mod_categoria_todas">Todas</string>

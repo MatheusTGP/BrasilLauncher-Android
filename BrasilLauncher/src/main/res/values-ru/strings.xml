@@ -1676,4 +1676,12 @@
     <string name="bl_crash_mixin_config">Мод %1$s (%2$s) не смог изменить игру в %3$s (ошибка mixin). Обычно это не та версия мода для этого Minecraft/загрузчика или конфликт с другим модом.</string>
     <string name="bl_crash_mixin_config_nojar">Mixin-ы из %1$s не смогли изменить игру в %2$s (ошибка mixin). Обычно это не та версия мода для этого Minecraft/загрузчика или конфликт между модами.</string>
     <string name="bl_crash_btn_disable_optifine">Отключить OptiFine</string>
+    <string name="bl_optifine_forge_novo_demais">Forge %1$s слишком новый для OptiFine %2$s: этот OptiFine работает только до Forge %3$s, и игра вылетит при загрузке. Выберите Forge %3$s или старше, чтобы использовать OptiFine, или установите только Forge и используйте Embeddium + Oculus для производительности и шейдеров.</string>
+    <string name="bl_crash_forge_novo_para_optifine">Forge %1$s слишком новый для %2$s. OptiFine заменяет классы Minecraft своими более старыми копиями, поэтому %3$s (который использует этот Forge) больше не существует. Этот OptiFine работает только до Forge %4$s. Отключите OptiFine, чтобы играть с этим Forge (для производительности и шейдеров: Embeddium + Oculus), или создайте версию заново с Forge %4$s или старше.</string>
+    <string name="bl_crash_optifine_metodo_ausente">Игра искала %1$s и не нашла. %2$s установлен в этой версии и заменяет классы Minecraft своими копиями, поэтому он почти наверняка старше Forge или одного из модов. Отключите OptiFine (для производительности и шейдеров: Embeddium + Oculus) или используйте более старый Forge.</string>
+    <string name="bl_optifine_forge_aviso_titulo">OptiFine несовместим с этим Forge</string>
+    <string name="bl_optifine_forge_aviso_mensagem">Forge %1$s слишком новый для %2$s, который работает только до Forge %3$s. Игра почти наверняка вылетит при загрузке.
+
+Отключите OptiFine, чтобы играть сейчас (для производительности и шейдеров: Embeddium + Oculus), или создайте версию заново с Forge %3$s или старше.</string>
+    <string name="bl_optifine_forge_desativar_e_jogar">Отключить OptiFine и играть</string>
 </resources>

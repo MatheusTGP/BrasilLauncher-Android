@@ -1676,4 +1676,12 @@
     <string name="bl_crash_mixin_config">Die Mod %1$s (%2$s) konnte das Spiel bei %3$s nicht verändern (Mixin-Fehler). Meist ist es die falsche Version der Mod für dieses Minecraft/diesen Loader oder ein Konflikt mit einer anderen Mod.</string>
     <string name="bl_crash_mixin_config_nojar">Die Mixins aus %1$s konnten das Spiel bei %2$s nicht verändern (Mixin-Fehler). Meist ist es die falsche Version einer Mod für dieses Minecraft/diesen Loader oder ein Konflikt zwischen Mods.</string>
     <string name="bl_crash_btn_disable_optifine">OptiFine deaktivieren</string>
+    <string name="bl_optifine_forge_novo_demais">Forge %1$s ist zu neu für OptiFine %2$s: Dieses OptiFine funktioniert nur bis Forge %3$s, das Spiel würde beim Laden abstürzen. Wähle Forge %3$s oder älter für OptiFine, oder installiere nur Forge und nutze Embeddium + Oculus für Leistung und Shader.</string>
+    <string name="bl_crash_forge_novo_para_optifine">Forge %1$s ist zu neu für %2$s. OptiFine ersetzt Minecraft-Klassen durch eigene, ältere Kopien, daher existiert %3$s (von diesem Forge genutzt) nicht mehr. Dieses OptiFine funktioniert nur bis Forge %4$s. Deaktiviere OptiFine, um mit diesem Forge zu spielen (für Leistung und Shader: Embeddium + Oculus), oder erstelle die Version neu mit Forge %4$s oder älter.</string>
+    <string name="bl_crash_optifine_metodo_ausente">Das Spiel hat %1$s gesucht und nicht gefunden. %2$s ist in dieser Version und ersetzt Minecraft-Klassen durch eigene Kopien, daher ist es fast sicher älter als Forge oder eine Mod. Deaktiviere OptiFine (für Leistung und Shader: Embeddium + Oculus) oder nutze ein älteres Forge.</string>
+    <string name="bl_optifine_forge_aviso_titulo">OptiFine nicht kompatibel mit diesem Forge</string>
+    <string name="bl_optifine_forge_aviso_mensagem">Forge %1$s ist zu neu für %2$s, das nur bis Forge %3$s funktioniert. Das Spiel wird sehr wahrscheinlich beim Laden abstürzen.
+
+Deaktiviere OptiFine, um jetzt zu spielen (für Leistung und Shader: Embeddium + Oculus), oder erstelle die Version neu mit Forge %3$s oder älter.</string>
+    <string name="bl_optifine_forge_desativar_e_jogar">OptiFine deaktivieren und spielen</string>
 </resources>

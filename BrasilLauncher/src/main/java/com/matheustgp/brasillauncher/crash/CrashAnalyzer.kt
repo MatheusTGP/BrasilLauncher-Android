@@ -62,6 +62,13 @@ sealed class CrashIssue {
      * causa (ex.: `IllegalArgumentException: URI is not hierarchical`). O jogo costuma parar na tela da Mojang.
      */
     data class ModInitFailed(val modClass: String, val reason: String) : CrashIssue()
+
+    /**
+     * Um método ou campo do Minecraft que o jogo/mod chamou não existe (`NoSuchMethodError`/`NoSuchFieldError`).
+     * [owner] é a classe (null quando o Java só dá o nome do campo) e [member] o método/campo. Com OptiFine na pasta,
+     * quase sempre é ele substituindo a classe por uma versão mais antiga que a do Forge/mods.
+     */
+    data class MinecraftMemberMissing(val owner: String?, val member: String, val isField: Boolean) : CrashIssue()
 }
 
 data class CrashAnalysis(
@@ -69,6 +76,8 @@ data class CrashAnalysis(
     val gameDir: String?,
     val minecraftVersion: String?,
     val loader: String?,
+    /** Versão do loader ("47.4.29"), da linha "Minecraft Info" do log. */
+    val loaderVersion: String? = null,
     /** Nome da instância (pasta em `versions/`), da linha "Selected Minecraft version" do log. */
     val versionName: String? = null,
     val issues: List<CrashIssue>
@@ -83,7 +92,12 @@ object CrashAnalyzer {
     )
 
     private val GAME_PATH = Regex("""Game Path: (.+?) \(Isolation""")
-    private val MC_INFO = Regex("""Minecraft Info: ([^,\s]+)(?:, (\S+) - )?""")
+    private val MC_INFO = Regex("""Minecraft Info: ([^,\s]+)(?:, (\S+) - (\S+))?""")
+    // Java 17+: "NoSuchMethodError: 'net.minecraft.resources.ResourceLocation net.minecraft.resources.ResourceLocation.parse(java.lang.String)'"
+    // Java 8: "NoSuchMethodError: net.minecraft.util.ResourceLocation.parse(Ljava/lang/String;)..."
+    private val NO_SUCH_METHOD = Regex("""NoSuchMethodError: '?(?:[\w$.\[\]]+ )?([\w$./]+)\.([\w$<>]+)\(""")
+    // "NoSuchFieldError: f_12345_" ou (Java 21) "NoSuchFieldError: Class net.minecraft.X does not have member field 'int y'"
+    private val NO_SUCH_FIELD = Regex("""NoSuchFieldError: (?:Class ([\w$.]+) does not have member field '(?:\S+ )?([\w$]+)'|([\w$]+))""")
 
     // Forge/NeoForge (1.17+): "Mod ID: 'create', Requested by: 'foo', Expected range: '[1,)', Actual version: '[MISSING]'"
     private val FORGE_MISSING = Regex("""Mod ID: '([^']+)', Requested by: '([^']+)', Expected range: '[^']*', Actual version: '\[MISSING]'""")
@@ -237,6 +251,8 @@ object CrashAnalyzer {
             findMissingClasses(lines).take(3).forEach { issues += it }
         }
 
+        findMemberMissing(lines).take(2).forEach { issues += it }
+
         // Mod antigo que falhou ao iniciar: só se não há uma explicação melhor (classe ausente, dependência...)
         if (issues.isEmpty()) findModInitFailures(lines).take(2).forEach { issues += it }
 
@@ -245,6 +261,7 @@ object CrashAnalyzer {
             gameDir = GAME_PATH.find(log)?.groupValues?.get(1),
             minecraftVersion = mc?.groupValues?.get(1),
             loader = mc?.groupValues?.get(2)?.ifEmpty { null },
+            loaderVersion = mc?.groupValues?.get(3)?.ifEmpty { null },
             versionName = SELECTED_VERSION.find(log)?.groupValues?.get(1)?.trim(),
             issues = issues.toList()
         )
@@ -304,6 +321,27 @@ object CrashAnalyzer {
             // Fica com a linha mais completa (a do InvalidMixinException traz alvo e membro; a do "FAILED during" não)
             if (old == null || (old.target == null && target != null) || (old.member == null && member != null)) {
                 found[config] = CrashIssue.MixinConfigFailed(config, ref.groupValues[2], target ?: old?.target, member ?: old?.member)
+            }
+        }
+        return found.values.toList()
+    }
+
+    /** Métodos/campos do Minecraft que não existem (um por membro; o erro costuma sair repetido nos "Caused by"). */
+    private fun findMemberMissing(lines: List<String>): List<CrashIssue.MinecraftMemberMissing> {
+        val found = LinkedHashMap<String, CrashIssue.MinecraftMemberMissing>()
+        for (line in lines) {
+            NO_SUCH_METHOD.find(line)?.let { m ->
+                val owner = m.groupValues[1].replace('/', '.')
+                if (owner.startsWith("net.minecraft.") || owner.startsWith("com.mojang.")) {
+                    found.getOrPut("$owner#${m.groupValues[2]}") { CrashIssue.MinecraftMemberMissing(owner, m.groupValues[2], false) }
+                }
+            }
+            NO_SUCH_FIELD.find(line)?.let { m ->
+                val owner = m.groupValues[1].ifEmpty { null }
+                val name = m.groupValues[2].ifEmpty { m.groupValues[3] }
+                if (owner == null || owner.startsWith("net.minecraft.") || owner.startsWith("com.mojang.")) {
+                    found.getOrPut("$owner#$name") { CrashIssue.MinecraftMemberMissing(owner, name, true) }
+                }
             }
         }
         return found.values.toList()

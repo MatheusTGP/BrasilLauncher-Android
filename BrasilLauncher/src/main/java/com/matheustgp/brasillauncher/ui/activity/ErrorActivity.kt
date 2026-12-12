@@ -13,6 +13,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.LinearLayout
 import android.widget.TextView
+import com.matheustgp.brasillauncher.modloader.OptiFineForgeLimits
 import com.matheustgp.brasillauncher.crash.CrashAnalysis
 import com.matheustgp.brasillauncher.crash.CrashAnalyzer
 import com.matheustgp.brasillauncher.crash.CrashFixer
@@ -260,6 +261,7 @@ class ErrorActivity : BaseActivity() {
                     fixes += disableFix(gameDir, jar, getString(R.string.bl_crash_mixin_failed, issue.modId))
                 }
                 is CrashIssue.MixinConfigFailed -> mixinConfigFixes(gameDir, issue, modJars, optiFine, offered, fixes)
+                is CrashIssue.MinecraftMemberMissing -> memberMissingFixes(gameDir, analysis, issue, optiFine, offered, fixes)
                 is CrashIssue.ModFailed -> {
                     val jar = CrashFixer.findJarByModId(gameDir, issue.modId) ?: continue
                     fixes += disableFix(gameDir, jar, getString(R.string.bl_crash_mod_failed, issue.modId))
@@ -315,6 +317,34 @@ class ErrorActivity : BaseActivity() {
             jarFile == null -> fixes += Fix(getString(R.string.bl_crash_mixin_config_nojar, issue.config, where), null) { }
             modOffered -> fixes += Fix(getString(R.string.bl_crash_mixin_config, modLabel, jarFile.name, where), null) { }
             else -> fixes += disableWithDependentsFix(gameDir, jarFile.name, getString(R.string.bl_crash_mixin_config, modLabel, jarFile.name, where))
+        }
+    }
+
+    /**
+     * `NoSuchMethodError`/`NoSuchFieldError` numa classe do Minecraft com o OptiFine na pasta: o OptiFine troca a classe
+     * pela versão dele, mais antiga que a do Forge. Se é um par conhecido (tabela [OptiFineForgeLimits]), diz até qual
+     * Forge ele funciona. Sem OptiFine, não há o que oferecer (é um mod feito para outra versão do jogo/loader).
+     */
+    private fun memberMissingFixes(
+        gameDir: String,
+        analysis: CrashAnalysis,
+        issue: CrashIssue.MinecraftMemberMissing,
+        optiFine: ModJarInfo?,
+        offered: MutableSet<String>,
+        fixes: MutableList<Fix>
+    ) {
+        if (optiFine == null || !offered.add("disable:${optiFine.fileName}")) return
+        val member = (issue.owner?.substringAfterLast('.')?.plus(".") ?: "") + issue.member
+        val ofName = OptiFineForgeLimits.edition(optiFine.fileName)?.let { "OptiFine $it" } ?: optiFine.fileName
+        val isForge = analysis.loader?.equals("Forge", ignoreCase = true) == true
+        val limit = if (isForge) OptiFineForgeLimits.limitFor(analysis.minecraftVersion, optiFine.fileName, analysis.loaderVersion) else null
+        val msg = if (limit != null) {
+            getString(R.string.bl_crash_forge_novo_para_optifine, analysis.loaderVersion, ofName, member, limit.lastGoodForge)
+        } else {
+            getString(R.string.bl_crash_optifine_metodo_ausente, member, ofName)
+        }
+        fixes += Fix(msg, getString(R.string.bl_crash_btn_disable_optifine)) { row ->
+            toggleDisabled(gameDir, optiFine.fileName, row, msg, disable = true)
         }
     }
 

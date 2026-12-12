@@ -1676,4 +1676,12 @@
     <string name="bl_crash_mixin_config">Le mod %1$s (%2$s) n\'a pas pu modifier le jeu dans %3$s (erreur de mixin). C\'est souvent la mauvaise version du mod pour ce Minecraft/loader, ou un conflit avec un autre mod.</string>
     <string name="bl_crash_mixin_config_nojar">Les mixins de %1$s n\'ont pas pu modifier le jeu dans %2$s (erreur de mixin). C\'est souvent la mauvaise version d\'un mod pour ce Minecraft/loader, ou un conflit entre mods.</string>
     <string name="bl_crash_btn_disable_optifine">Désactiver OptiFine</string>
+    <string name="bl_optifine_forge_novo_demais">Forge %1$s est trop récent pour OptiFine %2$s : cet OptiFine ne fonctionne que jusqu\'à Forge %3$s et le jeu planterait au chargement. Choisissez Forge %3$s ou antérieur pour utiliser OptiFine, ou installez seulement Forge et utilisez Embeddium + Oculus pour les performances et les shaders.</string>
+    <string name="bl_crash_forge_novo_para_optifine">Forge %1$s est trop récent pour %2$s. OptiFine remplace des classes de Minecraft par ses propres copies plus anciennes, donc %3$s (utilisé par ce Forge) n\'existe plus. Cet OptiFine ne fonctionne que jusqu\'à Forge %4$s. Désactivez OptiFine pour jouer avec ce Forge (performances et shaders : Embeddium + Oculus), ou recréez la version avec Forge %4$s ou antérieur.</string>
+    <string name="bl_crash_optifine_metodo_ausente">Le jeu a cherché %1$s sans le trouver. %2$s est dans cette version et remplace des classes de Minecraft par ses propres copies, il est donc presque certainement plus ancien que Forge ou qu\'un des mods. Désactivez OptiFine (performances et shaders : Embeddium + Oculus) ou utilisez un Forge plus ancien.</string>
+    <string name="bl_optifine_forge_aviso_titulo">OptiFine incompatible avec ce Forge</string>
+    <string name="bl_optifine_forge_aviso_mensagem">Forge %1$s est trop récent pour %2$s, qui ne fonctionne que jusqu\'à Forge %3$s. Le jeu va très probablement planter au chargement.
+
+Désactivez OptiFine pour jouer maintenant (performances et shaders : Embeddium + Oculus), ou recréez la version avec Forge %3$s ou antérieur.</string>
+    <string name="bl_optifine_forge_desativar_e_jogar">Désactiver OptiFine et jouer</string>
 </resources>
