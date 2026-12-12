@@ -1665,4 +1665,15 @@
     <string name="bl_update_download_falhou">Không thể tải bản cập nhật: %s</string>
     <string name="bl_update_soma_invalida">Tệp đã tải không khớp với mã SHA-256 của bản phát hành.</string>
     <string name="bl_update_permitir_instalacao">Hãy cho phép BrasilLauncher cài ứng dụng, rồi quay lại để hoàn tất cập nhật.</string>
+    <string name="bl_mods_duplicados_titulo">Mod bị trùng</string>
+    <string name="bl_mods_duplicados_item">%1$s: %2$s (mới nhất) và %3$s</string>
+    <string name="bl_mods_duplicados_mensagem">Phiên bản này có cùng một mod trong nhiều tệp. Như vậy trò chơi thường bị lỗi hoặc tải sai phiên bản:\n\n%1$s\n\nTắt các phiên bản cũ sẽ chỉ giữ bản mới nhất (tệp được đổi thành .disabled và có thể bật lại trong màn hình mod).</string>
+    <string name="bl_mods_duplicados_desativar">Tắt bản cũ</string>
+    <string name="bl_mods_duplicados_feito">Đã tắt: %1$s</string>
+    <string name="bl_crash_duplicate_mod">Mod %1$s được cài hai lần: %2$s (mới nhất) và %3$s. Hai phiên bản của cùng một mod làm trò chơi bị lỗi; hãy tắt bản cũ.</string>
+    <string name="bl_crash_mixin_optifine">Mod %1$s (%2$s) không thể thay đổi trò chơi tại %3$s (lỗi mixin). OptiFine đang có trong phiên bản này và viết lại phần đó của trò chơi, nên hai thứ gần như chắc chắn không tương thích. Hãy gỡ OptiFine (để có hiệu năng và shader, dùng Embeddium + Oculus) hoặc tắt mod.</string>
+    <string name="bl_crash_mixin_optifine_nojar">Các mixin trong %1$s không thể thay đổi trò chơi tại %2$s. OptiFine đang có trong phiên bản này và viết lại phần đó của trò chơi, nên gần như chắc chắn nó không tương thích với mod đó. Hãy gỡ OptiFine (để có hiệu năng và shader, dùng Embeddium + Oculus).</string>
+    <string name="bl_crash_mixin_config">Mod %1$s (%2$s) không thể thay đổi trò chơi tại %3$s (lỗi mixin). Thường là do sai phiên bản mod cho Minecraft/loader này, hoặc xung đột với mod khác.</string>
+    <string name="bl_crash_mixin_config_nojar">Các mixin trong %1$s không thể thay đổi trò chơi tại %2$s (lỗi mixin). Thường là do sai phiên bản mod cho Minecraft/loader này, hoặc xung đột giữa các mod.</string>
+    <string name="bl_crash_btn_disable_optifine">Tắt OptiFine</string>
 </resources>

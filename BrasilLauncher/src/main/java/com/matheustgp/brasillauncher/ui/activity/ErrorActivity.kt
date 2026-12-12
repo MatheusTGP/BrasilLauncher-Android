@@ -18,6 +18,8 @@ import com.matheustgp.brasillauncher.crash.CrashAnalyzer
 import com.matheustgp.brasillauncher.crash.CrashFixer
 import com.matheustgp.brasillauncher.crash.CrashIssue
 import com.matheustgp.brasillauncher.crash.ModDependencies
+import com.matheustgp.brasillauncher.crash.ModJarInfo
+import com.matheustgp.brasillauncher.crash.ModJarReader
 import com.matheustgp.brasillauncher.feature.version.VersionsManager
 import com.matheustgp.brasillauncher.modpack.JarModStack
 import android.view.WindowManager
@@ -152,6 +154,20 @@ class ErrorActivity : BaseActivity() {
         val gameDir = analysis.gameDir
         val fixes = ArrayList<Fix>()
         val offered = HashSet<String>()
+        // Os jars de mods/ (ids, versão, OptiFine): para os duplicados e para os erros de mixin
+        val modJars = gameDir?.let { runCatching { ModJarReader.readDir(CrashFixer.modsDir(it)) }.getOrNull() }.orEmpty()
+        // O mesmo mod em mais de um arquivo: vem primeiro, porque sozinho já derruba o jogo
+        if (gameDir != null) {
+            for (dup in ModJarReader.duplicates(modJars)) {
+                val older = dup.older.map { it.fileName }
+                val msg = getString(R.string.bl_crash_duplicate_mod, dup.label, dup.newest.fileName, older.joinToString(", "))
+                fixes += Fix(msg, getString(R.string.bl_crash_btn_disable_n, older.size.toString())) { row ->
+                    toggleManyDisabled(gameDir, older, row, msg, disable = true)
+                }
+                older.forEach { offered += "disable:$it" }
+            }
+        }
+        val optiFine = modJars.firstOrNull { it.isOptiFine }
         for (issue in analysis.issues) {
             if (issue is CrashIssue.MissingClass) {
                 val msg = issue.culprit?.let { getString(R.string.bl_crash_missing_class, it, issue.className) }
@@ -240,8 +256,10 @@ class ErrorActivity : BaseActivity() {
                 }
                 is CrashIssue.MixinFailed -> {
                     val jar = CrashFixer.findJarByModId(gameDir, issue.modId) ?: continue
+                    if (!offered.add("disable:$jar")) continue
                     fixes += disableFix(gameDir, jar, getString(R.string.bl_crash_mixin_failed, issue.modId))
                 }
+                is CrashIssue.MixinConfigFailed -> mixinConfigFixes(gameDir, issue, modJars, optiFine, offered, fixes)
                 is CrashIssue.ModFailed -> {
                     val jar = CrashFixer.findJarByModId(gameDir, issue.modId) ?: continue
                     fixes += disableFix(gameDir, jar, getString(R.string.bl_crash_mod_failed, issue.modId))
@@ -252,7 +270,54 @@ class ErrorActivity : BaseActivity() {
         return fixes
     }
 
-    /** Desativa [jar] e os mods de mods/ que dependem dele (senão o jogo falharia de novo por dependência ausente). */
+    /**
+     * Mixin do Forge/NeoForge que não se aplicou: diz qual mod é (pelo jar que traz o config) e onde falhou. Com o OptiFine
+     * na pasta e o alvo sendo uma classe do Minecraft, a causa quase certa é o OptiFine, que reescreve essas classes.
+     */
+    private fun mixinConfigFixes(
+        gameDir: String,
+        issue: CrashIssue.MixinConfigFailed,
+        modJars: List<ModJarInfo>,
+        optiFine: ModJarInfo?,
+        offered: MutableSet<String>,
+        fixes: MutableList<Fix>
+    ) {
+        // Com duplicados, o config está nos dois jars: o que conta é o que vai ficar (o mais novo, ainda não oferecido)
+        val candidates = runCatching { ModJarReader.findJarsWithMixinConfig(CrashFixer.modsDir(gameDir), issue.config) }.getOrDefault(emptyList())
+        val jarFile = candidates.firstOrNull { "disable:${it.name}" !in offered } ?: candidates.firstOrNull()
+        val mod = jarFile?.let { f -> modJars.firstOrNull { it.fileName == f.name } }
+        val modLabel = mod?.label ?: issue.config.removeSuffix(".json").removeSuffix(".mixins").substringBefore('.')
+        val target = issue.target?.substringAfterLast('.') ?: issue.mixin?.substringAfterLast('.') ?: issue.config
+        val where = if (issue.member != null) "$target (${issue.member})" else target
+        val targetsMinecraft = issue.target == null || issue.target.startsWith("net.minecraft.") || issue.target.startsWith("com.mojang.")
+        val optiFineIsCulprit = optiFine != null && targetsMinecraft && mod?.isOptiFine != true
+        if (!offered.add("mixin:${issue.config}")) return
+        val modOffered = jarFile == null || "disable:${jarFile.name}" in offered
+        jarFile?.let { offered += "disable:${it.name}" }
+
+        if (optiFineIsCulprit) {
+            val msg = if (jarFile == null) getString(R.string.bl_crash_mixin_optifine_nojar, issue.config, where)
+            else getString(R.string.bl_crash_mixin_optifine, modLabel, jarFile.name, where)
+            // Primeiro tirar o OptiFine (o mod é o que o jogador quer); depois, a alternativa de tirar o mod
+            if (offered.add("disable:${optiFine!!.fileName}")) {
+                fixes += Fix(msg, getString(R.string.bl_crash_btn_disable_optifine)) { row ->
+                    toggleDisabled(gameDir, optiFine.fileName, row, msg, disable = true)
+                }
+                if (!modOffered) fixes += disableWithDependentsFix(gameDir, jarFile!!.name, getString(R.string.bl_crash_or_disable_mod, modLabel))
+            } else if (!modOffered) {
+                fixes += disableWithDependentsFix(gameDir, jarFile!!.name, msg)
+            } else {
+                fixes += Fix(msg, null) { }
+            }
+            return
+        }
+        when {
+            jarFile == null -> fixes += Fix(getString(R.string.bl_crash_mixin_config_nojar, issue.config, where), null) { }
+            modOffered -> fixes += Fix(getString(R.string.bl_crash_mixin_config, modLabel, jarFile.name, where), null) { }
+            else -> fixes += disableWithDependentsFix(gameDir, jarFile.name, getString(R.string.bl_crash_mixin_config, modLabel, jarFile.name, where))
+        }
+    }
+
     /** Mensagem de mod com nativa: com o nome da biblioteca quando o log traz. */
     private fun nativeMessage(jar: String, library: String?): String =
         if (library != null) getString(R.string.bl_crash_native_mod_lib, jar, library)
@@ -266,6 +331,7 @@ class ErrorActivity : BaseActivity() {
         com.matheustgp.brasillauncher.utils.Logging.i("CrashNative", "Biblioteca nativa faltando: ${library ?: "(nome desconhecido)"} (mod $jar)")
     }
 
+    /** Desativa [jar] e os mods de mods/ que dependem dele (senão o jogo falharia de novo por dependência ausente). */
     private fun disableWithDependentsFix(gameDir: String, jar: String, message: String): Fix {
         val deps = runCatching { ModDependencies.dependentsInDir(CrashFixer.modsDir(gameDir), jar) }.getOrDefault(emptyList())
         if (deps.isEmpty()) return disableFix(gameDir, jar, message)

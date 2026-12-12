@@ -1772,4 +1772,15 @@
     <string name="bl_hang_wait">Keep waiting</string>
     <string name="bl_hang_close">Close and see the log</string>
     <string name="bl_hang_error">The game was stuck without progress and was closed. If this keeps happening, change the renderer of this instance (for example to GL4ES/Krypton or MobileGlues) or lower the RAM. The game log is below.</string>
+    <string name="bl_mods_duplicados_titulo">Duplicate mods</string>
+    <string name="bl_mods_duplicados_item">%1$s: %2$s (newest) and %3$s</string>
+    <string name="bl_mods_duplicados_mensagem">This version has the same mod in more than one file. The game usually crashes or loads the wrong version like this:\n\n%1$s\n\nDisabling the old versions keeps only the newest one (the files are renamed to .disabled and can be turned back on in the mods screen).</string>
+    <string name="bl_mods_duplicados_desativar">Disable old versions</string>
+    <string name="bl_mods_duplicados_feito">Disabled: %1$s</string>
+    <string name="bl_crash_duplicate_mod">The mod %1$s is installed twice: %2$s (newest) and %3$s. Two versions of the same mod make the game crash; disable the old one.</string>
+    <string name="bl_crash_mixin_optifine">The mod %1$s (%2$s) could not change the game at %3$s (mixin error). OptiFine is installed in this version and rewrites that part of the game, so the two are almost certainly incompatible. Remove OptiFine (for performance and shaders, use Embeddium + Oculus) or disable the mod.</string>
+    <string name="bl_crash_mixin_optifine_nojar">The mixins in %1$s could not change the game at %2$s. OptiFine is installed in this version and rewrites that part of the game, so it is almost certainly incompatible with that mod. Remove OptiFine (for performance and shaders, use Embeddium + Oculus).</string>
+    <string name="bl_crash_mixin_config">The mod %1$s (%2$s) could not change the game at %3$s (mixin error). It is usually the wrong version of the mod for this Minecraft/loader, or a conflict with another mod.</string>
+    <string name="bl_crash_mixin_config_nojar">The mixins in %1$s could not change the game at %2$s (mixin error). It is usually the wrong version of a mod for this Minecraft/loader, or a conflict between mods.</string>
+    <string name="bl_crash_btn_disable_optifine">Disable OptiFine</string>
 </resources>

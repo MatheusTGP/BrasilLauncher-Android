@@ -1665,4 +1665,15 @@
     <string name="bl_update_download_falhou">Impossible de télécharger la mise à jour : %s</string>
     <string name="bl_update_soma_invalida">Le fichier téléchargé ne correspond pas à la somme SHA-256 de la release.</string>
     <string name="bl_update_permitir_instalacao">Autorisez BrasilLauncher à installer des applications, puis revenez pour terminer la mise à jour.</string>
+    <string name="bl_mods_duplicados_titulo">Mods en double</string>
+    <string name="bl_mods_duplicados_item">%1$s : %2$s (le plus récent) et %3$s</string>
+    <string name="bl_mods_duplicados_mensagem">Cette version contient le même mod dans plusieurs fichiers. Le jeu plante souvent ou charge la mauvaise version :\n\n%1$s\n\nDésactiver les anciennes versions ne garde que la plus récente (les fichiers deviennent .disabled et peuvent être réactivés dans l\'écran des mods).</string>
+    <string name="bl_mods_duplicados_desativar">Désactiver les anciennes</string>
+    <string name="bl_mods_duplicados_feito">Désactivé : %1$s</string>
+    <string name="bl_crash_duplicate_mod">Le mod %1$s est installé deux fois : %2$s (le plus récent) et %3$s. Deux versions du même mod font planter le jeu ; désactivez l\'ancienne.</string>
+    <string name="bl_crash_mixin_optifine">Le mod %1$s (%2$s) n\'a pas pu modifier le jeu dans %3$s (erreur de mixin). OptiFine est installé dans cette version et réécrit cette partie du jeu : les deux sont presque certainement incompatibles. Retirez OptiFine (pour les performances et les shaders, utilisez Embeddium + Oculus) ou désactivez le mod.</string>
+    <string name="bl_crash_mixin_optifine_nojar">Les mixins de %1$s n\'ont pas pu modifier le jeu dans %2$s. OptiFine est installé dans cette version et réécrit cette partie du jeu : il est presque certainement incompatible avec ce mod. Retirez OptiFine (pour les performances et les shaders, utilisez Embeddium + Oculus).</string>
+    <string name="bl_crash_mixin_config">Le mod %1$s (%2$s) n\'a pas pu modifier le jeu dans %3$s (erreur de mixin). C\'est souvent la mauvaise version du mod pour ce Minecraft/loader, ou un conflit avec un autre mod.</string>
+    <string name="bl_crash_mixin_config_nojar">Les mixins de %1$s n\'ont pas pu modifier le jeu dans %2$s (erreur de mixin). C\'est souvent la mauvaise version d\'un mod pour ce Minecraft/loader, ou un conflit entre mods.</string>
+    <string name="bl_crash_btn_disable_optifine">Désactiver OptiFine</string>
 </resources>

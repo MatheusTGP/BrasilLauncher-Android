@@ -40,6 +40,13 @@ sealed class CrashIssue {
     /** Um mixin do mod [modId] não pôde ser aplicado em outro mod/classe (incompatibilidade entre mods). */
     data class MixinFailed(val modId: String) : CrashIssue()
 
+    /**
+     * A configuração de mixins [config] (ex.: `changed.mixins.json`) não se aplicou: o mixin [mixin] não achou o que
+     * procurava em [target] (ex.: `net.minecraft.client.renderer.LevelRenderer`). [member] é o método/campo que faltou
+     * (`m_194362_`), quando o erro diz. Quem tem acesso a `mods/` acha o jar pelo arquivo do config.
+     */
+    data class MixinConfigFailed(val config: String, val mixin: String?, val target: String?, val member: String?) : CrashIssue()
+
     /** O Forge/Fabric informou que o mod [modId] falhou ao carregar. */
     data class ModFailed(val modId: String) : CrashIssue()
 
@@ -89,6 +96,17 @@ object CrashAnalyzer {
     private val CLASS_VERSION = Regex("""UnsupportedClassVersionError: \S+ has been compiled by a more recent version of the Java Runtime \(class file version (\d+)""")
     // "Mixin apply for mod legacyskins failed ..." (Fabric/Forge com Mixin 0.8)
     private val MIXIN_FAILED = Regex("""Mixin apply for mod (\S+) failed""")
+    // Linhas de erro do Mixin (Forge/NeoForge/Fabric): onde procurar "config.json:Mixin"
+    private val MIXIN_ERROR_LINE = Regex("""InvalidMixinException|MixinApplyError|InvalidInjectionException|InjectionError|MixinTransformerError|Mixin apply (?:for mod \S+ )?failed|FAILED during|Critical injection failure""")
+    // "changed.mixins.json:client.LevelRendererMixin" (config e mixin)
+    private val MIXIN_REF = Regex("""([\w\-/.]+\.json):([\w$.]+)""")
+    private val MIXIN_TARGET = listOf(
+        Regex("""target class ([\w$./]+?)\.?(?:\s|$)"""),
+        Regex("""\.json:[\w$.]+ -> ([\w$./]+)"""),
+        Regex("""in target ([\w$./]+)""")
+    )
+    // "@Shadow method m_194362_", "@Shadow field foo", "@Inject ... target method bar"
+    private val MIXIN_MEMBER = Regex("""@\w+ (?:method|field) ([\w$<>]+)""")
     private val PROVIDED_BY = Regex("""provided by '([^']+)'""")
     private val SELECTED_VERSION = Regex("""Selected Minecraft version: (.+)""")
     private val NATIVE_FAIL = Regex("""UnsatisfiedLinkError|Failed loading native|Failed to load native""")
@@ -203,15 +221,19 @@ object CrashAnalyzer {
             .filter { it !in PLATFORM_IDS }
             .forEach { issues += CrashIssue.MixinFailed(it) }
 
+        // Mixin do Forge/NeoForge (o log não diz o mod, só o arquivo de config): "Mixin [changed.mixins.json:X] ... FAILED",
+        // "InvalidMixinException: @Shadow method m_194362_ in changed.mixins.json:X was not located in the target class ..."
+        findMixinConfigFailures(lines).take(3).forEach { issues += it }
+
         // Mod que falhou ao carregar, se ainda não explicado pelos casos acima
-        if (issues.none { it is CrashIssue.NativeMod || it is CrashIssue.NativeModIds || it is CrashIssue.NeedsNewerJava || it is CrashIssue.MixinFailed }) {
+        if (issues.none { it is CrashIssue.NativeMod || it is CrashIssue.NativeModIds || it is CrashIssue.NeedsNewerJava || it is CrashIssue.MixinFailed || it is CrashIssue.MixinConfigFailed }) {
             MOD_FAILED.findAll(log).map { it.groupValues[1] }.distinct().take(3)
                 .filter { it !in PLATFORM_IDS }
                 .forEach { issues += CrashIssue.ModFailed(it) }
         }
 
         // Classe que não existe: só é a explicação se nada mais específico foi achado
-        if (issues.none { it is CrashIssue.MissingDependency || it is CrashIssue.NativeMod || it is CrashIssue.NativeModIds || it is CrashIssue.NeedsNewerJava || it is CrashIssue.MixinFailed }) {
+        if (issues.none { it is CrashIssue.MissingDependency || it is CrashIssue.NativeMod || it is CrashIssue.NativeModIds || it is CrashIssue.NeedsNewerJava || it is CrashIssue.MixinFailed || it is CrashIssue.MixinConfigFailed }) {
             findMissingClasses(lines).take(3).forEach { issues += it }
         }
 
@@ -263,6 +285,28 @@ object CrashAnalyzer {
             if (topClass !in found) found[topClass] = reason
         }
         return found.map { (cls, reason) -> CrashIssue.ModInitFailed(cls, reason) }
+    }
+
+    /** Configs de mixin que falharam (uma por config; o alvo e o membro vêm da linha do erro ou das próximas). */
+    private fun findMixinConfigFailures(lines: List<String>): List<CrashIssue.MixinConfigFailed> {
+        val found = LinkedHashMap<String, CrashIssue.MixinConfigFailed>()
+        for ((i, line) in lines.withIndex()) {
+            if (!MIXIN_ERROR_LINE.containsMatchIn(line)) continue
+            val ref = MIXIN_REF.find(line) ?: continue
+            val config = ref.groupValues[1].substringAfterLast('/')
+            // Ignora refmaps e o próprio json do Mixin/loader
+            if (config.endsWith(".refmap.json") || config == "mixins.json") continue
+            val window = lines.subList(i, minOf(lines.size, i + 4))
+            val target = window.firstNotNullOfOrNull { l -> MIXIN_TARGET.firstNotNullOfOrNull { it.find(l)?.groupValues?.get(1) } }
+                ?.replace('/', '.')?.trimEnd('.')
+            val member = window.firstNotNullOfOrNull { MIXIN_MEMBER.find(it)?.groupValues?.get(1) }
+            val old = found[config]
+            // Fica com a linha mais completa (a do InvalidMixinException traz alvo e membro; a do "FAILED during" não)
+            if (old == null || (old.target == null && target != null) || (old.member == null && member != null)) {
+                found[config] = CrashIssue.MixinConfigFailed(config, ref.groupValues[2], target ?: old?.target, member ?: old?.member)
+            }
+        }
+        return found.values.toList()
     }
 
     /** Classes ausentes (sem repetir; o mesmo erro costuma sair duas vezes: o próprio e o "Caused by"). */

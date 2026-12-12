@@ -1665,4 +1665,15 @@
     <string name="bl_update_download_falhou">無法下載更新：%s</string>
     <string name="bl_update_soma_invalida">下載的檔案與發布的 SHA-256 校驗碼不一致。</string>
     <string name="bl_update_permitir_instalacao">請允許 BrasilLauncher 安裝應用程式，然後返回以完成更新。</string>
+    <string name="bl_mods_duplicados_titulo">模組重複</string>
+    <string name="bl_mods_duplicados_item">%1$s：%2$s（最新）和 %3$s</string>
+    <string name="bl_mods_duplicados_mensagem">此版本中同一個模組存在於多個檔案中。這樣遊戲通常會當機或載入錯誤的版本：\n\n%1$s\n\n停用舊版本後只保留最新的（檔案改名為 .disabled，可在模組畫面重新啟用）。</string>
+    <string name="bl_mods_duplicados_desativar">停用舊版本</string>
+    <string name="bl_mods_duplicados_feito">已停用：%1$s</string>
+    <string name="bl_crash_duplicate_mod">模組 %1$s 安裝了兩次：%2$s（最新）和 %3$s。同一模組的兩個版本會讓遊戲當機，請停用舊版本。</string>
+    <string name="bl_crash_mixin_optifine">模組 %1$s（%2$s）無法在 %3$s 處修改遊戲（mixin 錯誤）。此版本裝有 OptiFine，它會重寫遊戲的這一部分，因此兩者幾乎肯定不相容。請移除 OptiFine（需要效能和光影請用 Embeddium + Oculus）或停用該模組。</string>
+    <string name="bl_crash_mixin_optifine_nojar">%1$s 中的 mixin 無法在 %2$s 處修改遊戲。此版本裝有 OptiFine，它會重寫遊戲的這一部分，因此幾乎肯定與該模組不相容。請移除 OptiFine（需要效能和光影請用 Embeddium + Oculus）。</string>
+    <string name="bl_crash_mixin_config">模組 %1$s（%2$s）無法在 %3$s 處修改遊戲（mixin 錯誤）。通常是模組版本與此 Minecraft/載入器不符，或與其他模組衝突。</string>
+    <string name="bl_crash_mixin_config_nojar">%1$s 中的 mixin 無法在 %2$s 處修改遊戲（mixin 錯誤）。通常是某個模組版本與此 Minecraft/載入器不符，或模組之間衝突。</string>
+    <string name="bl_crash_btn_disable_optifine">停用 OptiFine</string>
 </resources>

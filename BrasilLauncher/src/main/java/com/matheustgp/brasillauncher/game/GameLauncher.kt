@@ -58,6 +58,17 @@ class GameLauncher private constructor() {
             return
         }
 
+        // O mesmo mod em duas versões na pasta mods/ (ex.: Changed 0.15.0 e 0.15.7): avisa antes e oferece desativar as antigas
+        DuplicateModsCheck.checkBeforeLaunch(context, version) {
+            preLaunchChecked(context, version, callback)
+        }
+    }
+
+    private fun preLaunchChecked(
+        context: Context,
+        version: Version,
+        callback: PreLaunchCallback
+    ) {
         val networkAvailable = NetworkUtils.isNetworkAvailable(context)
 
         // Função interna que executa o launch real após login/download

@@ -1665,4 +1665,15 @@
     <string name="bl_update_download_falhou">تعذّر تنزيل التحديث: %s</string>
     <string name="bl_update_soma_invalida">الملف المنزَّل لا يطابق مجموع SHA-256 للإصدار.</string>
     <string name="bl_update_permitir_instalacao">اسمح لـ BrasilLauncher بتثبيت التطبيقات ثم عُد لإكمال التحديث.</string>
+    <string name="bl_mods_duplicados_titulo">مودات مكررة</string>
+    <string name="bl_mods_duplicados_item">%1$s: %2$s (الأحدث) و %3$s</string>
+    <string name="bl_mods_duplicados_mensagem">يحتوي هذا الإصدار على نفس المود في أكثر من ملف. بهذا الشكل تتعطل اللعبة عادةً أو تحمّل الإصدار الخطأ:\n\n%1$s\n\nتعطيل الإصدارات القديمة يُبقي الأحدث فقط (تتحول الملفات إلى .disabled ويمكن إعادة تفعيلها من شاشة المودات).</string>
+    <string name="bl_mods_duplicados_desativar">تعطيل القديمة</string>
+    <string name="bl_mods_duplicados_feito">تم التعطيل: %1$s</string>
+    <string name="bl_crash_duplicate_mod">المود %1$s مثبّت مرتين: %2$s (الأحدث) و %3$s. وجود إصدارين من نفس المود يعطّل اللعبة؛ عطّل القديم.</string>
+    <string name="bl_crash_mixin_optifine">لم يتمكن المود %1$s (%2$s) من تعديل اللعبة في %3$s (خطأ mixin). OptiFine مثبّت في هذا الإصدار ويعيد كتابة هذا الجزء من اللعبة، لذا فهما غير متوافقين بشكل شبه مؤكد. أزل OptiFine (للأداء والشيدرات استخدم Embeddium + Oculus) أو عطّل المود.</string>
+    <string name="bl_crash_mixin_optifine_nojar">لم تتمكن mixins الموجودة في %1$s من تعديل اللعبة في %2$s. OptiFine مثبّت في هذا الإصدار ويعيد كتابة هذا الجزء من اللعبة، لذا فهو غير متوافق مع ذلك المود بشكل شبه مؤكد. أزل OptiFine (للأداء والشيدرات استخدم Embeddium + Oculus).</string>
+    <string name="bl_crash_mixin_config">لم يتمكن المود %1$s (%2$s) من تعديل اللعبة في %3$s (خطأ mixin). غالبًا يكون إصدار المود خاطئًا لهذا الـ Minecraft/المحمّل، أو هناك تعارض مع مود آخر.</string>
+    <string name="bl_crash_mixin_config_nojar">لم تتمكن mixins الموجودة في %1$s من تعديل اللعبة في %2$s (خطأ mixin). غالبًا يكون إصدار أحد المودات خاطئًا لهذا الـ Minecraft/المحمّل، أو هناك تعارض بين المودات.</string>
+    <string name="bl_crash_btn_disable_optifine">تعطيل OptiFine</string>
 </resources>

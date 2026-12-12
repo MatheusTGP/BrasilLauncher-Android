@@ -1769,4 +1769,15 @@
     <string name="bl_hang_wait">Continuar esperando</string>
     <string name="bl_hang_close">Fechar e ver o log</string>
     <string name="bl_hang_error">O jogo ficou parado sem avançar e foi fechado. Se isso continuar, troque o renderizador desta instância (por exemplo para GL4ES/Krypton ou MobileGlues) ou diminua a RAM. O log do jogo está abaixo.</string>
+    <string name="bl_mods_duplicados_titulo">Mods duplicados</string>
+    <string name="bl_mods_duplicados_item">%1$s: %2$s (mais novo) e %3$s</string>
+    <string name="bl_mods_duplicados_mensagem">Esta versão tem o mesmo mod em mais de um arquivo. Assim o jogo costuma fechar com erro ou carregar a versão errada:\n\n%1$s\n\nDesativar as versões antigas deixa só a mais nova (os arquivos viram .disabled e dá para reativar na tela de mods).</string>
+    <string name="bl_mods_duplicados_desativar">Desativar as antigas</string>
+    <string name="bl_mods_duplicados_feito">Desativado: %1$s</string>
+    <string name="bl_crash_duplicate_mod">O mod %1$s está instalado duas vezes: %2$s (mais novo) e %3$s. Duas versões do mesmo mod derrubam o jogo; desative a antiga.</string>
+    <string name="bl_crash_mixin_optifine">O mod %1$s (%2$s) não conseguiu alterar o jogo em %3$s (erro de mixin). O OptiFine está nesta versão e reescreve essa parte do jogo, então os dois quase certamente são incompatíveis. Tire o OptiFine (para desempenho e shaders, use Embeddium + Oculus) ou desative o mod.</string>
+    <string name="bl_crash_mixin_optifine_nojar">Os mixins de %1$s não conseguiram alterar o jogo em %2$s. O OptiFine está nesta versão e reescreve essa parte do jogo, então quase certamente é incompatível com esse mod. Tire o OptiFine (para desempenho e shaders, use Embeddium + Oculus).</string>
+    <string name="bl_crash_mixin_config">O mod %1$s (%2$s) não conseguiu alterar o jogo em %3$s (erro de mixin). Costuma ser a versão errada do mod para este Minecraft/loader, ou conflito com outro mod.</string>
+    <string name="bl_crash_mixin_config_nojar">Os mixins de %1$s não conseguiram alterar o jogo em %2$s (erro de mixin). Costuma ser a versão errada de um mod para este Minecraft/loader, ou conflito entre mods.</string>
+    <string name="bl_crash_btn_disable_optifine">Desativar OptiFine</string>
 </resources>

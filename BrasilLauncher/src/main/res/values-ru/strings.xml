@@ -1665,4 +1665,15 @@
     <string name="bl_update_download_falhou">Не удалось скачать обновление: %s</string>
     <string name="bl_update_soma_invalida">Скачанный файл не совпадает с контрольной суммой SHA-256 релиза.</string>
     <string name="bl_update_permitir_instalacao">Разрешите BrasilLauncher устанавливать приложения и вернитесь, чтобы завершить обновление.</string>
+    <string name="bl_mods_duplicados_titulo">Повторяющиеся моды</string>
+    <string name="bl_mods_duplicados_item">%1$s: %2$s (новее) и %3$s</string>
+    <string name="bl_mods_duplicados_mensagem">В этой версии один и тот же мод лежит в нескольких файлах. Так игра обычно вылетает или загружает не ту версию:\n\n%1$s\n\nОтключение старых версий оставит только самую новую (файлы станут .disabled, их можно снова включить на экране модов).</string>
+    <string name="bl_mods_duplicados_desativar">Отключить старые</string>
+    <string name="bl_mods_duplicados_feito">Отключено: %1$s</string>
+    <string name="bl_crash_duplicate_mod">Мод %1$s установлен дважды: %2$s (новее) и %3$s. Две версии одного мода роняют игру; отключите старую.</string>
+    <string name="bl_crash_mixin_optifine">Мод %1$s (%2$s) не смог изменить игру в %3$s (ошибка mixin). В этой версии установлен OptiFine, который переписывает эту часть игры, поэтому они почти наверняка несовместимы. Уберите OptiFine (для производительности и шейдеров используйте Embeddium + Oculus) или отключите мод.</string>
+    <string name="bl_crash_mixin_optifine_nojar">Mixin-ы из %1$s не смогли изменить игру в %2$s. В этой версии установлен OptiFine, который переписывает эту часть игры, поэтому он почти наверняка несовместим с этим модом. Уберите OptiFine (для производительности и шейдеров используйте Embeddium + Oculus).</string>
+    <string name="bl_crash_mixin_config">Мод %1$s (%2$s) не смог изменить игру в %3$s (ошибка mixin). Обычно это не та версия мода для этого Minecraft/загрузчика или конфликт с другим модом.</string>
+    <string name="bl_crash_mixin_config_nojar">Mixin-ы из %1$s не смогли изменить игру в %2$s (ошибка mixin). Обычно это не та версия мода для этого Minecraft/загрузчика или конфликт между модами.</string>
+    <string name="bl_crash_btn_disable_optifine">Отключить OptiFine</string>
 </resources>
