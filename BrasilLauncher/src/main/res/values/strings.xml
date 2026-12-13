@@ -1901,4 +1901,34 @@ Disable OptiFine to play now (for performance and shaders: Embeddium + Oculus), 
     <string name="bl_otimizador_seu_aparelho">Your device</string>
     <string name="bl_otimizador_titulo">Optimization for this device</string>
     <string name="bl_otimizador_ver_e_aplicar">View and apply</string>
+
+    <!-- Player de música (media/) -->
+    <string name="bl_musica">Music</string>
+    <string name="bl_tile_musica">Music</string>
+    <string name="bl_musica_canal">Music player</string>
+    <string name="bl_musica_aleatorio">Shuffle</string>
+    <string name="bl_musica_repetir">Repeat</string>
+    <string name="bl_musica_anterior">Previous</string>
+    <string name="bl_musica_proxima">Next</string>
+    <string name="bl_musica_tocar">Play</string>
+    <string name="bl_musica_pausar">Pause</string>
+    <string name="bl_musica_nada_tocando">Nothing playing</string>
+    <string name="bl_musica_escolha_uma">Pick a song on the Music screen</string>
+    <string name="bl_musica_artista_desconhecido">Unknown artist</string>
+    <string name="bl_musica_aparelho">Device</string>
+    <string name="bl_musica_adicionar_pasta">Add folder</string>
+    <string name="bl_musica_remover_pasta">Remove folder</string>
+    <string name="bl_musica_remover_pasta_msg">Remove \"%1$s\" from the library? The files are not deleted.</string>
+    <string name="bl_musica_remover">Remove</string>
+    <string name="bl_musica_sem_permissao">Allow access to audio files to see the songs on your device. You can also add a folder.</string>
+    <string name="bl_musica_permitir">Allow access</string>
+    <string name="bl_musica_lendo">Reading songs…</string>
+    <string name="bl_musica_lendo_n">Reading songs… %1$d so far</string>
+    <string name="bl_musica_n_musicas">%1$d songs</string>
+    <string name="bl_musica_busca_vazia">No song matches the search.</string>
+    <string name="bl_musica_aparelho_vazio">No songs found on the device. Add a folder with your songs.</string>
+    <string name="bl_musica_pasta_vazia">No audio files in this folder.</string>
+    <string name="bl_musica_pesquisar">Search by title, artist or album</string>
+    <string name="bl_musica_capa">Song cover</string>
+    <string name="bl_musica_tocando_agora">Now playing</string>
 </resources>

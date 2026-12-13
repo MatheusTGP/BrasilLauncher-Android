@@ -279,6 +279,9 @@ kapt {
 dependencies {
     testImplementation("junit:junit:4.13.2")
     implementation("androidx.navigation:navigation-fragment-ktx:2.10.2")
+    // Player de música (com.matheustgp.brasillauncher.media): ExoPlayer + sessão/notificação do Media3
+    implementation("androidx.media3:media3-exoplayer:1.11.1")
+    implementation("androidx.media3:media3-session:1.11.1")
     implementation("javax.annotation:javax.annotation-api:1.3.2")
     implementation("commons-codec:commons-codec:1.23.0")
     // implementation("com.wu-man:android-bsf-api:3.1.3")

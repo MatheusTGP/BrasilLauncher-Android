@@ -1898,4 +1898,34 @@ Desative o OptiFine para jogar agora (para desempenho e shaders: Embeddium + Ocu
     <string name="bl_otimizador_seu_aparelho">Seu aparelho</string>
     <string name="bl_otimizador_titulo">Otimização para este aparelho</string>
     <string name="bl_otimizador_ver_e_aplicar">Ver e aplicar</string>
+
+    <!-- Player de música (media/) -->
+    <string name="bl_musica">Música</string>
+    <string name="bl_tile_musica">Música</string>
+    <string name="bl_musica_canal">Player de música</string>
+    <string name="bl_musica_aleatorio">Aleatório</string>
+    <string name="bl_musica_repetir">Repetir</string>
+    <string name="bl_musica_anterior">Anterior</string>
+    <string name="bl_musica_proxima">Próxima</string>
+    <string name="bl_musica_tocar">Tocar</string>
+    <string name="bl_musica_pausar">Pausar</string>
+    <string name="bl_musica_nada_tocando">Nada tocando</string>
+    <string name="bl_musica_escolha_uma">Escolha uma música na tela Música</string>
+    <string name="bl_musica_artista_desconhecido">Artista desconhecido</string>
+    <string name="bl_musica_aparelho">Aparelho</string>
+    <string name="bl_musica_adicionar_pasta">Adicionar pasta</string>
+    <string name="bl_musica_remover_pasta">Remover pasta</string>
+    <string name="bl_musica_remover_pasta_msg">Tirar \"%1$s\" da biblioteca? Os arquivos não são apagados.</string>
+    <string name="bl_musica_remover">Remover</string>
+    <string name="bl_musica_sem_permissao">Permita o acesso aos arquivos de áudio para ver as músicas do aparelho. Você também pode adicionar uma pasta.</string>
+    <string name="bl_musica_permitir">Permitir acesso</string>
+    <string name="bl_musica_lendo">Lendo músicas…</string>
+    <string name="bl_musica_lendo_n">Lendo músicas… %1$d até agora</string>
+    <string name="bl_musica_n_musicas">%1$d músicas</string>
+    <string name="bl_musica_busca_vazia">Nenhuma música combina com a busca.</string>
+    <string name="bl_musica_aparelho_vazio">Nenhuma música encontrada no aparelho. Adicione uma pasta com as suas músicas.</string>
+    <string name="bl_musica_pasta_vazia">Nenhum arquivo de áudio nesta pasta.</string>
+    <string name="bl_musica_pesquisar">Pesquisar por título, artista ou álbum</string>
+    <string name="bl_musica_capa">Capa da música</string>
+    <string name="bl_musica_tocando_agora">Tocando agora</string>
 </resources>

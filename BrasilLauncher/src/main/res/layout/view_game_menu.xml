@@ -173,6 +173,28 @@
                     android:textColor="@color/black_or_white"
                     android:textSize="@dimen/_10ssp"
                     android:textStyle="bold" />
+
+                <Space android:layout_width="@dimen/_8sdp" android:layout_height="match_parent" />
+
+                <!-- Painel de música no topo da tela -->
+                <com.matheustgp.brasillauncher.ui.view.AnimTextView
+                    android:id="@+id/game_music"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_game_tile"
+                    android:drawablePadding="@dimen/_6sdp"
+                    android:drawableTint="?attr/themeAccent"
+                    android:drawableTop="@drawable/ic_gm_music"
+                    android:gravity="center"
+                    android:maxLines="2"
+                    android:paddingHorizontal="@dimen/_4sdp"
+                    android:paddingVertical="@dimen/_10sdp"
+                    android:tag="popup_bg"
+                    android:text="@string/bl_tile_musica"
+                    android:textColor="@color/black_or_white"
+                    android:textSize="@dimen/_10ssp"
+                    android:textStyle="bold" />
             </LinearLayout>
 
             <LinearLayout

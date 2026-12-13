@@ -52,6 +52,11 @@ class MainActivity : BaseActivity() {
         }
         setupNavigation()
 
+        // Player de música: com o launcher aberto, o serviço sabe que o app está em uso (sem nenhuma tela, ele fecha).
+        // Só liga se a música já estiver tocando; senão o serviço sobe quando a primeira música tocar.
+        com.matheustgp.brasillauncher.media.client.MusicClient.register(this)
+        com.matheustgp.brasillauncher.media.client.MusicClient.connectIfRunning(this)
+
         // Pré-carrega, em segundo plano e com a tela já aberta, o que o "Jogar" vai precisar: o registro dos arquivos já
         // conferidos (milhares de linhas) e as contas. Assim o toque em "Jogar" não espera por eles.
         binding.root.postDelayed({
@@ -162,5 +167,6 @@ class MainActivity : BaseActivity() {
     override fun onDestroy() {
         super.onDestroy()
         binding.progressLayout.clearListener()
+        com.matheustgp.brasillauncher.media.client.MusicClient.unregister(this)
     }
 }

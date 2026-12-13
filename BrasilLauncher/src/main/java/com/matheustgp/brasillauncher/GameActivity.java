@@ -125,6 +125,8 @@ public class GameActivity extends BaseActivity implements ControlButtonMenuListe
     private Version minecraftVersion;
     /** Gaveta de arquivos + arrastar e soltar para dentro do jogo (monta a tela só quando abre) */
     private com.matheustgp.brasillauncher.gamefiles.GameFilesController mFilesController;
+    /** Painel de música do topo; também mantém a música tocando enquanto o jogo está aberto. */
+    private com.matheustgp.brasillauncher.media.ui.GameMusicPanel mMusicPanel;
     private androidx.activity.result.ActivityResultLauncher<Intent> mLanVpnLauncher;
 
     private ViewGameMenuBinding mGameMenuBinding;
@@ -268,6 +270,8 @@ public class GameActivity extends BaseActivity implements ControlButtonMenuListe
                     () -> minecraftVersion.getGameDir(),
                     () -> minecraftVersion.getVersionInfo() != null
                             ? minecraftVersion.getVersionInfo().getMinecraftVersion() : minecraftVersion.getVersionName());
+
+            mMusicPanel = new com.matheustgp.brasillauncher.media.ui.GameMusicPanel(this, binding.mainMusicView);
 
             binding.mainDrawerOptions.closeDrawers();
 
@@ -821,6 +825,7 @@ public class GameActivity extends BaseActivity implements ControlButtonMenuListe
         LanManager.INSTANCE.detach(this);
         LanNearby.INSTANCE.disableMulticast();
         if (mMenuSettingsInitListener != null) mMenuSettingsInitListener.closeSpinner();
+        if (mMusicPanel != null) mMusicPanel.release();
         CallbackBridge.removeGrabListener(binding.mainTouchpad);
         CallbackBridge.removeGrabListener(binding.mainGameRenderView);
         getWindow().getDecorView().getViewTreeObserver().removeOnGlobalLayoutListener(this);
@@ -1098,6 +1103,7 @@ public class GameActivity extends BaseActivity implements ControlButtonMenuListe
             this.binding.sendCustomKey.setOnClickListener(this);
             this.binding.lanMenu.setOnClickListener(this);
             this.binding.quickCommands.setOnClickListener(this);
+            this.binding.gameMusic.setOnClickListener(this);
             this.binding.gameMenuClose.setOnClickListener(this);
             this.binding.popupOpacity.setOnSeekBarChangeListener(this);
             this.binding.popupOpacityRemove.setOnClickListener(this);
@@ -1222,6 +1228,10 @@ public class GameActivity extends BaseActivity implements ControlButtonMenuListe
             else if (v == binding.popupOpacityAdd) MenuUtils.adjustSeekbar(binding.popupOpacity, 1);
             else if (v == binding.gameFiles) mFilesController.openPanel();
             else if (v == binding.reloadResources) mFilesController.reloadResources();
+            else if (v == binding.gameMusic) {
+                GameActivity.binding.mainDrawerOptions.closeDrawers();
+                if (mMusicPanel != null) mMusicPanel.toggle();
+            }
             else if (v == binding.lanMenu) new LanDialog(GameActivity.this, () -> minecraftVersion.getGameDir()).show();
             else if (v == binding.quickCommands) {
                 // Versão do Minecraft (não a da instância: "1.20.1-Forge-47" vira "1.20.1")

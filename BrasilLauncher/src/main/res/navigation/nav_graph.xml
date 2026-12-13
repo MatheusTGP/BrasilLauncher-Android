@@ -65,6 +65,11 @@
         android:label="@string/bl_servidor" />
 
     <fragment
+        android:id="@+id/musicFragment"
+        android:name="com.matheustgp.brasillauncher.media.ui.MusicFragment"
+        android:label="@string/bl_musica" />
+
+    <fragment
         android:id="@+id/rendererFragment"
         android:name="com.matheustgp.brasillauncher.ui.fragments.RendererFragment"
         android:label="@string/bl_renderizador" />

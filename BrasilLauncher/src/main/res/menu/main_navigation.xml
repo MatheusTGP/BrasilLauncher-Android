@@ -51,6 +51,13 @@
         tools:ignore="HardcodedText" />
 
     <item
+        android:id="@+id/musicFragment"
+        android:icon="@drawable/ic_music_note"
+        android:title="@string/bl_musica"
+        android:checkable="true"
+        tools:ignore="HardcodedText" />
+
+    <item
         android:id="@+id/accountsFragment"
         android:icon="@drawable/ic_profile_saves"
         tools:ignore="HardcodedText"

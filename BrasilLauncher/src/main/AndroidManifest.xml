@@ -24,6 +24,9 @@
     <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
     <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
+    <!-- Player de música: ler as músicas do aparelho (Android 13+; antes disso vale o READ_EXTERNAL_STORAGE) -->
+    <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" />
     <uses-permission android:name="android.permission.VIBRATE"/>
 
     <application
@@ -159,6 +162,18 @@
         <service
             android:name="net.kdt.pojavlaunch.services.ProgressService"
             android:foregroundServiceType="dataSync" />
+
+        <!-- Player de música: processo próprio, para continuar tocando quando o launcher fecha ao abrir o jogo
+             e quando o processo do jogo termina. Para sozinho quando nenhuma tela do app está aberta. -->
+        <service
+            android:name="com.matheustgp.brasillauncher.media.service.MusicService"
+            android:exported="true"
+            android:foregroundServiceType="mediaPlayback"
+            android:process=":media">
+            <intent-filter>
+                <action android:name="androidx.media3.session.MediaSessionService" />
+            </intent-filter>
+        </service>
 
         <service
             android:name="net.kdt.pojavlaunch.services.GameService"

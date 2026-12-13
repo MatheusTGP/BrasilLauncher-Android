@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Botões secundários do player (anterior, próxima, aleatório, repetir): só o toque aparece -->
+<ripple xmlns:android="http://schemas.android.com/apk/res/android"
+    android:color="?attr/themeAccentA33"
+    android:radius="18dp" />

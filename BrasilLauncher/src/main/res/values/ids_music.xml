@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- CoverArt: qual música a ImageView espera (descarta capas que chegam atrasadas em linhas reaproveitadas) -->
+    <item name="music_cover_request" type="id" />
+</resources>

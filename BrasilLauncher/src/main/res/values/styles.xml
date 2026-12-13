@@ -140,6 +140,16 @@
     </style>
 
     <!-- Atalho de pasta da gaveta de arquivos do jogo -->
+    <!-- Botões secundários do player de música (anterior, próxima, aleatório, repetir) -->
+    <style name="MusicControl">
+        <item name="android:layout_width">@dimen/_30sdp</item>
+        <item name="android:layout_height">@dimen/_30sdp</item>
+        <item name="android:background">@drawable/bg_music_round</item>
+        <item name="android:padding">@dimen/_6sdp</item>
+        <item name="android:scaleType">fitCenter</item>
+        <item name="tint">@color/black_or_white</item>
+    </style>
+
     <style name="GameFilesChip">
         <item name="android:layout_width">0dp</item>
         <item name="android:layout_height">wrap_content</item>

@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Painel de música que desce do topo da tela do jogo (GameMusicPanel): mini capa, título, artista e controles -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_game_panel"
+    android:clickable="true"
+    android:focusable="true"
+    android:orientation="vertical"
+    android:paddingHorizontal="@dimen/_10sdp"
+    android:paddingVertical="@dimen/_8sdp"
+    android:tag="popup_bg">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <ImageView
+            android:id="@+id/game_music_cover"
+            android:layout_width="@dimen/_44sdp"
+            android:layout_height="@dimen/_44sdp"
+            android:background="@drawable/bg_music_cover"
+            android:clipToOutline="true"
+            android:contentDescription="@string/bl_musica_capa"
+            android:scaleType="centerCrop"
+            android:src="@drawable/ic_music_cover_placeholder" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_8sdp"
+            android:layout_marginEnd="@dimen/_6sdp"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/game_music_title"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:textColor="@color/black_or_white"
+                android:textSize="@dimen/_12ssp"
+                android:textStyle="bold"
+                tools:text="Sweden" />
+
+            <TextView
+                android:id="@+id/game_music_artist"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:alpha="0.7"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:textColor="@color/black_or_white"
+                android:textSize="@dimen/_9ssp"
+                tools:text="C418" />
+        </LinearLayout>
+
+        <ImageView
+            android:id="@+id/game_music_shuffle"
+            style="@style/MusicControl"
+            android:layout_width="@dimen/_26sdp"
+            android:layout_height="@dimen/_26sdp"
+            android:contentDescription="@string/bl_musica_aleatorio"
+            android:src="@drawable/ic_music_shuffle" />
+
+        <ImageView
+            android:id="@+id/game_music_prev"
+            style="@style/MusicControl"
+            android:layout_width="@dimen/_28sdp"
+            android:layout_height="@dimen/_28sdp"
+            android:contentDescription="@string/bl_musica_anterior"
+            android:src="@drawable/ic_music_prev" />
+
+        <ImageView
+            android:id="@+id/game_music_play"
+            android:layout_width="@dimen/_32sdp"
+            android:layout_height="@dimen/_32sdp"
+            android:layout_marginHorizontal="@dimen/_2sdp"
+            android:background="@drawable/bg_music_play"
+            android:contentDescription="@string/bl_musica_tocar"
+            android:padding="@dimen/_7sdp"
+            android:src="@drawable/ic_music_play"
+            app:tint="#FFFFFF" />
+
+        <ImageView
+            android:id="@+id/game_music_next"
+            style="@style/MusicControl"
+            android:layout_width="@dimen/_28sdp"
+            android:layout_height="@dimen/_28sdp"
+            android:contentDescription="@string/bl_musica_proxima"
+            android:src="@drawable/ic_music_next" />
+
+        <ImageView
+            android:id="@+id/game_music_repeat"
+            style="@style/MusicControl"
+            android:layout_width="@dimen/_26sdp"
+            android:layout_height="@dimen/_26sdp"
+            android:contentDescription="@string/bl_musica_repetir"
+            android:src="@drawable/ic_music_repeat" />
+
+        <ImageView
+            android:id="@+id/game_music_close"
+            android:layout_width="@dimen/_24sdp"
+            android:layout_height="@dimen/_24sdp"
+            android:layout_marginStart="@dimen/_6sdp"
+            android:background="@drawable/bg_game_step"
+            android:contentDescription="@string/bl_fechar_menu"
+            android:padding="@dimen/_6sdp"
+            android:src="@drawable/ic_gm_close"
+            app:tint="@color/black_or_white" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/_4sdp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/game_music_position"
+            android:layout_width="@dimen/_30sdp"
+            android:layout_height="wrap_content"
+            android:alpha="0.65"
+            android:gravity="start"
+            android:textColor="@color/black_or_white"
+            android:textSize="@dimen/_8ssp"
+            tools:text="1:02" />
+
+        <SeekBar
+            android:id="@+id/game_music_seek"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:progressTint="?attr/themeAccent"
+            android:thumbTint="?attr/themeAccent" />
+
+        <TextView
+            android:id="@+id/game_music_duration"
+            android:layout_width="@dimen/_30sdp"
+            android:layout_height="wrap_content"
+            android:alpha="0.65"
+            android:gravity="end"
+            android:textColor="@color/black_or_white"
+            android:textSize="@dimen/_8ssp"
+            tools:text="3:35" />
+    </LinearLayout>
+</LinearLayout>

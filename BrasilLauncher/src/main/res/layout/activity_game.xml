@@ -232,6 +232,17 @@
             android:textSize="@dimen/_12ssp"
             android:textStyle="bold" />
 
+        <!-- Painel de música: desce do topo (GameMusicPanel), montado só na primeira abertura -->
+        <FrameLayout
+            android:id="@+id/main_music_view"
+            android:layout_width="@dimen/_340sdp"
+            android:layout_height="wrap_content"
+            android:layout_gravity="top|center_horizontal"
+            android:layout_marginTop="@dimen/_8sdp"
+            android:elevation="@dimen/_8sdp"
+            android:translationZ="4dp"
+            android:visibility="gone" />
+
         <!-- Preview de entrada -->
         <LinearLayout
             android:id="@+id/input_preview_layout"

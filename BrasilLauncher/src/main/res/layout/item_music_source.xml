@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Botão de fonte na tela de música: "Aparelho" ou uma pasta escolhida (segurar remove a pasta) -->
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="wrap_content"
+    android:layout_height="@dimen/_26sdp"
+    android:layout_marginEnd="@dimen/_6sdp"
+    android:background="@drawable/bg_chip_seg"
+    android:drawablePadding="@dimen/_5sdp"
+    android:drawableTint="@color/seg_text"
+    android:ellipsize="end"
+    android:gravity="center_vertical"
+    android:maxWidth="@dimen/_140sdp"
+    android:paddingHorizontal="@dimen/_10sdp"
+    android:singleLine="true"
+    android:textColor="@color/seg_text"
+    android:textSize="@dimen/_10ssp" />
