@@ -1928,4 +1928,6 @@ Desative o OptiFine para jogar agora (para desempenho e shaders: Embeddium + Ocu
     <string name="bl_musica_pesquisar">Pesquisar por título, artista ou álbum</string>
     <string name="bl_musica_capa">Capa da música</string>
     <string name="bl_musica_tocando_agora">Tocando agora</string>
+    <string name="bl_musica_mostrar_lista">Mostrar lista de músicas</string>
+    <string name="bl_musica_sem_permissao_jogo">Permita o acesso aos arquivos de áudio na tela Música do launcher, ou adicione uma pasta lá.</string>
 </resources>

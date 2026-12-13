@@ -103,6 +103,19 @@
             android:contentDescription="@string/bl_musica_repetir"
             android:src="@drawable/ic_music_repeat" />
 
+        <!-- Setinha: abre/fecha a lista de músicas embaixo -->
+        <ImageView
+            android:id="@+id/game_music_expand"
+            android:layout_width="@dimen/_24sdp"
+            android:layout_height="@dimen/_24sdp"
+            android:layout_marginStart="@dimen/_6sdp"
+            android:background="@drawable/bg_game_step"
+            android:contentDescription="@string/bl_musica_mostrar_lista"
+            android:padding="@dimen/_6sdp"
+            android:rotation="90"
+            android:src="@drawable/ic_gm_chevron"
+            app:tint="@color/black_or_white" />
+
         <ImageView
             android:id="@+id/game_music_close"
             android:layout_width="@dimen/_24sdp"
@@ -149,5 +162,53 @@
             android:textColor="@color/black_or_white"
             android:textSize="@dimen/_8ssp"
             tools:text="3:35" />
+    </LinearLayout>
+
+    <!-- Lista compacta (montada ao expandir): abas com o aparelho e cada pasta, e as músicas da aba -->
+    <LinearLayout
+        android:id="@+id/game_music_library"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/_4sdp"
+        android:orientation="vertical"
+        android:visibility="gone">
+
+        <HorizontalScrollView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:overScrollMode="never"
+            android:scrollbars="none">
+
+            <LinearLayout
+                android:id="@+id/game_music_sources"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal" />
+        </HorizontalScrollView>
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/_130sdp"
+            android:layout_marginTop="@dimen/_4sdp">
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/game_music_list"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:overScrollMode="never"
+                android:scrollbars="vertical" />
+
+            <TextView
+                android:id="@+id/game_music_empty"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:alpha="0.75"
+                android:gravity="center"
+                android:padding="@dimen/_8sdp"
+                android:textColor="@color/black_or_white"
+                android:textSize="@dimen/_9ssp"
+                android:visibility="gone" />
+        </FrameLayout>
     </LinearLayout>
 </LinearLayout>

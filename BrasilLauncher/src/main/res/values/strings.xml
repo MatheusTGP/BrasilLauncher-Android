@@ -1931,4 +1931,6 @@ Disable OptiFine to play now (for performance and shaders: Embeddium + Oculus), 
     <string name="bl_musica_pesquisar">Search by title, artist or album</string>
     <string name="bl_musica_capa">Song cover</string>
     <string name="bl_musica_tocando_agora">Now playing</string>
+    <string name="bl_musica_mostrar_lista">Show song list</string>
+    <string name="bl_musica_sem_permissao_jogo">Allow access to audio files on the launcher\'s Music screen, or add a folder there.</string>
 </resources>
