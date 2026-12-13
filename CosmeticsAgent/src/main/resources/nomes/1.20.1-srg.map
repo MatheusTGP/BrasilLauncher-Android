@@ -1,0 +1,44 @@
+C net/minecraft/client/Minecraft net/minecraft/client/Minecraft
+C net/minecraft/world/entity/Entity net/minecraft/world/entity/Entity
+C net/minecraft/world/entity/LivingEntity net/minecraft/world/entity/LivingEntity
+C com/mojang/blaze3d/vertex/PoseStack com/mojang/blaze3d/vertex/PoseStack
+C com/mojang/blaze3d/vertex/PoseStack$Pose com/mojang/blaze3d/vertex/PoseStack$Pose
+C net/minecraft/client/renderer/MultiBufferSource net/minecraft/client/renderer/MultiBufferSource
+C com/mojang/blaze3d/vertex/VertexConsumer com/mojang/blaze3d/vertex/VertexConsumer
+C net/minecraft/client/renderer/RenderType net/minecraft/client/renderer/RenderType
+C net/minecraft/resources/ResourceLocation net/minecraft/resources/ResourceLocation
+C net/minecraft/client/renderer/texture/TextureManager net/minecraft/client/renderer/texture/TextureManager
+C net/minecraft/client/renderer/texture/AbstractTexture net/minecraft/client/renderer/texture/AbstractTexture
+C net/minecraft/client/renderer/texture/DynamicTexture net/minecraft/client/renderer/texture/DynamicTexture
+C com/mojang/blaze3d/platform/NativeImage com/mojang/blaze3d/platform/NativeImage
+C net/minecraft/client/renderer/entity/LivingEntityRenderer net/minecraft/client/renderer/entity/LivingEntityRenderer
+C net/minecraft/client/model/HumanoidModel net/minecraft/client/model/HumanoidModel
+C net/minecraft/client/model/geom/ModelPart net/minecraft/client/model/geom/ModelPart
+C net/minecraft/client/player/LocalPlayer net/minecraft/client/player/LocalPlayer
+C net/minecraft/world/entity/player/Player net/minecraft/world/entity/player/Player
+C net/minecraft/world/entity/EquipmentSlot net/minecraft/world/entity/EquipmentSlot
+C net/minecraft/world/item/ItemStack net/minecraft/world/item/ItemStack
+C net/minecraft/client/renderer/entity/RenderLayerParent net/minecraft/client/renderer/entity/RenderLayerParent
+M net/minecraft/client/renderer/entity/LivingEntityRenderer render (Lnet/minecraft/world/entity/LivingEntity;FFLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;I)V m_7392_
+M net/minecraft/client/renderer/entity/RenderLayerParent getModel ()Lnet/minecraft/client/model/EntityModel; m_7200_
+M com/mojang/blaze3d/vertex/PoseStack pushPose ()V m_85836_
+M com/mojang/blaze3d/vertex/PoseStack popPose ()V m_85849_
+M com/mojang/blaze3d/vertex/PoseStack translate (FFF)V m_252880_
+M com/mojang/blaze3d/vertex/PoseStack scale (FFF)V m_85841_
+M com/mojang/blaze3d/vertex/PoseStack last ()Lcom/mojang/blaze3d/vertex/PoseStack$Pose; m_85850_
+M com/mojang/blaze3d/vertex/PoseStack$Pose pose ()Lorg/joml/Matrix4f; m_252922_
+M com/mojang/blaze3d/vertex/PoseStack$Pose normal ()Lorg/joml/Matrix3f; m_252943_
+M net/minecraft/client/renderer/MultiBufferSource getBuffer (Lnet/minecraft/client/renderer/RenderType;)Lcom/mojang/blaze3d/vertex/VertexConsumer; m_6299_
+M com/mojang/blaze3d/vertex/VertexConsumer vertex (FFFFFFFFFIIFFF)V m_5954_
+M net/minecraft/client/renderer/RenderType entityCutoutNoCull (Lnet/minecraft/resources/ResourceLocation;)Lnet/minecraft/client/renderer/RenderType; m_110458_
+M net/minecraft/client/renderer/texture/TextureManager register (Lnet/minecraft/resources/ResourceLocation;Lnet/minecraft/client/renderer/texture/AbstractTexture;)V m_118495_
+M com/mojang/blaze3d/platform/NativeImage read ([B)Lcom/mojang/blaze3d/platform/NativeImage; m_271751_
+M net/minecraft/client/Minecraft getInstance ()Lnet/minecraft/client/Minecraft; m_91087_
+M net/minecraft/client/Minecraft getTextureManager ()Lnet/minecraft/client/renderer/texture/TextureManager; m_91097_
+M net/minecraft/client/model/geom/ModelPart translateAndRotate (Lcom/mojang/blaze3d/vertex/PoseStack;)V m_104299_
+M net/minecraft/world/entity/Entity isInvisible ()Z m_20145_
+M net/minecraft/world/entity/LivingEntity getItemBySlot (Lnet/minecraft/world/entity/EquipmentSlot;)Lnet/minecraft/world/item/ItemStack; m_6844_
+M net/minecraft/world/item/ItemStack isEmpty ()Z m_41619_
+F net/minecraft/client/Minecraft player f_91074_
+F net/minecraft/client/model/HumanoidModel head f_102808_
+F net/minecraft/world/entity/EquipmentSlot HEAD HEAD

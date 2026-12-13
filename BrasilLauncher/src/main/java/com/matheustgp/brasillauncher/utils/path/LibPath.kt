@@ -18,6 +18,8 @@ class LibPath {
 
         @JvmField val MIO_LIB_PATCHER = File(COMPONENTS_DIR, "MioLibPatcher.jar")
         @JvmField val OPTIFINE_RENAMER = File(COMPONENTS_DIR, "OptiFineRenamer.jar")
+        /** Agente dos cosméticos (chapéus e pets); fonte em /CosmeticsAgent */
+        @JvmField val COSMETICS_AGENT = File(COMPONENTS_DIR, "BrasilCosmetics.jar")
 
         @JvmField val AUTHLIB_INJECTOR = File(OTHER_LOGIN_DIR, "authlib-injector.jar")
         @JvmField val NIDE_8_AUTH = File(OTHER_LOGIN_DIR, "nide8auth.jar")

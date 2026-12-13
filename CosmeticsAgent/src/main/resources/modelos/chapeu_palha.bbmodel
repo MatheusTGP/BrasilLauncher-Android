@@ -1,0 +1,352 @@
+{
+ "meta": {
+  "format_version": "4.10",
+  "model_format": "free",
+  "box_uv": false
+ },
+ "name": "chapeu_palha",
+ "model_identifier": "chapeu_palha",
+ "resolution": {
+  "width": 64,
+  "height": 64
+ },
+ "elements": [
+  {
+   "name": "aba",
+   "box_uv": false,
+   "rescale": false,
+   "locked": false,
+   "render_order": "default",
+   "from": [
+    -7.5,
+    -2,
+    -7.5
+   ],
+   "to": [
+    7.5,
+    -1,
+    7.5
+   ],
+   "autouv": 0,
+   "color": 0,
+   "origin": [
+    0.0,
+    -1.5,
+    0.0
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0,
+      0,
+      15.0,
+      1
+     ],
+     "texture": 0
+    },
+    "east": {
+     "uv": [
+      15,
+      0,
+      30.0,
+      1
+     ],
+     "texture": 0
+    },
+    "south": {
+     "uv": [
+      30,
+      0,
+      45.0,
+      1
+     ],
+     "texture": 0
+    },
+    "west": {
+     "uv": [
+      45,
+      0,
+      60.0,
+      1
+     ],
+     "texture": 0
+    },
+    "up": {
+     "uv": [
+      0,
+      1,
+      15.0,
+      16.0
+     ],
+     "texture": 0
+    },
+    "down": {
+     "uv": [
+      15,
+      1,
+      30.0,
+      16.0
+     ],
+     "texture": 0
+    }
+   },
+   "type": "cube",
+   "uuid": "bf90ea26-2ec7-4237-b6da-31794ffc5f8b"
+  },
+  {
+   "name": "copa",
+   "box_uv": false,
+   "rescale": false,
+   "locked": false,
+   "render_order": "default",
+   "from": [
+    -4.5,
+    -1,
+    -4.5
+   ],
+   "to": [
+    4.5,
+    3,
+    4.5
+   ],
+   "autouv": 0,
+   "color": 0,
+   "origin": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      30,
+      1,
+      39.0,
+      5
+     ],
+     "texture": 0
+    },
+    "east": {
+     "uv": [
+      39,
+      1,
+      48.0,
+      5
+     ],
+     "texture": 0
+    },
+    "south": {
+     "uv": [
+      48,
+      1,
+      57.0,
+      5
+     ],
+     "texture": 0
+    },
+    "west": {
+     "uv": [
+      0,
+      16,
+      9.0,
+      20
+     ],
+     "texture": 0
+    },
+    "up": {
+     "uv": [
+      9,
+      16,
+      18.0,
+      25.0
+     ],
+     "texture": 0
+    }
+   },
+   "type": "cube",
+   "uuid": "a0754acc-d3c8-4c38-8f1c-d25c5617c8ae"
+  },
+  {
+   "name": "topo",
+   "box_uv": false,
+   "rescale": false,
+   "locked": false,
+   "render_order": "default",
+   "from": [
+    -3.5,
+    3,
+    -3.5
+   ],
+   "to": [
+    3.5,
+    3.6,
+    3.5
+   ],
+   "autouv": 0,
+   "color": 0,
+   "origin": [
+    0.0,
+    3.3,
+    0.0
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      18,
+      16,
+      25.0,
+      17
+     ],
+     "texture": 0
+    },
+    "east": {
+     "uv": [
+      25,
+      16,
+      32.0,
+      17
+     ],
+     "texture": 0
+    },
+    "south": {
+     "uv": [
+      32,
+      16,
+      39.0,
+      17
+     ],
+     "texture": 0
+    },
+    "west": {
+     "uv": [
+      39,
+      16,
+      46.0,
+      17
+     ],
+     "texture": 0
+    },
+    "up": {
+     "uv": [
+      46,
+      16,
+      53.0,
+      23.0
+     ],
+     "texture": 0
+    }
+   },
+   "type": "cube",
+   "uuid": "7f730a1a-34a9-47e2-9e3d-a251b5f1fe5f"
+  },
+  {
+   "name": "fita",
+   "box_uv": false,
+   "rescale": false,
+   "locked": false,
+   "render_order": "default",
+   "from": [
+    -4.6,
+    -1,
+    -4.6
+   ],
+   "to": [
+    4.6,
+    0.6,
+    4.6
+   ],
+   "autouv": 0,
+   "color": 0,
+   "origin": [
+    0.0,
+    -0.2,
+    0.0
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      53,
+      16,
+      62.2,
+      17.6
+     ],
+     "texture": 0
+    },
+    "east": {
+     "uv": [
+      0,
+      25,
+      9.2,
+      26.6
+     ],
+     "texture": 0
+    },
+    "south": {
+     "uv": [
+      10,
+      25,
+      19.2,
+      26.6
+     ],
+     "texture": 0
+    },
+    "west": {
+     "uv": [
+      20,
+      25,
+      29.2,
+      26.6
+     ],
+     "texture": 0
+    }
+   },
+   "type": "cube",
+   "uuid": "39b39ff8-4dd3-40c2-a0ac-3c177a67c155"
+  }
+ ],
+ "outliner": [
+  {
+   "name": "chapeu",
+   "origin": [
+    0,
+    0,
+    0
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "color": 0,
+   "uuid": "b0c6720d-8f01-40d4-900f-e30447ea2bc0",
+   "export": true,
+   "isOpen": true,
+   "locked": false,
+   "visibility": true,
+   "autouv": 0,
+   "children": [
+    "bf90ea26-2ec7-4237-b6da-31794ffc5f8b",
+    "a0754acc-d3c8-4c38-8f1c-d25c5617c8ae",
+    "7f730a1a-34a9-47e2-9e3d-a251b5f1fe5f",
+    "39b39ff8-4dd3-40c2-a0ac-3c177a67c155"
+   ]
+  }
+ ],
+ "textures": [
+  {
+   "name": "chapeu_palha.png",
+   "id": "0",
+   "width": 64,
+   "height": 64,
+   "uv_width": 64,
+   "uv_height": 64,
+   "particle": false,
+   "render_mode": "default",
+   "visible": true,
+   "internal": true,
+   "saved": true,
+   "uuid": "69d26a2b-6673-4204-aeed-e8b636e4569c",
+   "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAABpUlEQVR4nO3YPUoDQRQH8P8uA8GQDzGFrpWFjWgvikgOILbeQE+gh/AAFt7A1hOoTbCw0hAESSeRgAgSkDTGxg0T3XXeruPOBP+/7pG3u/OVtzMbvN4dj/rdG1TnGgCAmdklSOMsub5cO791EkATXJ9uj+DAyuaOsdEArOTU1o4mOq1TANBYiCZGFoAxfn7qAQB6gxLKtTpK1UW8PHYAwBhHleH4Pnqj02KbOYkDkGdZxQOgd65cqwOAMcZ7X/wcmzlJQsnIJcUxfWalsfQ5NnPSKMD8H0qKY1lmPo6jCr4VI1dCPci6EnRZV4IvnNUAXzitAT5wVgN8wRoAsAawBrAGfPqPNcDZaXB9/8qLnWAg+R4A/O5Ymvdsn/e3zuGlqPPNVjtQto6ly7tnhc7ow/neeOV+bdP94E18H2X7WFqUn9p9cNsVT4boNSjNKZqNNinJsVRaJ4pkazWG5hTkfjX+JVttUJKkLHWiKLZWo2gA9AelxUWz9UVJNACS7fG0Ci42Vp3sBJutthc7QZVl00BERERERERERERERERERERERERT5gNdMTW01WWsLQAAAABJRU5ErkJggg=="
+  }
+ ]
+}

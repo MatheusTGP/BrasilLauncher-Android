@@ -268,6 +268,9 @@ class LaunchGame {
                     else -> null
                 }
             }.onFailure { e -> Logging.e("LaunchGame", "Could not start the local skin server: ${e.message}") }.getOrNull()
+            // Cosméticos escolhidos na tela Cosméticos (só nas versões que o agente conhece)
+            val mcVersion = minecraftVersion.getVersionInfo()?.minecraftVersion ?: versionInfo.id.orEmpty()
+            val cosmeticsAgent = com.matheustgp.brasillauncher.cosmetics.Cosmetics.javaAgentArg(activity, mcVersion)
             val launchArgs = LaunchArgs(
                 account,
                 gameDirPath,
@@ -275,7 +278,8 @@ class LaunchGame {
                 versionInfo,
                 runtime,
                 launchClassPath,
-                skinApiUrl
+                skinApiUrl,
+                cosmeticsAgent
             ).buildAllArgs()
 
             FFmpegPlugin.discover(activity)

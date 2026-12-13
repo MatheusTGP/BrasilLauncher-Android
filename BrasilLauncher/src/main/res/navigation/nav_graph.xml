@@ -70,6 +70,11 @@
         android:label="@string/bl_musica" />
 
     <fragment
+        android:id="@+id/cosmeticsFragment"
+        android:name="com.matheustgp.brasillauncher.cosmetics.CosmeticsFragment"
+        android:label="@string/bl_cosmeticos" />
+
+    <fragment
         android:id="@+id/rendererFragment"
         android:name="com.matheustgp.brasillauncher.ui.fragments.RendererFragment"
         android:label="@string/bl_renderizador" />

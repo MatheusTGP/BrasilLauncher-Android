@@ -44,6 +44,13 @@
         tools:ignore="HardcodedText" />
 
     <item
+        android:id="@+id/cosmeticsFragment"
+        android:icon="@drawable/ic_cosmetics"
+        android:title="@string/bl_cosmeticos"
+        android:checkable="true"
+        tools:ignore="HardcodedText" />
+
+    <item
         android:id="@+id/serversFragment"
         android:icon="@drawable/ic_servers"
         android:title="@string/bl_servidores"

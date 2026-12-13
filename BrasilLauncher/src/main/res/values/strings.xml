@@ -1933,4 +1933,16 @@ Disable OptiFine to play now (for performance and shaders: Embeddium + Oculus), 
     <string name="bl_musica_tocando_agora">Now playing</string>
     <string name="bl_musica_mostrar_lista">Show song list</string>
     <string name="bl_musica_sem_permissao_jogo">Allow access to audio files on the launcher\'s Music screen, or add a folder there.</string>
+    <string name="bl_cosmeticos">Cosmetics</string>
+    <string name="bl_cosmeticos_resumo">Hats and pets on your character, no mods needed</string>
+    <string name="bl_cosmeticos_versoes">Works on 1.20.1 and 26.x, with or without Fabric/Forge. Only you can see them for now. Applies the next time the game starts.</string>
+    <string name="bl_cosmeticos_chapeus">Hats</string>
+    <string name="bl_cosmeticos_pets">Pets</string>
+    <string name="bl_cosmeticos_nenhum">None</string>
+    <string name="bl_cosmeticos_chapeu">Chosen hat</string>
+    <string name="bl_cosmeticos_pet">Chosen pet</string>
+    <string name="bl_cosmeticos_sem_chapeu">No hat</string>
+    <string name="bl_cosmeticos_sem_pet">No pet</string>
+    <string name="bl_cosmetico_chapeu_palha">Straw hat</string>
+    <string name="bl_cosmetico_arara">Blue-and-yellow macaw</string>
 </resources>

@@ -1930,4 +1930,16 @@ Desative o OptiFine para jogar agora (para desempenho e shaders: Embeddium + Ocu
     <string name="bl_musica_tocando_agora">Tocando agora</string>
     <string name="bl_musica_mostrar_lista">Mostrar lista de músicas</string>
     <string name="bl_musica_sem_permissao_jogo">Permita o acesso aos arquivos de áudio na tela Música do launcher, ou adicione uma pasta lá.</string>
+    <string name="bl_cosmeticos">Cosméticos</string>
+    <string name="bl_cosmeticos_resumo">Chapéus e pets que aparecem no seu personagem, sem precisar de mods</string>
+    <string name="bl_cosmeticos_versoes">Funciona na 1.20.1 e na 26.x, com ou sem Fabric/Forge. Por enquanto só você vê. Vale na próxima vez que o jogo abrir.</string>
+    <string name="bl_cosmeticos_chapeus">Chapéus</string>
+    <string name="bl_cosmeticos_pets">Pets</string>
+    <string name="bl_cosmeticos_nenhum">Nenhum</string>
+    <string name="bl_cosmeticos_chapeu">Chapéu escolhido</string>
+    <string name="bl_cosmeticos_pet">Pet escolhido</string>
+    <string name="bl_cosmeticos_sem_chapeu">Sem chapéu</string>
+    <string name="bl_cosmeticos_sem_pet">Sem pet</string>
+    <string name="bl_cosmetico_chapeu_palha">Chapéu de palha</string>
+    <string name="bl_cosmetico_arara">Arara-canindé</string>
 </resources>

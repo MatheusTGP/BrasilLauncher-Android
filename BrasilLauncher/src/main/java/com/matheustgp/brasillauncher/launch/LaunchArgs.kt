@@ -29,7 +29,9 @@ class LaunchArgs(
     private val runtime: Runtime,
     private val launchClassPath: String,
     /** URL do servidor local de skin (conta offline com skin PNG); null se não houver skin */
-    private val skinApiUrl: String? = null
+    private val skinApiUrl: String? = null,
+    /** `-javaagent` dos cosméticos (chapéu/pet), já montado por Cosmetics.javaAgentArg; null se não houver */
+    private val cosmeticsAgent: String? = null
 ) {
     fun buildAllArgs(): List<String> {
         val argsList: MutableList<String> = ArrayList()
@@ -87,6 +89,8 @@ class LaunchArgs(
         // O MioLibPatcher (correções de mods no Android: Create, Sable, Veil ImGui, Axiom...) precisa ser registrado
         // depois do agente do cacio e antes do -cp, como no ZalithLauncher2 (o JREUtils não o repete)
         argsList.add("-javaagent:${LibPath.MIO_LIB_PATCHER.absolutePath}")
+        // Cosméticos (chapéu e pet): agente próprio que desenha no modelo do jogador, sem modloader
+        cosmeticsAgent?.let { argsList.add(it) }
         val is7 = VersionNumber.compare(VersionNumber.asVersion(versionInfo.id ?: "0.0").canonical, "1.12") < 0
         val configFilePath = if (is7) LibPath.LOG4J_XML_1_7 else LibPath.LOG4J_XML_1_12
         argsList.add("-Dlog4j.configurationFile=${configFilePath.absolutePath}")
