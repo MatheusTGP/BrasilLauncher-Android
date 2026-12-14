@@ -225,6 +225,12 @@ object SettingsCatalog {
                     )
                 )
                 add(
+                    SettingItem.Switch(
+                        AppStrings.get(R.string.bl_otimizador_auto), AppStrings.get(R.string.bl_otimizador_auto_desc),
+                        AllSettings.autoOptimizeInstances
+                    )
+                )
+                add(
                     SettingItem.Text(
                         AppStrings.get(R.string.bl_argumentos_da_jvm), AppStrings.get(R.string.bl_argumentos_extras_passados_ao_java),
                         AllSettings.javaArgs

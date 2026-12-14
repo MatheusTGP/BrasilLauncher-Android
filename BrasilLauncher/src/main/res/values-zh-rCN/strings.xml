@@ -1719,4 +1719,35 @@
 
 禁用 OptiFine 即可立即游玩（性能和光影：Embeddium + Oculus），或使用 Forge %3$s 或更旧的版本重新创建此版本。</string>
     <string name="bl_optifine_forge_desativar_e_jogar">禁用 OptiFine 并开始游戏</string>
+    <string name="bl_otimizador_aplicado">已应用优化（%1$d 项更改）</string>
+    <string name="bl_otimizador_aplicado_auto">已为此设备优化该实例（%1$s 档）。可在实例页面的“性能”标签中撤销。</string>
+    <string name="bl_otimizador_auto">自动优化新实例</string>
+    <string name="bl_otimizador_auto_desc">新实例首次打开时，按此设备调整渲染器、内存和游戏选项</string>
+    <string name="bl_otimizador_aviso_desfazer">更改前会保存当前值，之后可以撤销。</string>
+    <string name="bl_otimizador_cpu">%1$d 核，最高 %2$s GHz</string>
+    <string name="bl_otimizador_cpu_sem_freq">%1$d 核</string>
+    <string name="bl_otimizador_desfazer">撤销优化</string>
+    <string name="bl_otimizador_desfazer_botao">撤销</string>
+    <string name="bl_otimizador_desfazer_desc">将渲染器、内存和游戏选项恢复到优化前。之后你自己改过的保持不变。</string>
+    <string name="bl_otimizador_desfeito">已撤销优化（恢复 %1$d 项）</string>
+    <string name="bl_otimizador_estado">状态</string>
+    <string name="bl_otimizador_estado_auto">已自动优化（%1$s 档），%2$s</string>
+    <string name="bl_otimizador_estado_manual">已优化（%1$s 档），%2$s</string>
+    <string name="bl_otimizador_estado_nunca">尚未优化</string>
+    <string name="bl_otimizador_gpu_desconhecida">未知 GPU</string>
+    <string name="bl_otimizador_ja_otimizada">此实例已针对此设备优化</string>
+    <string name="bl_otimizador_optifine">OptiFine：%1$d 项选项</string>
+    <string name="bl_otimizador_otimizar">为此设备优化</string>
+    <string name="bl_otimizador_otimizar_desc">根据你的手机调整渲染器、Java 内存和游戏选项</string>
+    <string name="bl_otimizador_perfil">%1$s 档</string>
+    <string name="bl_otimizador_perfil_forte">高</string>
+    <string name="bl_otimizador_perfil_fraco">低</string>
+    <string name="bl_otimizador_perfil_medio">中</string>
+    <string name="bl_otimizador_perfil_muito_forte">极高</string>
+    <string name="bl_otimizador_ram">此实例的内存（RAM）</string>
+    <string name="bl_otimizador_ram_desc">“启动器默认”使用设置中的内存</string>
+    <string name="bl_otimizador_ram_global">启动器默认（%1$d MB）</string>
+    <string name="bl_otimizador_seu_aparelho">你的设备</string>
+    <string name="bl_otimizador_titulo">针对此设备的优化</string>
+    <string name="bl_otimizador_ver_e_aplicar">查看并应用</string>
 </resources>

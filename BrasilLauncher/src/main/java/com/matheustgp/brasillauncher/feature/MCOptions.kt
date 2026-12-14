@@ -3,6 +3,10 @@ package com.matheustgp.brasillauncher.feature
 import android.content.Context
 import android.os.Build
 import android.os.FileObserver
+import android.widget.Toast
+import com.matheustgp.brasillauncher.R
+import com.matheustgp.brasillauncher.game.optimizer.DeviceProfile
+import com.matheustgp.brasillauncher.game.optimizer.InstanceOptimizer
 import com.matheustgp.brasillauncher.event.MCOptionChangeEvent
 import com.matheustgp.brasillauncher.utils.Logging
 import com.matheustgp.brasillauncher.feature.version.Version
@@ -34,8 +38,14 @@ object MCOptions {
                         versionGetter.getVersion().getGameDir().absolutePath,
                         false
                     )
-                    // Celular fraco: o padrão (4 chunks, gráficos detalhados, iluminação suave no máximo) derrubava o FPS
-                    if (isLowEndDevice(context)) applyLightDefaults(this)
+                    // Instância nova: o otimizador ajusta renderizador, RAM e opções para o aparelho. Se ele estiver
+                    // desligado (ou falhar), celular fraco ainda recebe as opções leves: o padrão (4 chunks, gráficos
+                    // detalhados, iluminação suave no máximo) derrubava o FPS
+                    val version = versionGetter.getVersion()
+                    if (InstanceOptimizer.autoApplyForNewInstance(context, version)) {
+                        val tier = DeviceProfile.get(context).tier.label
+                        Toast.makeText(context, context.getString(R.string.bl_otimizador_aplicado_auto, tier), Toast.LENGTH_LONG).show()
+                    } else if (isLowEndDevice(context)) applyLightDefaults(this)
                 } catch (e: Exception) {
                     Logging.e("MCOptions", "Failed to copy the default options.txt file.", e)
                 }

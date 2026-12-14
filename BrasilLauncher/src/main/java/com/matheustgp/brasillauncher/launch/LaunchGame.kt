@@ -245,7 +245,7 @@ class LaunchGame {
             skinSlim: Boolean? = null
         ) {
             // A tela do jogo foi fechada enquanto o aviso de memória estava aberto: não abre o Java numa tela que já saiu
-            if (!checkMemory(activity)) return
+            if (!checkMemory(activity, minecraftVersion)) return
 
             val runtime = MultiRTUtils.forceReread(javaRuntime)
             val versionInfo = Tools.getVersionInfo(minecraftVersion)
@@ -283,7 +283,8 @@ class LaunchGame {
         }
 
         /** Avisa quando a RAM escolhida passa da memória livre. Devolve false se a tela fechou durante o aviso. */
-        private fun checkMemory(activity: AppCompatActivity): Boolean {
+        private fun checkMemory(activity: AppCompatActivity, version: Version): Boolean {
+            val ramMb = version.getRamAllocation()
             var freeDeviceMemory = Tools.getFreeDeviceMemory(activity)
             val freeAddressSpace =
                 if (Architecture.is32BitsDevice())
@@ -296,10 +297,10 @@ class LaunchGame {
                 R.string.address_memory_warning_msg
             } else R.string.memory_warning_msg
 
-            if (AllSettings.ramAllocation.value.getValue() > freeDeviceMemory) {
+            if (ramMb > freeDeviceMemory) {
                 val builder = TipDialog.Builder(activity)
                     .setTitle(R.string.generic_warning)
-                    .setMessage(activity.getString(stringId, freeDeviceMemory, AllSettings.ramAllocation.value.getValue()))
+                    .setMessage(activity.getString(stringId, freeDeviceMemory, ramMb))
                     .setWarning()
                     .setCenterMessage(false)
                     .setShowCancel(false)

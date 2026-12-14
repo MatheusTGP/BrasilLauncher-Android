@@ -1684,4 +1684,35 @@
 
 停用 OptiFine 即可立即遊玩（效能和光影：Embeddium + Oculus），或使用 Forge %3$s 或更舊的版本重新建立此版本。</string>
     <string name="bl_optifine_forge_desativar_e_jogar">停用 OptiFine 並開始遊戲</string>
+    <string name="bl_otimizador_aplicado">已套用最佳化（%1$d 項變更）</string>
+    <string name="bl_otimizador_aplicado_auto">已為此裝置最佳化該實例（%1$s 檔）。可在實例頁面的「效能」分頁中復原。</string>
+    <string name="bl_otimizador_auto">自動最佳化新實例</string>
+    <string name="bl_otimizador_auto_desc">新實例第一次開啟時，依此裝置調整轉譯器、記憶體和遊戲選項</string>
+    <string name="bl_otimizador_aviso_desfazer">變更前會保存目前的值，之後可以復原。</string>
+    <string name="bl_otimizador_cpu">%1$d 核心，最高 %2$s GHz</string>
+    <string name="bl_otimizador_cpu_sem_freq">%1$d 核心</string>
+    <string name="bl_otimizador_desfazer">復原最佳化</string>
+    <string name="bl_otimizador_desfazer_botao">復原</string>
+    <string name="bl_otimizador_desfazer_desc">將轉譯器、記憶體和遊戲選項恢復到最佳化前。之後你自己改過的保持不變。</string>
+    <string name="bl_otimizador_desfeito">已復原最佳化（還原 %1$d 項）</string>
+    <string name="bl_otimizador_estado">狀態</string>
+    <string name="bl_otimizador_estado_auto">已自動最佳化（%1$s 檔），%2$s</string>
+    <string name="bl_otimizador_estado_manual">已最佳化（%1$s 檔），%2$s</string>
+    <string name="bl_otimizador_estado_nunca">尚未最佳化</string>
+    <string name="bl_otimizador_gpu_desconhecida">未知 GPU</string>
+    <string name="bl_otimizador_ja_otimizada">此實例已針對此裝置最佳化</string>
+    <string name="bl_otimizador_optifine">OptiFine：%1$d 項選項</string>
+    <string name="bl_otimizador_otimizar">為此裝置最佳化</string>
+    <string name="bl_otimizador_otimizar_desc">依你的手機調整轉譯器、Java 記憶體和遊戲選項</string>
+    <string name="bl_otimizador_perfil">%1$s 檔</string>
+    <string name="bl_otimizador_perfil_forte">高</string>
+    <string name="bl_otimizador_perfil_fraco">低</string>
+    <string name="bl_otimizador_perfil_medio">中</string>
+    <string name="bl_otimizador_perfil_muito_forte">極高</string>
+    <string name="bl_otimizador_ram">此實例的記憶體（RAM）</string>
+    <string name="bl_otimizador_ram_desc">「啟動器預設」使用設定中的記憶體</string>
+    <string name="bl_otimizador_ram_global">啟動器預設（%1$d MB）</string>
+    <string name="bl_otimizador_seu_aparelho">你的裝置</string>
+    <string name="bl_otimizador_titulo">針對此裝置的最佳化</string>
+    <string name="bl_otimizador_ver_e_aplicar">檢視並套用</string>
 </resources>

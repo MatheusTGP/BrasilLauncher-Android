@@ -543,8 +543,10 @@ public final class JREUtils {
         if (!hasMioAgent) userArgs.add("-javaagent:" + LibPath.MIO_LIB_PATCHER.getAbsolutePath());
 
         //Add automatically generated args
-        userArgs.add("-Xms" + AllSettings.getRamAllocation().getValue().getValue() + "M");
-        userArgs.add("-Xmx" + AllSettings.getRamAllocation().getValue().getValue() + "M");
+        // A instância pode ter RAM própria (otimizador / tela da instância); instaladores (sem versão) usam a global
+        int ramMb = gameVersion != null ? gameVersion.getRamAllocation() : AllSettings.getRamAllocation().getValue().getValue();
+        userArgs.add("-Xms" + ramMb + "M");
+        userArgs.add("-Xmx" + ramMb + "M");
         if (Renderers.INSTANCE.isCurrentRendererValid()) userArgs.add("-Dorg.lwjgl.opengl.libname=" + (useSfpew(gameVersion) ? sfpewLibrary() : loadGraphicsLibraryV2()));
 
         // Force LWJGL to use the Freetype library intended for it, instead of using the one

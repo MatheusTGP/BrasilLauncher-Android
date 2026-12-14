@@ -1684,4 +1684,35 @@
 
 Deaktiviere OptiFine, um jetzt zu spielen (für Leistung und Shader: Embeddium + Oculus), oder erstelle die Version neu mit Forge %3$s oder älter.</string>
     <string name="bl_optifine_forge_desativar_e_jogar">OptiFine deaktivieren und spielen</string>
+    <string name="bl_otimizador_aplicado">Optimierung angewendet (%1$d Änderungen)</string>
+    <string name="bl_otimizador_aplicado_auto">Instanz für dieses Gerät optimiert (Profil %1$s). Rückgängig machen im Instanzbildschirm, Tab Leistung.</string>
+    <string name="bl_otimizador_auto">Neue Instanzen optimieren</string>
+    <string name="bl_otimizador_auto_desc">Beim ersten Start einer neuen Instanz werden Renderer, RAM und Spieloptionen an dieses Gerät angepasst</string>
+    <string name="bl_otimizador_aviso_desfazer">Die aktuellen Werte werden vorher gesichert. Du kannst es später rückgängig machen.</string>
+    <string name="bl_otimizador_cpu">%1$d Kerne bis %2$s GHz</string>
+    <string name="bl_otimizador_cpu_sem_freq">%1$d Kerne</string>
+    <string name="bl_otimizador_desfazer">Optimierung rückgängig machen</string>
+    <string name="bl_otimizador_desfazer_botao">Rückgängig</string>
+    <string name="bl_otimizador_desfazer_desc">Setzt Renderer, RAM und Spieloptionen auf den Stand vor der Optimierung zurück. Was du danach geändert hast, bleibt.</string>
+    <string name="bl_otimizador_desfeito">Optimierung rückgängig gemacht (%1$d Werte wiederhergestellt)</string>
+    <string name="bl_otimizador_estado">Status</string>
+    <string name="bl_otimizador_estado_auto">Automatisch optimiert (Profil %1$s) am %2$s</string>
+    <string name="bl_otimizador_estado_manual">Optimiert (Profil %1$s) am %2$s</string>
+    <string name="bl_otimizador_estado_nunca">Noch nicht optimiert</string>
+    <string name="bl_otimizador_gpu_desconhecida">Unbekannte GPU</string>
+    <string name="bl_otimizador_ja_otimizada">Diese Instanz ist bereits für dieses Gerät optimiert</string>
+    <string name="bl_otimizador_optifine">OptiFine: %1$d Optionen</string>
+    <string name="bl_otimizador_otimizar">Für dieses Gerät optimieren</string>
+    <string name="bl_otimizador_otimizar_desc">Passt Renderer, Java-RAM und Spieloptionen an dein Handy an</string>
+    <string name="bl_otimizador_perfil">Profil %1$s</string>
+    <string name="bl_otimizador_perfil_forte">Stark</string>
+    <string name="bl_otimizador_perfil_fraco">Schwach</string>
+    <string name="bl_otimizador_perfil_medio">Mittel</string>
+    <string name="bl_otimizador_perfil_muito_forte">Sehr stark</string>
+    <string name="bl_otimizador_ram">Arbeitsspeicher (RAM) dieser Instanz</string>
+    <string name="bl_otimizador_ram_desc">„Launcher-Standard“ nutzt den Speicher aus den Einstellungen</string>
+    <string name="bl_otimizador_ram_global">Launcher-Standard (%1$d MB)</string>
+    <string name="bl_otimizador_seu_aparelho">Dein Gerät</string>
+    <string name="bl_otimizador_titulo">Optimierung für dieses Gerät</string>
+    <string name="bl_otimizador_ver_e_aplicar">Ansehen und anwenden</string>
 </resources>

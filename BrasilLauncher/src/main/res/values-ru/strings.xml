@@ -1684,4 +1684,35 @@
 
 Отключите OptiFine, чтобы играть сейчас (для производительности и шейдеров: Embeddium + Oculus), или создайте версию заново с Forge %3$s или старше.</string>
     <string name="bl_optifine_forge_desativar_e_jogar">Отключить OptiFine и играть</string>
+    <string name="bl_otimizador_aplicado">Оптимизация применена (изменений: %1$d)</string>
+    <string name="bl_otimizador_aplicado_auto">Сборка оптимизирована для этого устройства (профиль %1$s). Отменить можно на экране сборки, вкладка «Производительность».</string>
+    <string name="bl_otimizador_auto">Оптимизировать новые сборки</string>
+    <string name="bl_otimizador_auto_desc">При первом запуске новой сборки настраивает рендерер, ОЗУ и параметры игры под это устройство</string>
+    <string name="bl_otimizador_aviso_desfazer">Текущие значения сохраняются перед изменением. Позже можно отменить.</string>
+    <string name="bl_otimizador_cpu">%1$d ядер до %2$s ГГц</string>
+    <string name="bl_otimizador_cpu_sem_freq">%1$d ядер</string>
+    <string name="bl_otimizador_desfazer">Отменить оптимизацию</string>
+    <string name="bl_otimizador_desfazer_botao">Отменить</string>
+    <string name="bl_otimizador_desfazer_desc">Возвращает рендерер, ОЗУ и параметры игры к состоянию до оптимизации. То, что вы изменили потом, останется.</string>
+    <string name="bl_otimizador_desfeito">Оптимизация отменена (восстановлено значений: %1$d)</string>
+    <string name="bl_otimizador_estado">Состояние</string>
+    <string name="bl_otimizador_estado_auto">Оптимизирована автоматически (профиль %1$s) %2$s</string>
+    <string name="bl_otimizador_estado_manual">Оптимизирована (профиль %1$s) %2$s</string>
+    <string name="bl_otimizador_estado_nunca">Ещё не оптимизирована</string>
+    <string name="bl_otimizador_gpu_desconhecida">Неизвестный GPU</string>
+    <string name="bl_otimizador_ja_otimizada">Эта сборка уже оптимизирована для этого устройства</string>
+    <string name="bl_otimizador_optifine">OptiFine: параметров %1$d</string>
+    <string name="bl_otimizador_otimizar">Оптимизировать под это устройство</string>
+    <string name="bl_otimizador_otimizar_desc">Настраивает рендерер, ОЗУ Java и параметры игры под ваш телефон</string>
+    <string name="bl_otimizador_perfil">Профиль %1$s</string>
+    <string name="bl_otimizador_perfil_forte">Мощный</string>
+    <string name="bl_otimizador_perfil_fraco">Слабый</string>
+    <string name="bl_otimizador_perfil_medio">Средний</string>
+    <string name="bl_otimizador_perfil_muito_forte">Очень мощный</string>
+    <string name="bl_otimizador_ram">Память (ОЗУ) этой сборки</string>
+    <string name="bl_otimizador_ram_desc">«По умолчанию» берёт память из настроек</string>
+    <string name="bl_otimizador_ram_global">По умолчанию (%1$d МБ)</string>
+    <string name="bl_otimizador_seu_aparelho">Ваше устройство</string>
+    <string name="bl_otimizador_titulo">Оптимизация под это устройство</string>
+    <string name="bl_otimizador_ver_e_aplicar">Посмотреть и применить</string>
 </resources>

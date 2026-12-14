@@ -156,6 +156,9 @@ object OptionsModes {
         }
     }
 
+    /** Chaves do optionsof.txt do [level] (do arquivo de presets editável). */
+    internal fun optifineKeys(level: PerfLevel): Map<String, String> = load().getValue(level).optifine
+
     // ---------------------------------------------------------------- aplicar
 
     fun minecraftVersion(version: Version): String? = version.getVersionInfo()?.minecraftVersion?.takeIf { it.isNotBlank() }
@@ -166,7 +169,7 @@ object OptionsModes {
                 File(version.getGameDir(), "mods").listFiles()?.any { it.name.startsWith("OptiFine", ignoreCase = true) && it.name.endsWith(".jar") } == true
 
     /** `true` se o Minecraft [mc] é igual ou mais novo que [major].[minor] (versões que não dá para ler contam como novas). */
-    private fun atLeast(mc: String?, major: Int, minor: Int): Boolean {
+    internal fun atLeast(mc: String?, major: Int, minor: Int): Boolean {
         val parts = mc?.split('.', '-')?.mapNotNull { it.toIntOrNull() } ?: return true
         val a = parts.getOrNull(0) ?: return true
         val b = parts.getOrNull(1) ?: 0
@@ -174,7 +177,7 @@ object OptionsModes {
     }
 
     /** Ajusta as chaves (formato novo) para o que a versão [mc] do Minecraft entende. */
-    private fun adapt(options: Map<String, String>, mc: String?): Map<String, String> {
+    internal fun adapt(options: Map<String, String>, mc: String?): Map<String, String> {
         val out = LinkedHashMap<String, String>()
         options.forEach { (key, value) ->
             when (key) {
@@ -224,7 +227,7 @@ object OptionsModes {
     }
 
     /** Atualiza as chaves no arquivo `chave:valor`, mantendo as outras linhas; as chaves novas vão no fim. */
-    private fun writeKeys(target: File, values: Map<String, String>) {
+    internal fun writeKeys(target: File, values: Map<String, String>) {
         val lines = if (target.exists()) target.readLines().toMutableList() else mutableListOf()
         val pending = LinkedHashMap(values)
         for (i in lines.indices) {

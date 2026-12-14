@@ -50,6 +50,9 @@ class Version(
 
     fun getJavaDir(): String = versionConfig.getJavaDir().getValueOrDefault(AllSettings.defaultRuntime.getValue())
 
+    /** RAM do Java em MB: a da instância (otimizador ou tela da instância) ou, se não tiver, a global. */
+    fun getRamAllocation(): Int = versionConfig.getRamAllocation().takeIf { it > 0 } ?: AllSettings.ramAllocation.value.getValue()
+
     fun getJavaArgs(): String = versionConfig.getJavaArgs().getValueOrDefault(AllSettings.javaArgs.getValue())
 
     fun getControl(): String {

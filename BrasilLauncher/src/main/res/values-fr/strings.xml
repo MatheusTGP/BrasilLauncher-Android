@@ -1684,4 +1684,35 @@
 
 Désactivez OptiFine pour jouer maintenant (performances et shaders : Embeddium + Oculus), ou recréez la version avec Forge %3$s ou antérieur.</string>
     <string name="bl_optifine_forge_desativar_e_jogar">Désactiver OptiFine et jouer</string>
+    <string name="bl_otimizador_aplicado">Optimisation appliquée (%1$d changements)</string>
+    <string name="bl_otimizador_aplicado_auto">Instance optimisée pour cet appareil (profil %1$s). Annulable dans l’écran de l’instance, onglet Performances.</string>
+    <string name="bl_otimizador_auto">Optimiser les nouvelles instances</string>
+    <string name="bl_otimizador_auto_desc">Au premier lancement d’une nouvelle instance, ajuste le moteur de rendu, la RAM et les options du jeu pour cet appareil</string>
+    <string name="bl_otimizador_aviso_desfazer">Les valeurs actuelles sont sauvegardées avant toute modification. Vous pourrez annuler.</string>
+    <string name="bl_otimizador_cpu">%1$d cœurs jusqu’à %2$s GHz</string>
+    <string name="bl_otimizador_cpu_sem_freq">%1$d cœurs</string>
+    <string name="bl_otimizador_desfazer">Annuler l’optimisation</string>
+    <string name="bl_otimizador_desfazer_botao">Annuler</string>
+    <string name="bl_otimizador_desfazer_desc">Remet le moteur de rendu, la RAM et les options du jeu comme avant l’optimisation. Ce que vous avez changé ensuite reste tel quel.</string>
+    <string name="bl_otimizador_desfeito">Optimisation annulée (%1$d valeurs restaurées)</string>
+    <string name="bl_otimizador_estado">État</string>
+    <string name="bl_otimizador_estado_auto">Optimisée automatiquement (profil %1$s) le %2$s</string>
+    <string name="bl_otimizador_estado_manual">Optimisée (profil %1$s) le %2$s</string>
+    <string name="bl_otimizador_estado_nunca">Pas encore optimisée</string>
+    <string name="bl_otimizador_gpu_desconhecida">GPU inconnu</string>
+    <string name="bl_otimizador_ja_otimizada">Cette instance est déjà optimisée pour cet appareil</string>
+    <string name="bl_otimizador_optifine">OptiFine : %1$d options</string>
+    <string name="bl_otimizador_otimizar">Optimiser pour cet appareil</string>
+    <string name="bl_otimizador_otimizar_desc">Ajuste le moteur de rendu, la RAM Java et les options du jeu selon votre téléphone</string>
+    <string name="bl_otimizador_perfil">Profil %1$s</string>
+    <string name="bl_otimizador_perfil_forte">Puissant</string>
+    <string name="bl_otimizador_perfil_fraco">Faible</string>
+    <string name="bl_otimizador_perfil_medio">Moyen</string>
+    <string name="bl_otimizador_perfil_muito_forte">Très puissant</string>
+    <string name="bl_otimizador_ram">Mémoire (RAM) de cette instance</string>
+    <string name="bl_otimizador_ram_desc">« Par défaut du launcher » utilise la mémoire des paramètres</string>
+    <string name="bl_otimizador_ram_global">Par défaut du launcher (%1$d Mo)</string>
+    <string name="bl_otimizador_seu_aparelho">Votre appareil</string>
+    <string name="bl_otimizador_titulo">Optimisation pour cet appareil</string>
+    <string name="bl_otimizador_ver_e_aplicar">Voir et appliquer</string>
 </resources>

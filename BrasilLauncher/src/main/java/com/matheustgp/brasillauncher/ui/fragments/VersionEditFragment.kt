@@ -59,6 +59,10 @@ import com.matheustgp.brasillauncher.feature.version.VersionsManager
 import com.matheustgp.brasillauncher.feature.version.VersionIconUtils
 import com.matheustgp.brasillauncher.game.OptionsModes
 import com.matheustgp.brasillauncher.game.PerfLevel
+import com.matheustgp.brasillauncher.setting.AllSettings
+import com.matheustgp.brasillauncher.game.optimizer.DeviceProfile
+import com.matheustgp.brasillauncher.game.optimizer.DeviceTier
+import com.matheustgp.brasillauncher.game.optimizer.InstanceOptimizer
 import com.matheustgp.brasillauncher.plugins.driver.DriverPluginManager
 import com.matheustgp.brasillauncher.renderer.Renderers
 import com.matheustgp.brasillauncher.shortcut.InstanceShortcuts
@@ -259,6 +263,7 @@ class VersionEditFragment : Fragment(R.layout.fragment_version_edit) {
         config.setCustomPath(backup.getCustomPath())
         config.setCustomInfo(backup.getCustomInfo())
         config.setDescription(backup.getDescription())
+        config.setRamAllocation(backup.getRamAllocation())
     }
 
     private fun save() {
@@ -537,6 +542,7 @@ class VersionEditFragment : Fragment(R.layout.fragment_version_edit) {
 
     /** Três níveis (Baixa, Média, Alta) que ajustam o options.txt e, com OptiFine, o optionsof.txt. */
     private fun buildPerformance(parent: ViewGroup) {
+        buildOptimizer(parent)
         val current = OptionsModes.detect(version)
         val hasOptions = File(version.getGameDir(), "options.txt").exists()
         val optifine = OptionsModes.usesOptiFine(version)
@@ -558,6 +564,88 @@ class VersionEditFragment : Fragment(R.layout.fragment_version_edit) {
             toast(AppStrings.get(R.string.bl_presets_restaurados))
             if (_binding != null) showSection(currentSection)
         }))
+    }
+
+    // ---------- Otimizador ----------
+
+    /** "Otimizar para este aparelho": perfil do aparelho, estado da instância, botões aplicar/desfazer. */
+    private fun buildOptimizer(parent: ViewGroup) {
+        header(parent, AppStrings.get(R.string.bl_otimizador_titulo))
+        val holder = LinearLayout(requireContext()).apply { orientation = LinearLayout.VERTICAL }
+        parent.addView(holder)
+        infoRow(holder, AppStrings.get(R.string.bl_otimizador_seu_aparelho), "…")
+        val appContext = requireContext().applicationContext
+        loadAsync({ DeviceProfile.get(appContext) to InstanceOptimizer.lastApplied(version) }) { (device, applied) ->
+            holder.removeAllViews()
+            infoRow(holder, AppStrings.get(R.string.bl_otimizador_seu_aparelho), AppStrings.get(R.string.bl_otimizador_perfil, device.tier.label))
+            newRow(holder, device.summary(), null)
+            val state = applied?.let {
+                val date = java.text.DateFormat.getDateInstance(java.text.DateFormat.SHORT).format(java.util.Date(it.appliedAt))
+                val tierLabel = runCatching { DeviceTier.valueOf(it.tier).label }.getOrDefault(it.tier)
+                AppStrings.get(if (it.auto) R.string.bl_otimizador_estado_auto else R.string.bl_otimizador_estado_manual, tierLabel, date)
+            } ?: AppStrings.get(R.string.bl_otimizador_estado_nunca)
+            infoRow(holder, AppStrings.get(R.string.bl_otimizador_estado), state)
+            listRow(holder, AppStrings.get(R.string.bl_otimizador_otimizar), AppStrings.get(R.string.bl_otimizador_otimizar_desc),
+                listOf(AppStrings.get(R.string.bl_otimizador_ver_e_aplicar) to { showOptimizerPlan() }))
+            if (applied != null) {
+                listRow(holder, AppStrings.get(R.string.bl_otimizador_desfazer), AppStrings.get(R.string.bl_otimizador_desfazer_desc),
+                    listOf(AppStrings.get(R.string.bl_otimizador_desfazer_botao) to { undoOptimizer() }))
+            }
+        }
+    }
+
+    private fun showOptimizerPlan() {
+        val context = requireContext()
+        loadAsync({ runCatching { InstanceOptimizer.plan(context.applicationContext, version) } }) { result ->
+            val plan = result.getOrElse {
+                toast(AppStrings.get(R.string.bl_nao_foi_possivel_aplicar_2, it.message))
+                return@loadAsync
+            }
+            if (plan.isEmpty) {
+                toast(AppStrings.get(R.string.bl_otimizador_ja_otimizada))
+                return@loadAsync
+            }
+            val lines = buildString {
+                append(AppStrings.get(R.string.bl_otimizador_perfil, plan.device.tier.label)).append('\n')
+                append(plan.device.summary()).append("\n\n")
+                (listOfNotNull(plan.renderer, plan.ram) + plan.options).forEach {
+                    append("• ").append(it.label).append(": ").append(it.beforeText).append(" → ").append(it.afterText).append('\n')
+                }
+                if (plan.optifine.isNotEmpty()) append("• ").append(AppStrings.get(R.string.bl_otimizador_optifine, plan.optifine.size)).append('\n')
+                append('\n').append(AppStrings.get(R.string.bl_otimizador_aviso_desfazer))
+            }
+            AlertDialog.Builder(context)
+                .setTitle(AppStrings.get(R.string.bl_otimizador_otimizar))
+                .setMessage(lines)
+                .setPositiveButton(AppStrings.get(R.string.bl_aplicar)) { _, _ ->
+                    val applied = runCatching { InstanceOptimizer.apply(context.applicationContext, version, plan) }
+                    applied.onSuccess {
+                        // apply() já salvou a config da instância (com o que estava sendo editado junto)
+                        backup = config.copy()
+                        toast(AppStrings.get(R.string.bl_otimizador_aplicado, plan.all.size))
+                    }.onFailure { toast(AppStrings.get(R.string.bl_nao_foi_possivel_aplicar_2, it.message)) }
+                    if (_binding != null) showSection(currentSection)
+                }
+                .setNegativeButton(AppStrings.get(R.string.bl_cancelar), null)
+                .show()
+        }
+    }
+
+    private fun undoOptimizer() {
+        AlertDialog.Builder(requireContext())
+            .setTitle(AppStrings.get(R.string.bl_otimizador_desfazer))
+            .setMessage(AppStrings.get(R.string.bl_otimizador_desfazer_desc))
+            .setPositiveButton(AppStrings.get(R.string.bl_otimizador_desfazer_botao)) { _, _ ->
+                runCatching { InstanceOptimizer.undo(version) }
+                    .onSuccess {
+                        backup = config.copy()
+                        toast(AppStrings.get(R.string.bl_otimizador_desfeito, it))
+                    }
+                    .onFailure { toast(AppStrings.get(R.string.bl_nao_foi_possivel_aplicar_2, it.message)) }
+                if (_binding != null) showSection(currentSection)
+            }
+            .setNegativeButton(AppStrings.get(R.string.bl_cancelar), null)
+            .show()
     }
 
     private fun applyPerformance(level: PerfLevel) {
@@ -730,6 +818,22 @@ class VersionEditFragment : Fragment(R.layout.fragment_version_edit) {
             else runtimes[index].let { config.setJavaDir(if (it.versionString == null) "" else Tools.LAUNCHERPROFILES_RTPREFIX + it.name) }
         }
         editRow(parent, AppStrings.get(R.string.bl_argumentos_da_jvm), AppStrings.get(R.string.bl_em_branco_usa_os_argumentos_globais), config.getJavaArgs()) { config.setJavaArgs(it) }
+        ramRow(parent)
+    }
+
+    /** RAM só desta instância: "Padrão do launcher" ou um valor da lista (até o máximo das configurações). */
+    private fun ramRow(parent: ViewGroup) {
+        val deviceRam = Tools.getTotalDeviceMemory(requireContext())
+        val max = if (net.kdt.pojavlaunch.Architecture.is32BitsDevice() || deviceRam < 2048) minOf(1024, deviceRam)
+            else deviceRam - (if (deviceRam < 3064) 800 else 1024)
+        val values = (listOf(512, 768) + (1024..max step 256).toList()).filter { it <= max }.toMutableList()
+        val current = config.getRamAllocation()
+        if (current > 0 && current !in values) { values += current; values.sort() }
+        val names = listOf(AppStrings.get(R.string.bl_otimizador_ram_global, AllSettings.ramAllocation.value.getValue())) + values.map { "$it MB" }
+        val selected = if (current > 0) values.indexOf(current) + 1 else 0
+        choiceRow(parent, AppStrings.get(R.string.bl_otimizador_ram), AppStrings.get(R.string.bl_otimizador_ram_desc), names[selected], names) { index ->
+            config.setRamAllocation(if (index <= 0) 0 else values[index - 1])
+        }
     }
 
     // ---------- Renderizador ----------

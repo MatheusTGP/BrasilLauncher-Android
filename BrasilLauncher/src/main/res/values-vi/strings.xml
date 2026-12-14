@@ -1684,4 +1684,35 @@
 
 Hãy tắt OptiFine để chơi ngay (hiệu năng và shader: Embeddium + Oculus), hoặc tạo lại phiên bản với Forge %3$s hoặc cũ hơn.</string>
     <string name="bl_optifine_forge_desativar_e_jogar">Tắt OptiFine và chơi</string>
+    <string name="bl_otimizador_aplicado">Đã áp dụng tối ưu (%1$d thay đổi)</string>
+    <string name="bl_otimizador_aplicado_auto">Đã tối ưu phiên bản cho thiết bị này (cấu hình %1$s). Có thể hoàn tác trong màn hình phiên bản, thẻ Hiệu năng.</string>
+    <string name="bl_otimizador_auto">Tối ưu phiên bản mới</string>
+    <string name="bl_otimizador_auto_desc">Lần đầu mở một phiên bản mới, tự chỉnh trình kết xuất, RAM và tùy chọn trò chơi cho thiết bị này</string>
+    <string name="bl_otimizador_aviso_desfazer">Giá trị hiện tại được lưu lại trước khi thay đổi. Bạn có thể hoàn tác sau.</string>
+    <string name="bl_otimizador_cpu">%1$d nhân tối đa %2$s GHz</string>
+    <string name="bl_otimizador_cpu_sem_freq">%1$d nhân</string>
+    <string name="bl_otimizador_desfazer">Hoàn tác tối ưu</string>
+    <string name="bl_otimizador_desfazer_botao">Hoàn tác</string>
+    <string name="bl_otimizador_desfazer_desc">Đưa trình kết xuất, RAM và tùy chọn trò chơi về như trước khi tối ưu. Những gì bạn đổi sau đó vẫn giữ nguyên.</string>
+    <string name="bl_otimizador_desfeito">Đã hoàn tác tối ưu (%1$d giá trị được khôi phục)</string>
+    <string name="bl_otimizador_estado">Trạng thái</string>
+    <string name="bl_otimizador_estado_auto">Tự động tối ưu (cấu hình %1$s) ngày %2$s</string>
+    <string name="bl_otimizador_estado_manual">Đã tối ưu (cấu hình %1$s) ngày %2$s</string>
+    <string name="bl_otimizador_estado_nunca">Chưa tối ưu</string>
+    <string name="bl_otimizador_gpu_desconhecida">GPU không xác định</string>
+    <string name="bl_otimizador_ja_otimizada">Phiên bản này đã được tối ưu cho thiết bị này</string>
+    <string name="bl_otimizador_optifine">OptiFine: %1$d tùy chọn</string>
+    <string name="bl_otimizador_otimizar">Tối ưu cho thiết bị này</string>
+    <string name="bl_otimizador_otimizar_desc">Chỉnh trình kết xuất, RAM Java và tùy chọn trò chơi theo điện thoại của bạn</string>
+    <string name="bl_otimizador_perfil">Cấu hình %1$s</string>
+    <string name="bl_otimizador_perfil_forte">Mạnh</string>
+    <string name="bl_otimizador_perfil_fraco">Yếu</string>
+    <string name="bl_otimizador_perfil_medio">Trung bình</string>
+    <string name="bl_otimizador_perfil_muito_forte">Rất mạnh</string>
+    <string name="bl_otimizador_ram">Bộ nhớ (RAM) của phiên bản này</string>
+    <string name="bl_otimizador_ram_desc">\"Mặc định của launcher\" dùng bộ nhớ trong cài đặt</string>
+    <string name="bl_otimizador_ram_global">Mặc định của launcher (%1$d MB)</string>
+    <string name="bl_otimizador_seu_aparelho">Thiết bị của bạn</string>
+    <string name="bl_otimizador_titulo">Tối ưu cho thiết bị này</string>
+    <string name="bl_otimizador_ver_e_aplicar">Xem và áp dụng</string>
 </resources>

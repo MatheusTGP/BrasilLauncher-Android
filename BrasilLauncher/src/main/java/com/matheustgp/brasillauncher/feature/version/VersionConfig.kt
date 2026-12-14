@@ -25,6 +25,8 @@ class VersionConfig(private var versionPath: File) : Parcelable {
     private var description: String = ""
     /** Abre o jogo no modo demo oficial do Minecraft (argumento --demo) */
     private var demoMode: Boolean = false
+    /** RAM do Java só desta instância, em MB; 0 = a das configurações do launcher */
+    private var ramAllocation: Int = 0
 
     constructor(
         filePath: File,
@@ -37,7 +39,8 @@ class VersionConfig(private var versionPath: File) : Parcelable {
         customPath: String = "",
         customInfo: String = "",
         description: String = "",
-        demoMode: Boolean = false
+        demoMode: Boolean = false,
+        ramAllocation: Int = 0
     ) : this(filePath) {
         this.isolationType = isolationType
         this.javaDir = javaDir
@@ -49,6 +52,7 @@ class VersionConfig(private var versionPath: File) : Parcelable {
         this.customInfo = customInfo
         this.description = description
         this.demoMode = demoMode
+        this.ramAllocation = ramAllocation
     }
 
     fun copy(): VersionConfig = VersionConfig(versionPath,
@@ -61,7 +65,8 @@ class VersionConfig(private var versionPath: File) : Parcelable {
         getStringNotNull(customPath),
         getStringNotNull(customInfo),
         getStringNotNull(description),
-        demoMode
+        demoMode,
+        ramAllocation
     )
 
     fun save() {
@@ -138,6 +143,10 @@ class VersionConfig(private var versionPath: File) : Parcelable {
 
     fun setDemoMode(demoMode: Boolean) { this.demoMode = demoMode }
 
+    fun getRamAllocation(): Int = ramAllocation.coerceAtLeast(0)
+
+    fun setRamAllocation(ramAllocation: Int) { this.ramAllocation = ramAllocation.coerceAtLeast(0) }
+
     fun checkDifferent(otherConfig: VersionConfig): Boolean {
         return !(this.getIsolationType() == otherConfig.getIsolationType() &&
                 this.getJavaDir() == otherConfig.getJavaDir() &&
@@ -148,7 +157,8 @@ class VersionConfig(private var versionPath: File) : Parcelable {
                 this.getCustomPath() == otherConfig.getCustomPath() &&
                 this.getCustomInfo() == otherConfig.getCustomInfo() &&
                 this.getDescription() == otherConfig.getDescription() &&
-                this.isDemoMode() == otherConfig.isDemoMode())
+                this.isDemoMode() == otherConfig.isDemoMode() &&
+                this.getRamAllocation() == otherConfig.getRamAllocation())
     }
 
     private fun getIsolationTypeNotNull(type: IsolationType?) = type ?: IsolationType.FOLLOW_GLOBAL
@@ -167,6 +177,7 @@ class VersionConfig(private var versionPath: File) : Parcelable {
         dest.writeString(getStringNotNull(customInfo))
         dest.writeString(getStringNotNull(description))
         dest.writeInt(if (demoMode) 1 else 0)
+        dest.writeInt(ramAllocation)
     }
 
     companion object CREATOR : Parcelable.Creator<VersionConfig> {
@@ -182,7 +193,8 @@ class VersionConfig(private var versionPath: File) : Parcelable {
             val customInfo = parcel.readString().orEmpty()
             val description = parcel.readString().orEmpty()
             val demoMode = parcel.readInt() == 1
-            return VersionConfig(versionPath, isolationType, javaDir, javaArgs, renderer, driver, control, customPath, customInfo, description, demoMode)
+            val ramAllocation = parcel.readInt()
+            return VersionConfig(versionPath, isolationType, javaDir, javaArgs, renderer, driver, control, customPath, customInfo, description, demoMode, ramAllocation)
         }
 
         override fun newArray(size: Int): Array<VersionConfig?> {

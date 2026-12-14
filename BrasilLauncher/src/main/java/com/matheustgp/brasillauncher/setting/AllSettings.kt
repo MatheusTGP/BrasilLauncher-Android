@@ -167,6 +167,10 @@ class AllSettings {
             IntSettingUnit("allocation", LauncherPreferences.findBestRAMAllocation(ContextExecutor.getApplication()))
         }
 
+        /** Otimizador: instância nova (sem options.txt) é ajustada para o aparelho ao abrir pela primeira vez */
+        @JvmStatic
+        val autoOptimizeInstances = BooleanSettingUnit("autoOptimizeInstances", true)
+
         @JvmStatic
         val javaSandbox = BooleanSettingUnit("java_sandbox", true)
 

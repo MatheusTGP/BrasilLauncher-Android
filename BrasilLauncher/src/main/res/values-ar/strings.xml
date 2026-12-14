@@ -1684,4 +1684,35 @@
 
 عطّل OptiFine للعب الآن (للأداء والشيدرات: Embeddium + Oculus) أو أنشئ الإصدار من جديد مع Forge %3$s أو أقدم.</string>
     <string name="bl_optifine_forge_desativar_e_jogar">تعطيل OptiFine واللعب</string>
+    <string name="bl_otimizador_aplicado">تم تطبيق التحسين (%1$d تغييرات)</string>
+    <string name="bl_otimizador_aplicado_auto">تم تحسين النسخة لهذا الجهاز (ملف %1$s). يمكنك التراجع من شاشة النسخة، تبويب الأداء.</string>
+    <string name="bl_otimizador_auto">تحسين النسخ الجديدة</string>
+    <string name="bl_otimizador_auto_desc">عند أول تشغيل لنسخة جديدة، يضبط المُصيّر والذاكرة وخيارات اللعبة لهذا الجهاز</string>
+    <string name="bl_otimizador_aviso_desfazer">تُحفظ القيم الحالية قبل أي تغيير. يمكنك التراجع لاحقًا.</string>
+    <string name="bl_otimizador_cpu">%1$d أنوية حتى %2$s غيغاهرتز</string>
+    <string name="bl_otimizador_cpu_sem_freq">%1$d أنوية</string>
+    <string name="bl_otimizador_desfazer">التراجع عن التحسين</string>
+    <string name="bl_otimizador_desfazer_botao">تراجع</string>
+    <string name="bl_otimizador_desfazer_desc">يعيد المُصيّر والذاكرة وخيارات اللعبة إلى ما كانت عليه قبل التحسين. ما غيّرته بعد ذلك يبقى كما هو.</string>
+    <string name="bl_otimizador_desfeito">تم التراجع عن التحسين (استُعيدت %1$d قيم)</string>
+    <string name="bl_otimizador_estado">الحالة</string>
+    <string name="bl_otimizador_estado_auto">حُسّنت تلقائيًا (ملف %1$s) في %2$s</string>
+    <string name="bl_otimizador_estado_manual">حُسّنت (ملف %1$s) في %2$s</string>
+    <string name="bl_otimizador_estado_nunca">لم تُحسَّن بعد</string>
+    <string name="bl_otimizador_gpu_desconhecida">معالج رسوميات غير معروف</string>
+    <string name="bl_otimizador_ja_otimizada">هذه النسخة محسّنة بالفعل لهذا الجهاز</string>
+    <string name="bl_otimizador_optifine">OptiFine: %1$d خيارات</string>
+    <string name="bl_otimizador_otimizar">تحسين لهذا الجهاز</string>
+    <string name="bl_otimizador_otimizar_desc">يضبط المُصيّر وذاكرة Java وخيارات اللعبة حسب هاتفك</string>
+    <string name="bl_otimizador_perfil">ملف %1$s</string>
+    <string name="bl_otimizador_perfil_forte">قوي</string>
+    <string name="bl_otimizador_perfil_fraco">ضعيف</string>
+    <string name="bl_otimizador_perfil_medio">متوسط</string>
+    <string name="bl_otimizador_perfil_muito_forte">قوي جدًا</string>
+    <string name="bl_otimizador_ram">الذاكرة (RAM) لهذه النسخة</string>
+    <string name="bl_otimizador_ram_desc">\"افتراضي المشغّل\" يستخدم الذاكرة من الإعدادات</string>
+    <string name="bl_otimizador_ram_global">افتراضي المشغّل (%1$d ميغابايت)</string>
+    <string name="bl_otimizador_seu_aparelho">جهازك</string>
+    <string name="bl_otimizador_titulo">التحسين لهذا الجهاز</string>
+    <string name="bl_otimizador_ver_e_aplicar">عرض وتطبيق</string>
 </resources>
