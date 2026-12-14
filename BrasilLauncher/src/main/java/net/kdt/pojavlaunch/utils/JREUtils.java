@@ -346,6 +346,15 @@ public final class JREUtils {
             json.put("enableExtComputeShader", AllSettings.getMgComputeShader().getValue() ? 1 : 0);
             json.put("enableExtDirectStateAccess", AllSettings.getMgDsa().getValue() ? 1 : 0);
             json.put("fsr1Setting", intOf(AllSettings.getMgFsr1().getValue(), 0));
+            // Multidraw sem desenho indireto: nomes do melhor ao pior separados por vírgula (o MobileGlues só aceita
+            // "," ou ";" no config.json; o " > " do log é só exibição). Desligada, as chaves somem e ele volta à ordem dele.
+            if (AllSettings.getMgMultidrawSafe().getValue()) {
+                json.put("multidrawOrderElementsBaseVertex", "basevertex,unroll");
+                json.put("multidrawOrderElements", "unroll");
+            } else {
+                json.remove("multidrawOrderElementsBaseVertex");
+                json.remove("multidrawOrderElements");
+            }
             Tools.write(config.getAbsolutePath(), json.toString());
         } catch (Exception e) {
             Logging.e("JREUtils", "Failed to write the MobileGlues config: " + e);
@@ -566,9 +575,11 @@ public final class JREUtils {
         // definiu o próprio -Xlog nos argumentos.
         boolean hasXlog = false;
         boolean hasMetaspace = false;
+        boolean hasErrorFile = false;
         for (String a : userArgs) {
             if (a.startsWith("-Xlog")) hasXlog = true;
             if (a.startsWith("-XX:MetaspaceSize")) hasMetaspace = true;
+            if (a.startsWith("-XX:ErrorFile")) hasErrorFile = true;
         }
         // Coletor de lixo: fica no padrão do Java (G1 com meta de pausa de 200 ms), como nos outros launchers. A meta de
         // 40 ms com teto de 25% para a geração jovem só foi medida no Poco X3 Pro; em celulares mais fracos a cópia não
@@ -579,6 +590,13 @@ public final class JREUtils {
         // Metaspace inicial maior: ao abrir, o Minecraft carrega dezenas de milhares de classes e o Metaspace pequeno do
         // padrão disparava 6 a 8 coletas "Metadata GC Threshold" (ciclos concorrentes inteiros) só durante o carregamento
         if (!hasMetaspace) userArgs.add("-XX:MetaspaceSize=256m");
+        // Relatório de erro fatal da JVM (hs_err) num lugar fixo: todo "sinal fatal 6" é a JVM chamando abort() depois
+        // de escrever esse arquivo, e sem ele não dá para saber se foi falta de memória nativa ou um .so que quebrou.
+        // A tela de erro mostra o resumo dele. Só os 3 mais novos ficam (cada um passa fácil de 100 KB).
+        if (!hasErrorFile) {
+            com.matheustgp.brasillauncher.crash.JvmFatalReport.prune(PathManager.DIR_FILE, 3);
+            userArgs.add("-XX:ErrorFile=" + new File(PathManager.DIR_FILE, "hs_err_pid%p.log").getAbsolutePath());
+        }
         if (!hasXlog) userArgs.add("-Xlog:gc:file=" + new File(PathManager.DIR_FILE, "gc.log").getAbsolutePath() + ":uptime:filecount=1,filesize=1048576");
 
         userArgs.addAll(JVMArgs);

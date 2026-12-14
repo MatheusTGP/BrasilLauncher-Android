@@ -1253,6 +1253,13 @@
     <string name="bl_multimc_arquivo_invalido">Este arquivo não parece ser uma instância do MultiMC válida (falta o instance.cfg ou a versão do Minecraft).</string>
     <string name="bl_multimc_ignorados">Itens do MultiMC sem suporte foram ignorados: %1$s</string>
     <string name="bl_crash_mod_init_failed">O mod %1$s falhou ao iniciar (%2$s) e o jogo parou no carregamento. Ele provavelmente não é compatível com este ambiente ou com outro mod do pacote.</string>
+    <string name="bl_crash_native_oom">O jogo ficou sem memória do aparelho fora do heap do Java (memória nativa). Em modpacks grandes, tente DIMINUIR a RAM dada ao jogo nas configurações (sobra mais espaço para o driver gráfico e os mods), baixe a distância de renderização e feche outros apps.</string>
+    <string name="bl_mg_multidraw_safe">Multidraw seguro (Adreno)</string>
+    <string name="bl_mg_multidraw_safe_desc">Não usa desenho indireto do MobileGlues nos chunks do Sodium. Ligue se o jogo fechar com erro em libGLESv2_adreno ao andar. Custa um pouco de FPS.</string>
+    <string name="bl_crash_adreno_multidraw">O driver de vídeo Adreno quebrou ao desenhar o mundo (multidraw do Sodium pelo desenho indireto do MobileGlues). Ligar o Multidraw seguro evita esse caminho.</string>
+    <string name="bl_crash_btn_multidraw_safe">Ligar multidraw seguro</string>
+    <string name="bl_crash_multidraw_safe_done">Multidraw seguro ligado. Vale a partir da próxima vez que você jogar.</string>
+    <string name="bl_crash_low_memory">O driver de vídeo quebrou com só %1$s MB de RAM livre no aparelho. Feche outros apps, baixe a distância de renderização e, se a RAM dada ao jogo estiver alta, diminua um pouco para sobrar espaço para o driver.</string>
     <string name="bl_crash_mod_init_jarmod">Esse mod faz parte do jar principal da instância (jar mod), então não dá para desativá-lo aqui.</string>
     <string name="bl_jarmods_header">Jar mods (dentro do jogo)</string>
     <string name="bl_jarmod_on">Ativado</string>

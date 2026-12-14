@@ -1278,6 +1278,13 @@
     <string name="bl_multimc_arquivo_invalido">此文件不像有效的 MultiMC 实例（缺少 instance.cfg 或 Minecraft 版本）。</string>
     <string name="bl_multimc_ignorados">已忽略不受支持的 MultiMC 项目：%1$s</string>
     <string name="bl_crash_mod_init_failed">模组 %1$s 启动失败（%2$s），游戏在加载时停止。它可能与当前环境或整合包中的其他模组不兼容。</string>
+    <string name="bl_crash_native_oom">游戏在 Java 堆之外耗尽了设备内存（原生内存）。大型整合包请尝试在设置中“降低”分配给游戏的内存（为显卡驱动和模组留出更多空间），降低渲染距离并关闭其他应用。</string>
+    <string name="bl_mg_multidraw_safe">安全多重绘制（Adreno）</string>
+    <string name="bl_mg_multidraw_safe_desc">在 MobileGlues 中不对 Sodium 区块使用间接绘制。如果移动时游戏因 libGLESv2_adreno 错误关闭，请开启。会稍微降低帧率。</string>
+    <string name="bl_crash_adreno_multidraw">Adreno 显卡驱动在绘制世界时崩溃（Sodium 的多重绘制经由 MobileGlues 间接绘制）。开启“安全多重绘制”可避开此路径。</string>
+    <string name="bl_crash_btn_multidraw_safe">开启安全多重绘制</string>
+    <string name="bl_crash_multidraw_safe_done">已开启安全多重绘制，下次进入游戏时生效。</string>
+    <string name="bl_crash_low_memory">显卡驱动崩溃时设备只剩 %1$s MB 可用内存。请关闭其他应用，降低渲染距离；如果分配给游戏的内存较高，请适当调低。</string>
     <string name="bl_crash_mod_init_jarmod">该模组属于实例的主 jar（jar mod），因此无法在此处停用。</string>
     <string name="bl_jarmods_header">Jar 模组（位于游戏 jar 内）</string>
     <string name="bl_jarmod_on">已启用</string>

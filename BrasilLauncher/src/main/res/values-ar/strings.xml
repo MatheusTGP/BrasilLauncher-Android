@@ -1243,6 +1243,13 @@
     <string name="bl_multimc_arquivo_invalido">لا يبدو هذا الملف نسخة MultiMC صالحة (ينقص instance.cfg أو إصدار ماينكرافت).</string>
     <string name="bl_multimc_ignorados">تم تجاهل عناصر MultiMC غير المدعومة: %1$s</string>
     <string name="bl_crash_mod_init_failed">فشل المود %1$s في البدء (%2$s) وتوقفت اللعبة أثناء التحميل. على الأرجح أنه غير متوافق مع هذه البيئة أو مع مود آخر في الحزمة.</string>
+    <string name="bl_crash_native_oom">نفدت ذاكرة الجهاز خارج كومة Java (الذاكرة الأصلية). مع حزم المودات الكبيرة، جرّب تقليل ذاكرة RAM المخصصة للعبة في الإعدادات (يترك مساحة أكبر لتعريف الرسوميات والمودات)، وخفّض مسافة العرض وأغلق التطبيقات الأخرى.</string>
+    <string name="bl_mg_multidraw_safe">Multidraw آمن (Adreno)</string>
+    <string name="bl_mg_multidraw_safe_desc">لا يستخدم الرسم غير المباشر في MobileGlues لقطع Sodium. فعّله إذا أُغلقت اللعبة بخطأ في libGLESv2_adreno أثناء الحركة. يقلل الإطارات قليلًا.</string>
+    <string name="bl_crash_adreno_multidraw">تعطل تعريف رسوميات Adreno أثناء رسم العالم (multidraw الخاص بـ Sodium عبر الرسم غير المباشر في MobileGlues). تفعيل Multidraw الآمن يتجنب هذا المسار.</string>
+    <string name="bl_crash_btn_multidraw_safe">تفعيل multidraw الآمن</string>
+    <string name="bl_crash_multidraw_safe_done">تم تفعيل multidraw الآمن. يسري من المرة القادمة التي تلعب فيها.</string>
+    <string name="bl_crash_low_memory">تعطل تعريف الرسوميات ولم يتبقَ سوى %1$s ميغابايت من الذاكرة الحرة. أغلق التطبيقات الأخرى وخفّض مسافة العرض، وقلّل ذاكرة اللعبة قليلًا إذا كانت مرتفعة.</string>
     <string name="bl_crash_mod_init_jarmod">هذا المود جزء من الملف الرئيسي للنسخة (jar mod)، لذلك لا يمكن تعطيله من هنا.</string>
     <string name="bl_jarmods_header">مودات jar (داخل ملف اللعبة)</string>
     <string name="bl_jarmod_on">مفعّل</string>

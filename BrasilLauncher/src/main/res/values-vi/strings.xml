@@ -1243,6 +1243,13 @@
     <string name="bl_multimc_arquivo_invalido">Tệp này không giống một phiên bản MultiMC hợp lệ (thiếu instance.cfg hoặc phiên bản Minecraft).</string>
     <string name="bl_multimc_ignorados">Đã bỏ qua các mục MultiMC không được hỗ trợ: %1$s</string>
     <string name="bl_crash_mod_init_failed">Mod %1$s không khởi động được (%2$s) và trò chơi dừng lại khi đang tải. Có thể nó không tương thích với môi trường này hoặc với mod khác trong gói.</string>
+    <string name="bl_crash_native_oom">Trò chơi đã hết bộ nhớ thiết bị ngoài heap Java (bộ nhớ gốc). Với modpack lớn, hãy thử GIẢM RAM cấp cho trò chơi trong cài đặt (chừa thêm chỗ cho driver đồ họa và mod), giảm khoảng cách hiển thị và đóng các ứng dụng khác.</string>
+    <string name="bl_mg_multidraw_safe">Multidraw an toàn (Adreno)</string>
+    <string name="bl_mg_multidraw_safe_desc">Không dùng vẽ gián tiếp của MobileGlues cho chunk của Sodium. Bật nếu trò chơi bị lỗi trong libGLESv2_adreno khi di chuyển. Giảm một chút FPS.</string>
+    <string name="bl_crash_adreno_multidraw">Driver đồ họa Adreno bị lỗi khi vẽ thế giới (multidraw của Sodium qua vẽ gián tiếp của MobileGlues). Bật Multidraw an toàn để tránh đường này.</string>
+    <string name="bl_crash_btn_multidraw_safe">Bật multidraw an toàn</string>
+    <string name="bl_crash_multidraw_safe_done">Đã bật multidraw an toàn. Áp dụng từ lần chơi tiếp theo.</string>
+    <string name="bl_crash_low_memory">Driver đồ họa bị lỗi khi thiết bị chỉ còn %1$s MB RAM trống. Hãy đóng ứng dụng khác, giảm khoảng cách hiển thị và giảm bớt RAM cho trò chơi nếu đang cao.</string>
     <string name="bl_crash_mod_init_jarmod">Mod này nằm trong jar chính của phiên bản (jar mod) nên không thể tắt ở đây.</string>
     <string name="bl_jarmods_header">Jar mod (trong jar của game)</string>
     <string name="bl_jarmod_on">Bật</string>

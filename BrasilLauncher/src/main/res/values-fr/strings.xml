@@ -1243,6 +1243,13 @@
     <string name="bl_multimc_arquivo_invalido">Ce fichier ne ressemble pas à une instance MultiMC valide (instance.cfg ou la version de Minecraft est absent).</string>
     <string name="bl_multimc_ignorados">Les éléments MultiMC non pris en charge ont été ignorés : %1$s</string>
     <string name="bl_crash_mod_init_failed">Le mod %1$s n\\x27a pas pu démarrer (%2$s) et le jeu s\\x27est arrêté pendant le chargement. Il n\\x27est probablement pas compatible avec cet environnement ou avec un autre mod du pack.</string>
+    <string name="bl_crash_native_oom">Le jeu a manqué de mémoire de l’appareil en dehors du tas Java (mémoire native). Avec de gros modpacks, essayez de RÉDUIRE la RAM donnée au jeu dans les paramètres (plus de place pour le pilote graphique et les mods), baissez la distance de rendu et fermez les autres applis.</string>
+    <string name="bl_mg_multidraw_safe">Multidraw sûr (Adreno)</string>
+    <string name="bl_mg_multidraw_safe_desc">N’utilise pas le dessin indirect de MobileGlues pour les chunks de Sodium. À activer si le jeu plante dans libGLESv2_adreno en se déplaçant. Coûte un peu de FPS.</string>
+    <string name="bl_crash_adreno_multidraw">Le pilote graphique Adreno a planté en dessinant le monde (multidraw de Sodium via le dessin indirect de MobileGlues). Activer le Multidraw sûr évite ce chemin.</string>
+    <string name="bl_crash_btn_multidraw_safe">Activer le multidraw sûr</string>
+    <string name="bl_crash_multidraw_safe_done">Multidraw sûr activé. Il s’applique au prochain lancement.</string>
+    <string name="bl_crash_low_memory">Le pilote graphique a planté avec seulement %1$s Mo de RAM libre. Fermez les autres applis, baissez la distance de rendu et, si la RAM donnée au jeu est élevée, réduisez-la un peu.</string>
     <string name="bl_crash_mod_init_jarmod">Ce mod fait partie du jar principal de l\\x27instance (jar mod) ; il ne peut donc pas être désactivé ici.</string>
     <string name="bl_jarmods_header">Jar mods (dans le jar du jeu)</string>
     <string name="bl_jarmod_on">Activé</string>

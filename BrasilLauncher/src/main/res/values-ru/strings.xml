@@ -1243,6 +1243,13 @@
     <string name="bl_multimc_arquivo_invalido">Этот файл не похож на корректный экземпляр MultiMC (нет instance.cfg или версии Minecraft).</string>
     <string name="bl_multimc_ignorados">Неподдерживаемые элементы MultiMC пропущены: %1$s</string>
     <string name="bl_crash_mod_init_failed">Мод %1$s не удалось запустить (%2$s), и игра остановилась при загрузке. Вероятно, он несовместим с этой средой или с другим модом сборки.</string>
+    <string name="bl_crash_native_oom">Игре не хватило памяти устройства вне кучи Java (нативная память). Для больших сборок попробуйте УМЕНЬШИТЬ выделенную игре RAM в настройках (останется больше места для графического драйвера и модов), снизьте дальность прорисовки и закройте другие приложения.</string>
+    <string name="bl_mg_multidraw_safe">Безопасный multidraw (Adreno)</string>
+    <string name="bl_mg_multidraw_safe_desc">Не использует косвенную отрисовку MobileGlues для чанков Sodium. Включите, если игра падает с ошибкой в libGLESv2_adreno при движении. Немного снижает FPS.</string>
+    <string name="bl_crash_adreno_multidraw">Видеодрайвер Adreno упал при отрисовке мира (multidraw Sodium через косвенную отрисовку MobileGlues). Безопасный multidraw обходит этот путь.</string>
+    <string name="bl_crash_btn_multidraw_safe">Включить безопасный multidraw</string>
+    <string name="bl_crash_multidraw_safe_done">Безопасный multidraw включён. Сработает при следующем запуске.</string>
+    <string name="bl_crash_low_memory">Видеодрайвер упал, когда свободной RAM осталось всего %1$s МБ. Закройте другие приложения, уменьшите дальность прорисовки и, если игре выделено много RAM, немного уменьшите её.</string>
     <string name="bl_crash_mod_init_jarmod">Этот мод входит в основной jar экземпляра (jar-мод), поэтому отключить его здесь нельзя.</string>
     <string name="bl_jarmods_header">Jar-моды (внутри jar игры)</string>
     <string name="bl_jarmod_on">Включён</string>

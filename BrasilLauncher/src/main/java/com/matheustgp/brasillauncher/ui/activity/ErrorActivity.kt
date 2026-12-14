@@ -18,6 +18,8 @@ import com.matheustgp.brasillauncher.crash.CrashAnalysis
 import com.matheustgp.brasillauncher.crash.CrashAnalyzer
 import com.matheustgp.brasillauncher.crash.CrashFixer
 import com.matheustgp.brasillauncher.crash.CrashIssue
+import com.matheustgp.brasillauncher.crash.JvmFatalReport
+import com.matheustgp.brasillauncher.setting.AllSettings
 import com.matheustgp.brasillauncher.crash.ModDependencies
 import com.matheustgp.brasillauncher.crash.ModJarInfo
 import com.matheustgp.brasillauncher.crash.ModJarReader
@@ -109,13 +111,14 @@ class ErrorActivity : BaseActivity() {
             this.topView.setBackgroundColor(ContextCompat.getColor(context, R.color.background_menu_top))
             this.background.setBackgroundColor(ContextCompat.getColor(context, R.color.background_app))
         }
-        appendGameLog(binding.errorText.text.toString())
+        appendGameLog(binding.errorText.text.toString(), extras.getBoolean(BUNDLE_IS_SIGNAL))
     }
 
     /** Lê o final do latestlog.txt (stacktrace completo do jogo/JVM) e o mostra abaixo da mensagem de saída. */
-    private fun appendGameLog(header: String) {
+    private fun appendGameLog(header: String, isSignal: Boolean = false) {
         Thread {
             var analysis: CrashAnalysis? = null
+            var fatal = FatalHints()
             val text = runCatching {
                 val file = runCatching { PathManager.FILE_LATEST_LOG }.getOrNull()
                     ?.takeIf { it.isFile }
@@ -132,9 +135,22 @@ class ErrorActivity : BaseActivity() {
                     append(header).append("\n\n---- ").append(file.name).append(" ----\n")
                     if (lines.size > MAX_LOG_LINES) append("[...] (").append(lines.size - MAX_LOG_LINES).append(" lines omitted)\n")
                     append(tail.joinToString("\n"))
+                    // Sinal fatal: a causa está no hs_err da JVM, não no latestlog (que para no meio do jogo)
+                    if (isSignal) fatal = appendFatalReport(this)
                 }
             }.onFailure { e -> Logging.e("ErrorActivity", "reading log failed", e) }.getOrNull() ?: return@Thread
-            val fixes = analysis?.let { runCatching { buildFixes(it) }.onFailure { e -> Logging.e("ErrorActivity", "buildFixes failed", e) }.getOrNull() }.orEmpty()
+            val fixes = ArrayList<Fix>()
+            if (fatal.nativeOom) fixes += Fix(getString(R.string.bl_crash_native_oom), null) { }
+            if (fatal.adrenoMultiDraw && !AllSettings.mgMultidrawSafe.getValue()) {
+                val msg = getString(R.string.bl_crash_adreno_multidraw)
+                fixes += Fix(msg, getString(R.string.bl_crash_btn_multidraw_safe)) { row ->
+                    AllSettings.mgMultidrawSafe.put(true).save()
+                    row.message.text = getString(R.string.bl_crash_multidraw_safe_done)
+                    row.button.visibility = View.GONE
+                }
+            }
+            if (fatal.lowMemoryMb >= 0) fixes += Fix(getString(R.string.bl_crash_low_memory, fatal.lowMemoryMb.toString()), null) { }
+            fixes += analysis?.let { runCatching { buildFixes(it) }.onFailure { e -> Logging.e("ErrorActivity", "buildFixes failed", e) }.getOrNull() }.orEmpty()
             Logging.i("ErrorActivity", "crash analysis: " + analysis + ", fixes=" + fixes.size)
             runOnUiThread {
                 if (isFinishing || isDestroyed) return@runOnUiThread
@@ -144,6 +160,36 @@ class ErrorActivity : BaseActivity() {
             }
         }.start()
     }
+
+    /**
+     * Anexa a [out] o resumo do hs_err_pid*.log desta queda e o final do gc.log (heap antes do crash).
+     * Devolve o que o hs_err indica (falta de memória nativa, driver Adreno no multidraw, aparelho sem RAM livre).
+     */
+    private fun appendFatalReport(out: StringBuilder): FatalHints {
+        val since = System.currentTimeMillis() - FATAL_REPORT_WINDOW_MS
+        var hints = FatalHints()
+        runCatching {
+            val report = JvmFatalReport.latest(PathManager.DIR_FILE, since) ?: return@runCatching
+            val summary = JvmFatalReport.summary(report)
+            val nativeOom = JvmFatalReport.isNativeOutOfMemory(summary)
+            // Driver de vídeo quebrando com o aparelho quase sem RAM livre: costuma ser alocação do driver que falhou
+            val available = if (nativeOom) -1L else JvmFatalReport.memAvailableMb(report)
+            hints = FatalHints(
+                nativeOom = nativeOom,
+                adrenoMultiDraw = JvmFatalReport.isAdrenoMultiDrawCrash(summary),
+                lowMemoryMb = if (available in 0 until LOW_MEMORY_MB && JvmFatalReport.isGpuDriverCrash(summary)) available else -1L
+            )
+            out.append("\n\n---- ").append(report.name).append(" ----\n").append(summary)
+        }.onFailure { e -> Logging.e("ErrorActivity", "reading hs_err failed", e) }
+        runCatching {
+            JvmFatalReport.gcTail(File(PathManager.DIR_FILE, "gc.log"), since)?.let {
+                out.append("\n\n---- gc.log ----\n").append(it)
+            }
+        }
+        return hints
+    }
+
+    private data class FatalHints(val nativeOom: Boolean = false, val adrenoMultiDraw: Boolean = false, val lowMemoryMb: Long = -1L)
 
     /** Uma correção sugerida: o texto explicando e a ação do botão. */
     private class Fix(val message: String, val buttonText: String?, val action: (FixRow) -> Unit)
@@ -533,6 +579,10 @@ class ErrorActivity : BaseActivity() {
 
     companion object {
         private const val MAX_LOG_LINES = 2500
+        /** Só vale o hs_err/gc.log escritos há pouco (a tela abre logo depois da queda). */
+        private const val FATAL_REPORT_WINDOW_MS = 10 * 60 * 1000L
+        /** Abaixo disso de RAM livre no aparelho, um crash no driver de vídeo provavelmente veio de falta de memória. */
+        private const val LOW_MEMORY_MB = 600L
         private const val BUNDLE_IS_LAUNCHER_CRASH = "is_launcher_crash"
         private const val BUNDLE_IS_GAME_CRASH = "is_game_crash"
         private const val BUNDLE_IS_SIGNAL = "is_signal"

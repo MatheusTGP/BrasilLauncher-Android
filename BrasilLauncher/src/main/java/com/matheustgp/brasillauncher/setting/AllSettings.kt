@@ -263,6 +263,12 @@ class AllSettings {
         val mgComputeShader = BooleanSettingUnit("mgComputeShader", false)
         @JvmStatic
         val mgDsa = BooleanSettingUnit("mgDsa", false)
+        /**
+         * Multidraw sem o caminho "indirect" do MobileGlues: o driver Adreno caiu (SIGSEGV em libGLESv2_adreno) dentro
+         * do glMultiDrawElementsBaseVertex do Sodium convertido em desenho indireto. Desligado por padrão (custa um pouco de FPS).
+         */
+        @JvmStatic
+        val mgMultidrawSafe = BooleanSettingUnit("mgMultidrawSafe", false)
         /** Roda o MobileGlues por trás do SimpleFPEWrapper em todas as versões (ligado por padrão; chave nova para valer também para quem tinha a opção antiga desligada) */
         @JvmStatic
         val mgSfpew = BooleanSettingUnit("mgSfpewAll", true)

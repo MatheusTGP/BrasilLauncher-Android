@@ -358,6 +358,7 @@ object SettingsCatalog {
         SettingItem.Switch(AppStrings.get(R.string.bl_extensao_timer_query), AppStrings.get(R.string.bl_necessaria_para_alguns_mods_de_analise), AllSettings.mgTimerQuery),
         SettingItem.Switch(AppStrings.get(R.string.bl_extensao_compute_shader), AppStrings.get(R.string.bl_necessaria_para_alguns_mods), AllSettings.mgComputeShader),
         SettingItem.Switch(AppStrings.get(R.string.bl_extensao_direct_state_access), AppStrings.get(R.string.bl_expoe_a_extensao_gl_ext_direct), AllSettings.mgDsa),
+        SettingItem.Switch(AppStrings.get(R.string.bl_mg_multidraw_safe), AppStrings.get(R.string.bl_mg_multidraw_safe_desc), AllSettings.mgMultidrawSafe),
         SettingItem.Switch(
             "SimpleFPEWrapper",
             AppStrings.get(R.string.bl_mg_sfpew_desc),
