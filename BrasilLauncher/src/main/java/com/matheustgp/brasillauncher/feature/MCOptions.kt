@@ -49,6 +49,8 @@ object MCOptions {
                 } catch (e: Exception) {
                     Logging.e("MCOptions", "Failed to copy the default options.txt file.", e)
                 }
+            } else {
+                migrateHeavyDefaults(context, this)
             }
         }
 
@@ -76,6 +78,32 @@ object MCOptions {
             file.writeText(lines.joinToString("\n", postfix = "\n"))
             Logging.i("MCOptions", "Low-end device: light default options applied")
         }.onFailure { Logging.w("MCOptions", "Could not apply light default options", it) }
+    }
+
+    /**
+     * Instâncias criadas pela 1.0.1 num celular fraco ficaram com o padrão pesado (4 chunks + gráficos detalhados) e
+     * o [applyLightDefaults] só vale para instância nova: quem atualizou continuava com 5-20 FPS (issue #41). Uma vez
+     * por instância, se o options.txt ainda tem exatamente a "assinatura" do padrão da 1.0.1 (4 chunks e gráficos
+     * detalhados), troca pelos valores leves. Quem mudou qualquer um dos dois não é mexido; um arquivo marcador evita
+     * repetir, mesmo que o usuário volte depois para 4 chunks de propósito.
+     */
+    private fun migrateHeavyDefaults(context: Context, file: File) {
+        val marker = File(file.parentFile, ".bl_opcoes_leves_verificadas")
+        if (marker.exists()) return
+        runCatching {
+            if (isLowEndDevice(context)) {
+                val values = file.readLines().mapNotNull { line ->
+                    line.indexOf(':').takeIf { it > 0 }?.let { line.substring(0, it) to line.substring(it + 1).trim() }
+                }.toMap()
+                // MC 1.16+ grava graphicsMode (1 = detalhado); os antigos só fancyGraphics
+                val fancy = values["graphicsMode"]?.let { it == "1" } ?: (values["fancyGraphics"] == "true")
+                if (values["renderDistance"] == "4" && fancy) {
+                    applyLightDefaults(file)
+                    Logging.i("MCOptions", "Low-end device: heavy 1.0.1 defaults replaced in ${file.parent}")
+                }
+            }
+            marker.createNewFile()
+        }.onFailure { Logging.w("MCOptions", "Could not check the 1.0.1 default options", it) }
     }
 
     /**
