@@ -109,7 +109,12 @@ object AccountsManager {
                     // A conta salva não existe mais e a lista ainda não foi lida (ela só era lida na tela Contas): lê agora,
                     // senão a tela inicial e o "Jogar" diziam "Nenhuma conta" com contas salvas
                     if (accounts.isEmpty()) reloadInternal()
-                    accounts.firstOrNull()?.also { currentAccount = it }
+                    // Só grava (e avisa) se for outra conta. Antes isto gravava e postava AccountUpdateEvent sempre: se a primeira
+                    // conta da lista não abria pelo próprio uuid (o accounts.json do Minecraft Rust/Horizon na mesma pasta),
+                    // a Home relia a conta no evento, caía aqui de novo e entrava em laço até travar ou fechar o launcher.
+                    accounts.firstOrNull()?.also {
+                        if (it.uniqueUUID != AllSettings.currentAccount.getValue()) currentAccount = it
+                    }
                 }
         }
         set(value) {
@@ -131,11 +136,15 @@ object AccountsManager {
         accounts.clear()
         File(PathManager.DIR_ACCOUNT_NEW).takeIf { it.exists() && it.isDirectory }
             ?.listFiles()
-            // ".<uuid>.tmp" é a gravação em andamento de MinecraftAccount.save(): não é uma conta
-            ?.filter { !it.name.startsWith(".") }
+            ?.filter(::isLauncherAccountFile)
             ?.forEach { file ->
                 try {
-                    MinecraftAccount.parseFromJson(Tools.read(file))?.let {
+                    val text = Tools.read(file)
+                    if (!looksLikeLauncherAccount(text)) {
+                        Logging.w("AccountsManager", "Skipping non-account file: ${file.name}")
+                        return@forEach
+                    }
+                    MinecraftAccount.parseFromJson(text)?.let {
                         if (!accounts.contains(it)) accounts.add(it)
                     }
                 } catch (e: IOException) {
@@ -147,6 +156,22 @@ object AccountsManager {
         accountsSignature = signature
         Logging.i("AccountsManager", "Reloaded ${accounts.size} accounts")
     }
+
+    /**
+     * A pasta de contas (`<filesDir>/accounts`) é a mesma que o Minecraft Rust (Starling/Horizon, RustEngine) usa para as contas
+     * dele: `accounts.json`, `accounts.json.part` e um `<uuid>.sealed` por login. Esses arquivos não são contas do launcher.
+     * O `accounts.json` era lido como uma conta "Steve" sem tipo e com uuid novo a cada leitura, que nunca abria pelo uuid.
+     * As contas do launcher são gravadas com o nome igual ao uuid, sem extensão; ".<uuid>.tmp" é a gravação em andamento.
+     */
+    private fun isLauncherAccountFile(file: File): Boolean {
+        val name = file.name
+        return file.isFile && !name.startsWith(".") && !name.endsWith(".json") && !name.endsWith(".part") && !name.endsWith(".sealed")
+    }
+
+    /** Conta do launcher sempre tem "username"; o JSON de contas de outro programa (ex.: `{"accounts":[...]}`) não. */
+    private fun looksLikeLauncherAccount(text: String): Boolean = runCatching {
+        com.google.gson.JsonParser.parseString(text).asJsonObject.has("username")
+    }.getOrDefault(false)
 
     private fun handlePresentedException(activity: Context, exception: PresentedException) {
         exception.cause?.let {
