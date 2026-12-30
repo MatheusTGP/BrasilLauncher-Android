@@ -16,10 +16,6 @@ on:
       - "docs/**"
       - ".github/ISSUE_TEMPLATE/**"
 
-concurrency:
-  group: debug-${{ github.ref }}
-  cancel-in-progress: true
-
 jobs:
   debug:
     runs-on: ubuntu-24.04
