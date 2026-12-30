@@ -350,6 +350,10 @@ public class MultiRTUtils {
         TarArchiveInputStream tarIn = new TarArchiveInputStream(
                 new XZCompressorInputStream(tarFileInputStream)
         );
+        // Nomes do tar não são confiáveis (Java importado pelo usuário): a pasta de cada entrada, já resolvendo atalhos,
+        // tem que ficar dentro de dest, e o alvo de um atalho também. Assim "../" e atalhos criados por entradas
+        // anteriores não escrevem fora da pasta do Java (como no ZalithLauncher2, eee8f44cd).
+        final File destCanonical = dest.getCanonicalFile();
         TarArchiveEntry tarEntry = tarIn.getNextTarEntry();
         // tarIn is a TarArchiveInputStream
         while (tarEntry != null) {
@@ -357,9 +361,25 @@ public class MultiRTUtils {
             final String tarEntryName = tarEntry.getName();
             ProgressLayout.setProgress(ProgressLayout.UNPACK_RUNTIME, 100, R.string.generic_unpacking, tarEntryName);
 
-            File destPath = new File(dest, tarEntry.getName());
+            File rawPath = new File(dest, tarEntryName).getAbsoluteFile();
+            File parent = rawPath.getParentFile();
+            File parentCanonical = parent != null ? parent.getCanonicalFile() : null;
+            if (parentCanonical == null || !isInside(destCanonical, parentCanonical)) {
+                Logging.w("MultiRT", "Skipped tar entry outside destination: " + tarEntryName);
+                tarEntry = tarIn.getNextTarEntry();
+                continue;
+            }
+            File destPath = new File(parentCanonical, rawPath.getName());
             net.kdt.pojavlaunch.utils.FileUtils.ensureParentDirectory(destPath);
             if (tarEntry.isSymbolicLink()) {
+                File linkFile = new File(tarEntry.getLinkName());
+                File linkTarget = linkFile.isAbsolute() ? linkFile.getCanonicalFile()
+                        : new File(parentCanonical, tarEntry.getLinkName()).getCanonicalFile();
+                if (!isInside(destCanonical, linkTarget)) {
+                    Logging.w("MultiRT", "Skipped symbolic link outside destination: " + tarEntryName + " -> " + tarEntry.getLinkName());
+                    tarEntry = tarIn.getNextTarEntry();
+                    continue;
+                }
                 try {
                     // android.system.Os
                     // Libcore one support all Android versions
@@ -383,5 +403,12 @@ public class MultiRTUtils {
             tarEntry = tarIn.getNextTarEntry();
         }
         tarIn.close();
+    }
+
+    /** {@code file} é a própria pasta {@code root} ou está dentro dela (caminhos já canônicos). */
+    private static boolean isInside(File root, File file) {
+        String rootPath = root.getPath();
+        String path = file.getPath();
+        return path.equals(rootPath) || path.startsWith(rootPath + File.separator);
     }
 }
