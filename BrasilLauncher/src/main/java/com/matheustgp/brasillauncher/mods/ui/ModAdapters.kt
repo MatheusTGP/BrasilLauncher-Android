@@ -98,6 +98,8 @@ class ModFileAdapter(
     private val files: List<ModFile>,
     /** Versão do Minecraft filtrada: aparece primeiro na linha de cada arquivo (ex.: "1.12.2 (+75)"). */
     private val highlightVersion: String? = null,
+    /** Toque no botão de novidades da versão. */
+    private val onChangelog: (ModFile) -> Unit,
     private val onSelect: (ModFile) -> Unit
 ) : RecyclerView.Adapter<ModFileAdapter.ViewHolder>() {
     override fun getItemCount() = files.size
@@ -131,6 +133,7 @@ class ModFileAdapter(
                 formatSize(file.size)
             ).filter { it.isNotBlank() }
             binding.fileInfo.text = parts.joinToString(" · ")
+            binding.fileChangelog.setOnClickListener { onChangelog(file) }
             binding.root.setOnClickListener { onSelect(file) }
         }
     }

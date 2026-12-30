@@ -493,6 +493,7 @@
     <string name="bl_dl_cannot_save">could not save %1$s</string>
     <string name="bl_dl_connect_failed">Could not connect to %1$s. Check your internet.</string>
     <string name="bl_dl_corrupted">The file %1$s arrived corrupted (different SHA1) after %2$s attempts. Try again with a better connection.</string>
+    <string name="bl_dl_dropped">The connection to %1$s dropped several times. Try again: the download continues from where it stopped.</string>
     <string name="bl_dl_http_error">The server %1$s responded with HTTP error %2$s.</string>
     <string name="bl_dl_incomplete">Incomplete download (%1$s of %2$s bytes)</string>
     <string name="bl_dl_local_file_error">Could not write the file on the device (lack of space or permission?): %1$s</string>
@@ -1678,6 +1679,10 @@
     <string name="bl_mod_versoes_suportadas">Minecraft: %1$s</string>
     <string name="bl_mod_versoes_intervalo">%1$s … %2$s (%3$d versions)</string>
     <string name="bl_mod_sem_descricao">No description.</string>
+    <string name="bl_mod_novidades">What\'s new in this version</string>
+    <string name="bl_mod_novidades_titulo">What\'s new: %1$s</string>
+    <string name="bl_mod_novidades_carregando">Loading what\'s new…</string>
+    <string name="bl_mod_novidades_vazio">The author did not write what changed in this version.</string>
     <string name="bl_mod_filtro_minecraft">Minecraft: %1$s</string>
     <string name="bl_mod_so_estaveis">Stable only</string>
     <string name="bl_mod_todos_canais">Stable and test builds</string>

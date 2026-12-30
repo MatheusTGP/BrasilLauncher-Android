@@ -53,7 +53,7 @@ public class DownloadUtils {
     /** Espera antes da 2ª, 3ª, 4ª... tentativa (a última se repete). */
     private static final long[] BACKOFF_MS = {1_000, 3_000, 6_000, 10_000};
     /**
-     * Quando a rede está fora (sem DNS, sem rota, timeout), as tentativas não se esgotam logo: o download espera
+     * Quando a conexão falha (sem DNS, sem rota, timeout, conexão cortada), as tentativas não se esgotam logo: o download espera
      * até este tempo pela volta da conexão (troca de Wi-Fi, túnel, sinal fraco) antes de desistir.
      */
     private static final long NETWORK_GRACE_MS = 120_000;
@@ -104,10 +104,30 @@ public class DownloadUtils {
         return true;
     }
 
-    /** A falha indica que a rede em si está fora (e não que o servidor recusou o pedido). */
-    private static boolean isNetworkDown(IOException e) {
-        return e instanceof UnknownHostException || e instanceof ConnectException || e instanceof SocketTimeoutException
-                || e instanceof java.net.NoRouteToHostException || e instanceof java.net.SocketException;
+    /**
+     * A falha é da conexão (e não uma resposta do servidor): sem rede, tempo esgotado ou conexão cortada no meio.
+     * O corte ("unexpected end of stream", "Connection reset", queda durante o SSL, arquivo pela metade) é comum em rede
+     * móvel com vários downloads juntos; ele parava a instalação inteira depois de 4 tentativas (uns 10 segundos).
+     */
+    private static boolean isConnectionTrouble(IOException e) {
+        if (e instanceof HttpStatusException) return false;
+        for (Throwable t = e; t != null; t = t.getCause()) {
+            // Certificado recusado (data errada, rede com login) não se resolve esperando
+            if (t instanceof java.security.cert.CertificateException
+                    || t instanceof javax.net.ssl.SSLPeerUnverifiedException) return false;
+        }
+        return true;
+    }
+
+    /** O servidor ou a rede fechou a conexão no meio da resposta. */
+    private static boolean isConnectionDropped(IOException e) {
+        if (e instanceof java.net.SocketException) return true;
+        for (Throwable t = e; t != null; t = t.getCause()) {
+            if (t instanceof java.io.EOFException) return true;
+            String message = t.getMessage();
+            if (message != null && message.contains("unexpected end of stream")) return true;
+        }
+        return false;
     }
 
     /**
@@ -118,7 +138,7 @@ public class DownloadUtils {
      */
     private static boolean shouldRetry(IOException e, int attempt, int maxAttempts, long[] graceDeadline) {
         if (attempt + 1 < maxAttempts) return true;
-        if (maxAttempts <= 2 || !isNetworkDown(e)) return false;
+        if (maxAttempts <= 2 || !isConnectionTrouble(e)) return false;
         long now = System.currentTimeMillis();
         if (graceDeadline[0] == 0) graceDeadline[0] = now + NETWORK_GRACE_MS;
         return now < graceDeadline[0];
@@ -160,6 +180,8 @@ public class DownloadUtils {
                 message = AppStrings.get(R.string.bl_dl_cancelled);
             } else if (e instanceof FileNotFoundException) {
                 message = AppStrings.get(R.string.bl_dl_not_found_host, host);
+            } else if (isConnectionDropped(e)) {
+                message = AppStrings.get(R.string.bl_dl_dropped, host);
             } else {
                 message = AppStrings.get(R.string.bl_dl_network_fail, host, e.getMessage());
             }

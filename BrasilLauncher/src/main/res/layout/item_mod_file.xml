@@ -40,6 +40,18 @@
     </LinearLayout>
 
     <ImageView
+        android:id="@+id/file_changelog"
+        android:layout_width="@dimen/_28sdp"
+        android:layout_height="@dimen/_28sdp"
+        android:layout_marginStart="@dimen/_8sdp"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="@string/bl_mod_novidades"
+        android:padding="@dimen/_4sdp"
+        android:src="@drawable/ic_info_small"
+        app:tint="@color/accent_primary"
+        xmlns:app="http://schemas.android.com/apk/res-auto" />
+
+    <ImageView
         android:id="@+id/file_download"
         android:layout_width="@dimen/_22sdp"
         android:layout_height="@dimen/_22sdp"

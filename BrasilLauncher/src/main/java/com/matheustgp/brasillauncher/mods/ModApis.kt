@@ -53,6 +53,10 @@ interface ModApi {
     @Throws(ModApiException::class)
     fun details(project: ModProject): ModDetails
 
+    /** Novidades de [file] escritas pelo autor, em HTML (vazio se ele não escreveu nada). */
+    @Throws(ModApiException::class)
+    fun changelog(project: ModProject, file: ModFile): String
+
     /**
      * Dependências obrigatórias de [file], cada uma já com o arquivo compatível com [mcVersion] e [loader].
      * Dependências que não têm arquivo compatível ficam de fora (a lista é só do que dá para baixar).
@@ -249,6 +253,9 @@ object ModrinthApi : ModApi {
         return versions.map { it.asJsonObject }.mapNotNull { toModFile(it) }
     }
 
+    override fun changelog(project: ModProject, file: ModFile): String =
+        markdownToHtml(httpGetJson("$BASE/version/${file.id}".toHttpUrl(), headers).asJsonObject.str("changelog"))
+
     /** Converte uma "version" do Modrinth no arquivo principal dela, com as dependências obrigatórias. */
     private fun toModFile(version: JsonObject): ModFile? {
         val files = version.getAsJsonArray("files") ?: return null
@@ -434,6 +441,9 @@ object CurseForgeApi : ModApi {
             )
         }
     }
+
+    override fun changelog(project: ModProject, file: ModFile): String =
+        httpGetJson("$BASE/mods/${project.id}/files/${file.id}/changelog".toHttpUrl(), headers).asJsonObject.str("data")
 
     override fun dependencies(file: ModFile, mcVersion: String?, loader: ModLoaderFilter): List<ResolvedDependency> =
         file.dependencies.mapNotNull { dep ->

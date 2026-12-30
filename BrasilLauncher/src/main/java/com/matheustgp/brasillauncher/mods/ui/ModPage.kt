@@ -25,6 +25,8 @@ import android.view.ViewGroup
 import android.widget.FrameLayout
 import android.widget.ImageView
 import android.widget.PopupMenu
+import android.widget.TextView
+import androidx.appcompat.app.AlertDialog
 import androidx.core.text.HtmlCompat
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -311,7 +313,7 @@ class ModPage(
                 files.filesStatus.visibility = View.GONE
                 files.filesList.visibility = View.VISIBLE
                 files.filesList.alpha = 1f
-                files.filesList.adapter = ModFileAdapter(list, version) { file ->
+                files.filesList.adapter = ModFileAdapter(list, version, ::showChangelog) { file ->
                     if (installing) return@ModFileAdapter
                     installing = true
                     callbacks.install(files, file, version ?: instanceMc, fileLoader) { installing = false }
@@ -319,6 +321,26 @@ class ModPage(
             }.onFailure { e ->
                 files.filesStatus.text = e.message ?: AppStrings.get(R.string.bl_erro_ao_buscar_arquivos)
             }
+        }
+    }
+
+    /** O que mudou em [file], nas palavras do autor. Abre na hora e o texto entra quando a plataforma responder. */
+    private fun showChangelog(file: ModFile) {
+        val dialog = AlertDialog.Builder(context, R.style.CustomAlertDialogTheme)
+            .setTitle(AppStrings.get(R.string.bl_mod_novidades_titulo, file.name))
+            .setMessage(AppStrings.get(R.string.bl_mod_novidades_carregando))
+            .setPositiveButton(AppStrings.get(R.string.bl_fechar), null)
+            .show()
+        val message = dialog.findViewById<TextView>(android.R.id.message)
+        message?.movementMethod = LinkMovementMethod.getInstance()
+        scope.launch {
+            // A conversão do HTML fica fora da tela: há novidades com o histórico inteiro do mod
+            val result = withContext(Dispatchers.IO) { runCatching { renderHtml(api.changelog(project, file)) } }
+            if (!isOpen || !dialog.isShowing) return@launch
+            message?.text = result.fold(
+                onSuccess = { it.ifBlank { AppStrings.get(R.string.bl_mod_novidades_vazio) } },
+                onFailure = { it.message ?: AppStrings.get(R.string.bl_erro_ao_buscar) }
+            )
         }
     }
 
