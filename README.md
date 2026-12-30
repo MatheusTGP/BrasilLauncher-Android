@@ -12,7 +12,7 @@
 ![Idiomas](https://img.shields.io/badge/idiomas-9-orange)
 ![Minecraft](https://img.shields.io/badge/Minecraft-Alpha%20%E2%86%92%2026.4-62B47A)
 
-**[Baixar](../../releases)** · **[Recursos](#-recursos)** · **[Capturas](#-capturas-de-tela)** · **[Checklist](#-checklist)** · **[Renderizadores](#-renderizadores)** · **[Compilar](#-compilar)** · **[Perguntas frequentes](#-perguntas-frequentes)** · **[English](README.en.md)**
+**[Baixar](../../releases)** · **[Recursos](#-recursos)** · **[Capturas](#-capturas-de-tela)** · **[Checklist](#-checklist)** · **[Renderizadores](#-renderizadores)** · **[Compilar](#-compilar)** · **[Histórico](CHANGELOG.md)** · **[Documentação](documentation/PROJECT_STATUS.md)** · **[Perguntas frequentes](#-perguntas-frequentes)** · **[English](README.en.md)**
 
 <br>
 
@@ -142,11 +142,19 @@ linguagem simples e mostra para quais versões ele serve. Na dúvida, deixe em *
 - [x] Jogar com amigos (LAN) e 9 idiomas
 
 **Em andamento / a fazer**
-- [ ] Releases publicadas no GitHub (APKs por arquitetura + `SHA256SUMS.txt`)
+- [x] Workflows de build e publicação: APKs de debug para todas as arquiteturas; Releases de versão por tag `v*`
+- [ ] Validar em dispositivos reais as arquiteturas e combinações de instaladores que ainda não têm registro reproduzível
 - [ ] Mostrar o nome ao lado dos ícones dos loaders na instalação de mods
 - [ ] Traduzir as telas novas para todos os idiomas (hoje só português e inglês)
 - [ ] LabyMod (experimental) estável em versões antigas
 - [ ] Motor "Minecraft em Rust" (experimental)
+
+O workflow **Debug APK** também publica o APK ARM64 numa Release de teste. A compilação e a publicação não significam que todas
+as arquiteturas foram instaladas ou testadas em dispositivos. Consulte o [histórico](CHANGELOG.md), a
+[arquitetura](documentation/ARCHITECTURE.md) e o [status e limitações](documentation/PROJECT_STATUS.md).
+
+O usuário também relatou testes manuais bem-sucedidos no Motorola moto g34 5G com Forge `1.12.2-14.23.5.2864` sozinho e
+com Forge + OptiFine. Esses resultados não são testes automatizados e não validam outras arquiteturas.
 
 ## 🧩 Compilar
 
