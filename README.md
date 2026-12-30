@@ -4,6 +4,11 @@
 
 # BrasilLauncher
 
+> [!WARNING]
+> **⚠️ AVISO SOBRE ESTE FORK**
+>
+> Este repositório é um fork temporário do [BrasilLauncher original](https://github.com/MatheusTGP/BrasilLauncher-Android), projeto desenvolvido por Matheus. As modificações aqui são destinadas a corrigir problemas e implementar melhorias que ainda não estão disponíveis no projeto original. Quando essas correções e melhorias forem incorporadas ao repositório original, este fork poderá se tornar obsoleto e deixar de receber atualizações. Para obter a versão oficial e atualizada, acompanhe o [repositório original](https://github.com/MatheusTGP/BrasilLauncher-Android). O objetivo deste fork não é substituir permanentemente o projeto original.
+
 ### Minecraft: Java Edition no seu celular Android — simples, rápido e em português.
 
 [![Licença: GPL v3](https://img.shields.io/badge/licen%C3%A7a-GPL%20v3-blue.svg)](LICENSE)

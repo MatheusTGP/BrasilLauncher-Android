@@ -4,6 +4,11 @@
 
 # BrasilLauncher
 
+> [!WARNING]
+> **⚠️ NOTICE ABOUT THIS FORK**
+>
+> This repository is a temporary fork of the [original BrasilLauncher](https://github.com/MatheusTGP/BrasilLauncher-Android), a project developed by Matheus. The changes here are intended to fix issues and add improvements that are not yet available in the original project. Once those fixes and improvements are incorporated upstream, this fork may become obsolete and stop receiving updates. Please follow the [original repository](https://github.com/MatheusTGP/BrasilLauncher-Android) for the official, up-to-date version. This fork is not intended to permanently replace the original project.
+
 ### Minecraft: Java Edition on your Android phone — simple, fast and fully translated.
 
 [![License: GPL v3](https://img.shields.io/badge/license-GPL%20v3-blue.svg)](LICENSE)
