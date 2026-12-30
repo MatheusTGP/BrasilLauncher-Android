@@ -23,6 +23,8 @@ concurrency:
 jobs:
   debug:
     runs-on: ubuntu-24.04
+    permissions:
+      contents: read
     strategy:
       fail-fast: false
       matrix:
@@ -64,3 +66,31 @@ jobs:
           path: BrasilLauncher/build/outputs/apk/debug/*.apk
           retention-days: 14
           if-no-files-found: error
+
+  release-arm64:
+    needs: debug
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - name: Baixar artefato ARM64
+        uses: actions/download-artifact@v4
+        with:
+          name: BrasilLauncher-debug-arm64
+          path: release-artifact
+
+      - name: Preparar APK ARM64 para a Release
+        run: |
+          apk="$(find release-artifact -maxdepth 1 -type f -name '*-arm64-v8a.apk' -print -quit)"
+          test -n "$apk"
+          cp "$apk" BrasilLauncher-debug-arm64.apk
+
+      - name: Publicar GitHub Release de teste
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "debug-${GITHUB_RUN_NUMBER}-${GITHUB_RUN_ATTEMPT}" \
+            BrasilLauncher-debug-arm64.apk \
+            --prerelease \
+            --title "BrasilLauncher Debug ARM64 - Run ${GITHUB_RUN_NUMBER} (attempt ${GITHUB_RUN_ATTEMPT})" \
+            --notes "APK ARM64 de teste gerado pelo workflow Debug APK. Run ${GITHUB_RUN_NUMBER}, attempt ${GITHUB_RUN_ATTEMPT}, ref ${GITHUB_REF_NAME}."
