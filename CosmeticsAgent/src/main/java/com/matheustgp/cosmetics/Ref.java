@@ -78,6 +78,50 @@ final class Ref {
         return k;
     }
 
+    /** Igual a {@link #method}, mas devolve null quando o método não existe nesta versão. */
+    Method methodOpt(String owner, String name, String desc) {
+        try {
+            return method(owner, name, desc);
+        } catch (Exception | LinkageError e) {
+            return null;
+        }
+    }
+
+    Field fieldOpt(String owner, String name) {
+        try {
+            return field(owner, name);
+        } catch (Exception | LinkageError e) {
+            return null;
+        }
+    }
+
+    Constructor<?> ctorOpt(String owner, String desc) {
+        try {
+            return ctor(owner, desc);
+        } catch (Exception | LinkageError e) {
+            return null;
+        }
+    }
+
+    Class<?> clsOpt(String named) {
+        try {
+            return cls(named);
+        } catch (Exception | LinkageError e) {
+            return null;
+        }
+    }
+
+    /** Primeiro não nulo; erro com a descrição se nenhum existir. */
+    @SafeVarargs
+    static <T> T first(String what, T... options) throws NoSuchMethodException {
+        for (T o : options) if (o != null) return o;
+        throw new NoSuchMethodException(what);
+    }
+
+    Names names() {
+        return names;
+    }
+
     private Class<?>[] params(String desc) throws ClassNotFoundException {
         List<Class<?>> out = new ArrayList<>();
         int i = 1;

@@ -57,9 +57,15 @@ public final class Agent {
             return;
         }
         File dir = cfg.getProperty("pasta") != null ? new File(cfg.getProperty("pasta")) : null;
-        Cosmetics cosmetics = new Cosmetics(
-                Models.load(cfg.getProperty("chapeu"), dir),
-                Models.load(cfg.getProperty("pet"), dir));
+        java.util.List<Cosmetics.Worn> worn = new java.util.ArrayList<>();
+        BBModel pet = null;
+        for (Cosmetics.Slot slot : Cosmetics.Slot.values()) {
+            BBModel m = Models.load(cfg.getProperty(slot.key), dir);
+            if (m == null) continue;
+            if (slot == Cosmetics.Slot.PET) pet = m;
+            else worn.add(new Cosmetics.Worn(slot, m));
+        }
+        Cosmetics cosmetics = new Cosmetics(worn, pet);
         if (cosmetics.isEmpty()) {
             Log.info("nenhum cosmético escolhido");
             return;

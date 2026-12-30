@@ -1,0 +1,79 @@
+NS obf intermediary srg
+C com/mojang/blaze3d/platform/NativeImage dsn net/minecraft/class_1011 com/mojang/blaze3d/platform/NativeImage
+C com/mojang/blaze3d/vertex/PoseStack dtm net/minecraft/class_4587 com/mojang/blaze3d/vertex/PoseStack
+C com/mojang/blaze3d/vertex/PoseStack$Pose dtm$a net/minecraft/class_4587$class_4665 com/mojang/blaze3d/vertex/PoseStack$Pose
+C com/mojang/blaze3d/vertex/VertexConsumer dtq net/minecraft/class_4588 com/mojang/blaze3d/vertex/VertexConsumer
+C com/mojang/math/Matrix3f c net/minecraft/class_4581 com/mojang/math/Matrix3f
+C com/mojang/math/Matrix4f d net/minecraft/class_1159 com/mojang/math/Matrix4f
+C net/minecraft/client/Minecraft dyr net/minecraft/class_310 net/minecraft/client/Minecraft
+C net/minecraft/client/model/EntityModel ejk net/minecraft/class_583 net/minecraft/client/model/EntityModel
+C net/minecraft/client/model/HumanoidModel ejv net/minecraft/class_572 net/minecraft/client/model/HumanoidModel
+C net/minecraft/client/model/Model eke net/minecraft/class_3879 net/minecraft/client/model/Model
+C net/minecraft/client/model/geom/ModelPart emb net/minecraft/class_630 net/minecraft/client/model/geom/ModelPart
+C net/minecraft/client/renderer/MultiBufferSource eqs net/minecraft/class_4597 net/minecraft/client/renderer/MultiBufferSource
+C net/minecraft/client/renderer/RenderType era net/minecraft/class_1921 net/minecraft/client/renderer/RenderType
+C net/minecraft/client/renderer/entity/LivingEntityRenderer ewk net/minecraft/class_922 net/minecraft/client/renderer/entity/LivingEntityRenderer
+C net/minecraft/client/renderer/entity/RenderLayerParent exe net/minecraft/class_3883 net/minecraft/client/renderer/entity/RenderLayerParent
+C net/minecraft/client/renderer/texture/AbstractTexture fam net/minecraft/class_1044 net/minecraft/client/renderer/texture/AbstractTexture
+C net/minecraft/client/renderer/texture/DynamicTexture fao net/minecraft/class_1043 net/minecraft/client/renderer/texture/DynamicTexture
+C net/minecraft/client/renderer/texture/OverlayTexture fas net/minecraft/class_4608 net/minecraft/client/renderer/texture/OverlayTexture
+C net/minecraft/client/renderer/texture/TextureManager faz net/minecraft/class_1060 net/minecraft/client/renderer/texture/TextureManager
+C net/minecraft/resources/ResourceLocation yt net/minecraft/class_2960 net/minecraft/resources/ResourceLocation
+C net/minecraft/world/entity/Entity axk net/minecraft/class_1297 net/minecraft/world/entity/Entity
+C net/minecraft/world/entity/EquipmentSlot axp net/minecraft/class_1304 net/minecraft/world/entity/EquipmentSlot
+C net/minecraft/world/entity/LivingEntity axy net/minecraft/class_1309 net/minecraft/world/entity/LivingEntity
+C net/minecraft/world/item/ItemStack buw net/minecraft/class_1799 net/minecraft/world/item/ItemStack
+M com/mojang/blaze3d/platform/NativeImage read (Ljava/io/InputStream;)Lcom/mojang/blaze3d/platform/NativeImage; a method_4309 m_85058_
+M com/mojang/blaze3d/vertex/PoseStack pushPose ()V a method_22903 m_85836_
+M com/mojang/blaze3d/vertex/PoseStack popPose ()V b method_22909 m_85849_
+M com/mojang/blaze3d/vertex/PoseStack last ()Lcom/mojang/blaze3d/vertex/PoseStack$Pose; c method_23760 m_85850_
+M com/mojang/blaze3d/vertex/PoseStack$Pose pose ()Lcom/mojang/math/Matrix4f; a method_23761 m_85861_
+M com/mojang/blaze3d/vertex/PoseStack$Pose normal ()Lcom/mojang/math/Matrix3f; b method_23762 m_85864_
+M com/mojang/blaze3d/vertex/VertexConsumer vertex (FFFFFFFFFIIFFF)V a method_23919 m_5954_
+M net/minecraft/client/Minecraft getInstance ()Lnet/minecraft/client/Minecraft; D method_1551 m_91087_
+M net/minecraft/client/Minecraft getTextureManager ()Lnet/minecraft/client/renderer/texture/TextureManager; M method_1531 m_91097_
+M net/minecraft/client/model/geom/ModelPart translateAndRotate (Lcom/mojang/blaze3d/vertex/PoseStack;)V a method_22703 m_104299_
+M net/minecraft/client/renderer/MultiBufferSource getBuffer (Lnet/minecraft/client/renderer/RenderType;)Lcom/mojang/blaze3d/vertex/VertexConsumer; getBuffer getBuffer m_6299_
+M net/minecraft/client/renderer/RenderType entityCutoutNoCull (Lnet/minecraft/resources/ResourceLocation;)Lnet/minecraft/client/renderer/RenderType; d method_23578 m_110458_
+M net/minecraft/client/renderer/entity/LivingEntityRenderer getModel ()Lnet/minecraft/client/model/EntityModel; a method_4038 m_7200_
+M net/minecraft/client/renderer/entity/RenderLayerParent getModel ()Lnet/minecraft/client/model/EntityModel; a method_4038 m_7200_
+M net/minecraft/client/renderer/entity/LivingEntityRenderer render (Lnet/minecraft/world/entity/LivingEntity;FFLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;I)V a method_4054 m_7392_
+M net/minecraft/client/renderer/texture/DynamicTexture <init> (Lcom/mojang/blaze3d/platform/NativeImage;)V <init> <init> <init>
+M net/minecraft/client/renderer/texture/TextureManager register (Lnet/minecraft/resources/ResourceLocation;Lnet/minecraft/client/renderer/texture/AbstractTexture;)V a method_4616 m_118495_
+M net/minecraft/resources/ResourceLocation <init> (Ljava/lang/String;Ljava/lang/String;)V <init> <init> <init>
+M net/minecraft/world/entity/Entity getId ()I ae method_5628 m_142049_
+M net/minecraft/world/entity/Entity isInvisible ()Z bU method_5767 m_20145_
+M net/minecraft/world/entity/LivingEntity getItemBySlot (Lnet/minecraft/world/entity/EquipmentSlot;)Lnet/minecraft/world/item/ItemStack; b method_6118 m_6844_
+M net/minecraft/world/item/ItemStack isEmpty ()Z b method_7960 m_41619_
+F com/mojang/math/Matrix3f m00 a field_21633 f_8134_
+F com/mojang/math/Matrix3f m01 b field_21634 f_8135_
+F com/mojang/math/Matrix3f m02 c field_21635 f_8136_
+F com/mojang/math/Matrix3f m10 d field_21636 f_8137_
+F com/mojang/math/Matrix3f m11 e field_21637 f_8138_
+F com/mojang/math/Matrix3f m12 f field_21638 f_8139_
+F com/mojang/math/Matrix3f m20 g field_21639 f_8140_
+F com/mojang/math/Matrix3f m21 h field_21640 f_8141_
+F com/mojang/math/Matrix3f m22 i field_21641 f_8142_
+F com/mojang/math/Matrix4f m00 a field_21652 f_27603_
+F com/mojang/math/Matrix4f m01 b field_21653 f_27604_
+F com/mojang/math/Matrix4f m02 c field_21654 f_27605_
+F com/mojang/math/Matrix4f m03 d field_21655 f_27606_
+F com/mojang/math/Matrix4f m10 e field_21656 f_27607_
+F com/mojang/math/Matrix4f m11 f field_21657 f_27608_
+F com/mojang/math/Matrix4f m12 g field_21658 f_27609_
+F com/mojang/math/Matrix4f m13 h field_21659 f_27610_
+F com/mojang/math/Matrix4f m20 i field_21660 f_27611_
+F com/mojang/math/Matrix4f m21 j field_21661 f_27612_
+F com/mojang/math/Matrix4f m22 k field_21662 f_27613_
+F com/mojang/math/Matrix4f m23 l field_21663 f_27614_
+F com/mojang/math/Matrix4f m30 m field_21664 f_27615_
+F com/mojang/math/Matrix4f m31 n field_21665 f_27616_
+F com/mojang/math/Matrix4f m32 o field_21666 f_27617_
+F com/mojang/math/Matrix4f m33 p field_21667 f_27618_
+F net/minecraft/client/Minecraft player s field_1724 f_91074_
+F net/minecraft/client/model/HumanoidModel head h field_3398 f_102808_
+F net/minecraft/client/model/HumanoidModel body j field_3391 f_102810_
+F net/minecraft/client/model/HumanoidModel rightArm k field_3401 f_102811_
+F net/minecraft/client/model/HumanoidModel leftArm l field_27433 f_102812_
+F net/minecraft/client/renderer/texture/OverlayTexture NO_OVERLAY d field_21444 f_118083_
+F net/minecraft/world/entity/EquipmentSlot HEAD f field_6169 HEAD

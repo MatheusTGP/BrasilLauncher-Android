@@ -1,0 +1,204 @@
+{
+ "meta": {
+  "format_version": "4.10",
+  "model_format": "free",
+  "box_uv": false
+ },
+ "name": "pulseira_dourada",
+ "model_identifier": "pulseira_dourada",
+ "resolution": {
+  "width": 32,
+  "height": 32
+ },
+ "elements": [
+  {
+   "name": "aro",
+   "box_uv": false,
+   "rescale": false,
+   "locked": false,
+   "render_order": "default",
+   "from": [
+    -2.35,
+    -8.9,
+    -2.35
+   ],
+   "to": [
+    2.35,
+    -7.8,
+    2.35
+   ],
+   "autouv": 0,
+   "color": 0,
+   "origin": [
+    0.0,
+    -8.35,
+    0.0
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0,
+      0,
+      4.7,
+      1.1000000000000005
+     ],
+     "texture": 0
+    },
+    "east": {
+     "uv": [
+      5,
+      0,
+      9.7,
+      1.1000000000000005
+     ],
+     "texture": 0
+    },
+    "south": {
+     "uv": [
+      10,
+      0,
+      14.7,
+      1.1000000000000005
+     ],
+     "texture": 0
+    },
+    "west": {
+     "uv": [
+      15,
+      0,
+      19.7,
+      1.1000000000000005
+     ],
+     "texture": 0
+    }
+   },
+   "type": "cube",
+   "uuid": "72d9c6d4-c66c-4dce-8d48-82058d561697"
+  },
+  {
+   "name": "pingente",
+   "box_uv": false,
+   "rescale": false,
+   "locked": false,
+   "render_order": "default",
+   "from": [
+    -0.6,
+    -9.1,
+    -2.6
+   ],
+   "to": [
+    0.6,
+    -7.6,
+    -2.3
+   ],
+   "autouv": 0,
+   "color": 0,
+   "origin": [
+    0.0,
+    -8.35,
+    -2.45
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      20,
+      0,
+      21.2,
+      1.5
+     ],
+     "texture": 0
+    },
+    "east": {
+     "uv": [
+      22,
+      0,
+      23,
+      1.5
+     ],
+     "texture": 0
+    },
+    "south": {
+     "uv": [
+      23,
+      0,
+      24.2,
+      1.5
+     ],
+     "texture": 0
+    },
+    "west": {
+     "uv": [
+      25,
+      0,
+      26,
+      1.5
+     ],
+     "texture": 0
+    },
+    "up": {
+     "uv": [
+      26,
+      0,
+      27.2,
+      1
+     ],
+     "texture": 0
+    },
+    "down": {
+     "uv": [
+      28,
+      0,
+      29.2,
+      1
+     ],
+     "texture": 0
+    }
+   },
+   "type": "cube",
+   "uuid": "7c1a26b3-a477-45ea-95d9-ae1debf67e08"
+  }
+ ],
+ "outliner": [
+  {
+   "name": "pulseira",
+   "origin": [
+    0,
+    0,
+    0
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "color": 0,
+   "uuid": "fad72d25-a213-4e76-9d1c-bad66a6f1a21",
+   "export": true,
+   "isOpen": true,
+   "locked": false,
+   "visibility": true,
+   "autouv": 0,
+   "children": [
+    "72d9c6d4-c66c-4dce-8d48-82058d561697",
+    "7c1a26b3-a477-45ea-95d9-ae1debf67e08"
+   ]
+  }
+ ],
+ "textures": [
+  {
+   "name": "pulseira_dourada.png",
+   "id": "0",
+   "width": 32,
+   "height": 32,
+   "uv_width": 32,
+   "uv_height": 32,
+   "particle": false,
+   "render_mode": "default",
+   "visible": true,
+   "internal": true,
+   "saved": true,
+   "uuid": "110c8023-f351-4d9f-80a3-f4226e6a8d83",
+   "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAV0lEQVR4nGP8/7DqPwMVgUJfOFHqHk7UZ2RgYGBg2bl0IoOVjSoDAwMDw7EjtxmsbFThNDliDAzYHQCzcBSMglEwCkbBKBgFo2AUjIJRMApGwSgYBegAADN/H4k1VUMcAAAAAElFTkSuQmCC"
+  }
+ ]
+}

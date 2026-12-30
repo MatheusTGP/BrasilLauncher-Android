@@ -1,33 +1,49 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Linha da lista de músicas: capa, título/artista e duração; a que toca ganha fundo de destaque e equalizador na capa -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginVertical="@dimen/_2sdp"
-    android:background="@drawable/bg_selectable_card"
+    android:layout_marginVertical="@dimen/_1sdp"
+    android:background="@drawable/bg_music_song_row"
     android:clickable="true"
     android:focusable="true"
     android:gravity="center_vertical"
     android:orientation="horizontal"
-    android:paddingHorizontal="@dimen/_8sdp"
-    android:paddingVertical="@dimen/_6sdp">
+    android:paddingHorizontal="@dimen/_6sdp"
+    android:paddingVertical="@dimen/_5sdp">
 
-    <ImageView
-        android:id="@+id/song_cover"
+    <FrameLayout
         android:layout_width="@dimen/_34sdp"
-        android:layout_height="@dimen/_34sdp"
-        android:background="@drawable/bg_music_cover"
-        android:clipToOutline="true"
-        android:contentDescription="@null"
-        android:importantForAccessibility="no"
-        android:scaleType="centerCrop"
-        tools:src="@drawable/ic_music_cover_placeholder" />
+        android:layout_height="@dimen/_34sdp">
+
+        <ImageView
+            android:id="@+id/song_cover"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@drawable/bg_music_cover"
+            android:clipToOutline="true"
+            android:contentDescription="@null"
+            android:importantForAccessibility="no"
+            android:scaleType="centerCrop"
+            tools:src="@drawable/ic_music_cover_placeholder" />
+
+        <ImageView
+            android:id="@+id/song_playing"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@drawable/bg_music_playing_overlay"
+            android:contentDescription="@string/bl_musica_tocando_agora"
+            android:padding="@dimen/_9sdp"
+            android:src="@drawable/ic_music_equalizer"
+            android:visibility="gone" />
+    </FrameLayout>
 
     <LinearLayout
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginStart="@dimen/_10sdp"
-        android:layout_marginEnd="@dimen/_6sdp"
+        android:layout_marginEnd="@dimen/_8sdp"
         android:layout_weight="1"
         android:orientation="vertical">
 
@@ -52,14 +68,16 @@
             android:maxLines="1"
             android:textColor="@color/primary_text"
             android:textSize="@dimen/_9ssp"
-            tools:text="C418 · 3:35" />
+            tools:text="C418" />
     </LinearLayout>
 
-    <ImageView
-        android:id="@+id/song_playing"
-        android:layout_width="@dimen/_16sdp"
-        android:layout_height="@dimen/_16sdp"
-        android:contentDescription="@string/bl_musica_tocando_agora"
-        android:src="@drawable/ic_music_equalizer"
-        android:visibility="gone" />
+    <TextView
+        android:id="@+id/song_duration"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:alpha="0.6"
+        android:fontFeatureSettings="tnum"
+        android:textColor="@color/primary_text"
+        android:textSize="@dimen/_9ssp"
+        tools:text="3:35" />
 </LinearLayout>

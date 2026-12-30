@@ -24,12 +24,16 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
+import com.google.android.material.color.MaterialColors
 import com.matheustgp.brasillauncher.R
 import com.matheustgp.brasillauncher.databinding.ItemMusicSongBinding
 import com.matheustgp.brasillauncher.media.cover.CoverArt
 import com.matheustgp.brasillauncher.media.library.Song
 
-/** Lista de músicas da tela do player: capa pequena (lida sob demanda e guardada), título, artista e duração. */
+/**
+ * Lista de músicas da tela do player: capa pequena (lida sob demanda e guardada), título, artista e duração. A que está
+ * tocando ganha fundo de destaque, título na cor do tema e equalizador por cima da capa.
+ */
 class SongAdapter(private val onClick: (Int) -> Unit) : RecyclerView.Adapter<SongAdapter.Holder>() {
     private var songs: List<Song> = emptyList()
     private var current: Uri? = null
@@ -67,13 +71,17 @@ class SongAdapter(private val onClick: (Int) -> Unit) : RecyclerView.Adapter<Son
             }
         }
 
+        private val titleColor = b.songTitle.textColors
+        private val accentColor = MaterialColors.getColor(b.root, R.attr.themeAccent)
+
         fun bind(song: Song) {
             b.songTitle.text = song.title
-            val artist = song.artist ?: b.root.context.getString(R.string.bl_musica_artista_desconhecido)
-            b.songArtist.text = if (song.durationMs > 0) "$artist · ${NowPlayingBinder.format(song.durationMs)}" else artist
+            b.songArtist.text = song.artist ?: b.root.context.getString(R.string.bl_musica_artista_desconhecido)
+            b.songDuration.text = if (song.durationMs > 0) NowPlayingBinder.format(song.durationMs) else ""
             val playing = song.uri == current
             b.root.isSelected = playing
             b.songPlaying.visibility = if (playing) View.VISIBLE else View.GONE
+            if (playing) b.songTitle.setTextColor(accentColor) else b.songTitle.setTextColor(titleColor)
             CoverArt.into(b.songCover, song.uri, coverSize)
         }
     }

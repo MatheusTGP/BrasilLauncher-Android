@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Capa grande do "tocando agora" (a ImageView usa clipToOutline) -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="?attr/themeSurfaceRaised" />
+    <corners android:radius="14dp" />
+</shape>

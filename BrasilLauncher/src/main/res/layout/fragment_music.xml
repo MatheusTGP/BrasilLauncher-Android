@@ -1,5 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Player de música: "tocando agora" à esquerda, biblioteca (aparelho e pastas) à direita -->
+<!--
+    Player de música: cartão "tocando agora" à esquerda (capa grande com a própria capa borrada de fundo) e a
+    biblioteca à direita (ações rápidas, aparelho/pastas, busca e a lista).
+-->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
@@ -10,77 +13,148 @@
     android:padding="@dimen/_12sdp">
 
     <!-- Tocando agora -->
-    <ScrollView
-        android:layout_width="@dimen/_180sdp"
+    <FrameLayout
+        android:id="@+id/music_now_card"
+        android:layout_width="@dimen/_215sdp"
         android:layout_height="match_parent"
-        android:background="@drawable/background_card"
-        android:fillViewport="true"
-        android:overScrollMode="never"
-        android:scrollbars="none">
+        android:background="@drawable/bg_music_stage"
+        android:clipToOutline="true"
+        android:foreground="@drawable/bg_music_stage_stroke">
 
-        <LinearLayout
+        <!-- Sem capa: brilho na cor de destaque -->
+        <View
+            android:id="@+id/music_now_glow"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:gravity="center_horizontal"
-            android:orientation="vertical"
-            android:padding="@dimen/_12sdp">
+            android:layout_height="match_parent"
+            android:background="@drawable/bg_music_stage_glow" />
+
+        <!-- Com capa: a própria capa, borrada -->
+        <ImageView
+            android:id="@+id/music_now_backdrop"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:alpha="0"
+            android:contentDescription="@null"
+            android:importantForAccessibility="no"
+            android:scaleType="centerCrop" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@drawable/bg_music_stage_fade" />
+
+        <!-- A capa cresce para ocupar a altura que sobra; texto e botões ficam presos embaixo -->
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:paddingHorizontal="@dimen/_14sdp"
+            android:paddingVertical="@dimen/_12sdp">
+
+            <TextView
+                android:id="@+id/music_now_label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_music_label"
+                android:drawableStart="@drawable/ic_music_equalizer"
+                android:drawablePadding="@dimen/_4sdp"
+                android:gravity="center_vertical"
+                android:letterSpacing="0.08"
+                android:paddingHorizontal="@dimen/_8sdp"
+                android:paddingVertical="@dimen/_3sdp"
+                android:text="@string/bl_musica_tocando_agora"
+                android:textAllCaps="true"
+                android:textColor="?attr/themeAccent"
+                android:textSize="@dimen/_8ssp"
+                android:textStyle="bold"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
 
             <ImageView
                 android:id="@+id/music_now_cover"
-                android:layout_width="@dimen/_110sdp"
-                android:layout_height="@dimen/_110sdp"
-                android:background="@drawable/bg_music_cover"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:layout_marginTop="@dimen/_10sdp"
+                android:layout_marginBottom="@dimen/_12sdp"
+                android:background="@drawable/bg_music_cover_big"
                 android:clipToOutline="true"
                 android:contentDescription="@string/bl_musica_capa"
+                android:elevation="@dimen/_8sdp"
                 android:scaleType="centerCrop"
-                android:src="@drawable/ic_music_cover_placeholder" />
+                android:src="@drawable/ic_music_cover_placeholder"
+                app:layout_constraintBottom_toTopOf="@id/music_now_title"
+                app:layout_constraintDimensionRatio="1:1"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/music_now_label"
+                app:layout_constraintVertical_chainStyle="packed"
+                app:layout_constraintWidth_max="@dimen/_190sdp" />
 
             <TextView
                 android:id="@+id/music_now_title"
-                android:layout_width="match_parent"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/_10sdp"
                 android:ellipsize="end"
                 android:gravity="center"
                 android:maxLines="2"
                 android:textColor="@color/primary_text"
-                android:textSize="@dimen/_12ssp"
+                android:textSize="@dimen/_13ssp"
                 android:textStyle="bold"
+                app:layout_constraintBottom_toTopOf="@id/music_now_artist"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/music_now_cover"
                 tools:text="Sweden" />
 
             <TextView
                 android:id="@+id/music_now_artist"
-                android:layout_width="match_parent"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/_2sdp"
-                android:alpha="0.7"
+                android:layout_marginBottom="@dimen/_8sdp"
                 android:ellipsize="end"
                 android:gravity="center"
                 android:maxLines="1"
-                android:textColor="@color/primary_text"
+                android:textColor="?attr/themeAccent"
                 android:textSize="@dimen/_10ssp"
+                app:layout_constraintBottom_toTopOf="@id/music_seek"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/music_now_title"
                 tools:text="C418" />
 
             <SeekBar
                 android:id="@+id/music_seek"
-                android:layout_width="match_parent"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/_8sdp"
+                android:paddingStart="@dimen/_4sdp"
+                android:paddingEnd="@dimen/_4sdp"
+                android:progressBackgroundTint="@color/primary_text"
                 android:progressTint="?attr/themeAccent"
-                android:thumbTint="?attr/themeAccent" />
+                android:thumbTint="?attr/themeAccent"
+                app:layout_constraintBottom_toTopOf="@id/music_times"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/music_now_artist" />
 
             <LinearLayout
-                android:layout_width="match_parent"
+                android:id="@+id/music_times"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
-                android:paddingHorizontal="@dimen/_4sdp">
+                android:paddingHorizontal="@dimen/_4sdp"
+                app:layout_constraintBottom_toTopOf="@id/music_controls"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/music_seek">
 
                 <TextView
                     android:id="@+id/music_position"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:alpha="0.65"
+                    android:alpha="0.7"
+                    android:fontFeatureSettings="tnum"
                     android:textColor="@color/primary_text"
                     android:textSize="@dimen/_8ssp"
                     tools:text="1:02" />
@@ -89,18 +163,24 @@
                     android:id="@+id/music_duration"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:alpha="0.65"
+                    android:alpha="0.7"
+                    android:fontFeatureSettings="tnum"
                     android:textColor="@color/primary_text"
                     android:textSize="@dimen/_8ssp"
                     tools:text="3:35" />
             </LinearLayout>
 
             <LinearLayout
-                android:layout_width="match_parent"
+                android:id="@+id/music_controls"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/_6sdp"
                 android:gravity="center"
-                android:orientation="horizontal">
+                android:orientation="horizontal"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/music_times">
 
                 <ImageView
                     android:id="@+id/music_shuffle"
@@ -111,23 +191,25 @@
                 <ImageView
                     android:id="@+id/music_prev"
                     style="@style/MusicControl"
+                    android:layout_marginStart="@dimen/_2sdp"
                     android:contentDescription="@string/bl_musica_anterior"
                     android:src="@drawable/ic_music_prev" />
 
                 <ImageView
                     android:id="@+id/music_play"
-                    android:layout_width="@dimen/_38sdp"
-                    android:layout_height="@dimen/_38sdp"
-                    android:layout_marginHorizontal="@dimen/_4sdp"
-                    android:background="@drawable/bg_music_play"
+                    android:layout_width="@dimen/_46sdp"
+                    android:layout_height="@dimen/_46sdp"
+                    android:layout_marginHorizontal="@dimen/_6sdp"
+                    android:background="@drawable/bg_music_play_big"
                     android:contentDescription="@string/bl_musica_tocar"
-                    android:padding="@dimen/_9sdp"
+                    android:padding="@dimen/_13sdp"
                     android:src="@drawable/ic_music_play"
                     app:tint="#FFFFFF" />
 
                 <ImageView
                     android:id="@+id/music_next"
                     style="@style/MusicControl"
+                    android:layout_marginEnd="@dimen/_2sdp"
                     android:contentDescription="@string/bl_musica_proxima"
                     android:src="@drawable/ic_music_next" />
 
@@ -137,14 +219,14 @@
                     android:contentDescription="@string/bl_musica_repetir"
                     android:src="@drawable/ic_music_repeat" />
             </LinearLayout>
-        </LinearLayout>
-    </ScrollView>
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </FrameLayout>
 
     <!-- Biblioteca -->
     <LinearLayout
         android:layout_width="0dp"
         android:layout_height="match_parent"
-        android:layout_marginStart="@dimen/_12sdp"
+        android:layout_marginStart="@dimen/_14sdp"
         android:layout_weight="1"
         android:orientation="vertical">
 
@@ -164,7 +246,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/bl_musica"
-                    android:textSize="@dimen/_16ssp"
+                    android:textSize="@dimen/_17ssp"
                     android:textStyle="bold" />
 
                 <TextView
@@ -177,52 +259,87 @@
             </LinearLayout>
 
             <TextView
-                android:id="@+id/music_add_folder"
+                android:id="@+id/music_play_all"
                 android:layout_width="wrap_content"
                 android:layout_height="@dimen/_30sdp"
-                android:background="@drawable/bg_button_neutral"
-                android:drawableStart="@drawable/ic_music_folder_add"
-                android:drawablePadding="@dimen/_6sdp"
-                android:drawableTint="?attr/themeAccent"
+                android:background="@drawable/bg_button_accent"
+                android:drawableStart="@drawable/ic_music_play"
+                android:drawablePadding="@dimen/_4sdp"
+                android:drawableTint="#FFFFFF"
                 android:gravity="center_vertical"
-                android:paddingHorizontal="@dimen/_10sdp"
-                android:text="@string/bl_musica_adicionar_pasta"
-                android:textSize="@dimen/_10ssp" />
+                android:paddingStart="@dimen/_8sdp"
+                android:paddingEnd="@dimen/_12sdp"
+                android:text="@string/bl_musica_tocar_tudo"
+                android:textColor="#FFFFFF"
+                android:textSize="@dimen/_10ssp"
+                android:textStyle="bold" />
+
+            <ImageView
+                android:id="@+id/music_shuffle_all"
+                android:layout_width="@dimen/_30sdp"
+                android:layout_height="@dimen/_30sdp"
+                android:layout_marginStart="@dimen/_6sdp"
+                android:background="@drawable/bg_button_neutral"
+                android:contentDescription="@string/bl_musica_tocar_aleatorio"
+                android:padding="@dimen/_7sdp"
+                android:src="@drawable/ic_music_shuffle"
+                app:tint="?attr/themeAccent" />
+
+            <ImageView
+                android:id="@+id/music_add_folder"
+                android:layout_width="@dimen/_30sdp"
+                android:layout_height="@dimen/_30sdp"
+                android:layout_marginStart="@dimen/_6sdp"
+                android:background="@drawable/bg_button_neutral"
+                android:contentDescription="@string/bl_musica_adicionar_pasta"
+                android:padding="@dimen/_7sdp"
+                android:src="@drawable/ic_music_folder_add"
+                android:tooltipText="@string/bl_musica_adicionar_pasta"
+                app:tint="?attr/themeAccent" />
         </LinearLayout>
 
-        <HorizontalScrollView
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/_8sdp"
-            android:overScrollMode="never"
-            android:scrollbars="none">
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
 
-            <LinearLayout
-                android:id="@+id/music_sources"
-                android:layout_width="wrap_content"
+            <!-- Aparelho e pastas escolhidas (segurar uma pasta remove) -->
+            <HorizontalScrollView
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:orientation="horizontal" />
-        </HorizontalScrollView>
+                android:layout_marginEnd="@dimen/_8sdp"
+                android:layout_weight="1"
+                android:overScrollMode="never"
+                android:scrollbars="none">
 
-        <EditText
-            android:id="@+id/music_search"
-            android:layout_width="match_parent"
-            android:layout_height="@dimen/_32sdp"
-            android:layout_marginTop="@dimen/_8sdp"
-            android:autofillHints="@null"
-            android:background="@drawable/bg_search_box"
-            android:drawableStart="@drawable/ic_search"
-            android:drawablePadding="@dimen/_8sdp"
-            android:drawableTint="@color/accent_primary"
-            android:hint="@string/bl_musica_pesquisar"
-            android:imeOptions="actionSearch|flagNoExtractUi"
-            android:importantForAutofill="no"
-            android:inputType="text"
-            android:maxLines="1"
-            android:paddingHorizontal="@dimen/_10sdp"
-            android:textColor="@color/primary_text"
-            android:textColorHint="#80BCA998"
-            android:textSize="@dimen/_10ssp" />
+                <LinearLayout
+                    android:id="@+id/music_sources"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal" />
+            </HorizontalScrollView>
+
+            <EditText
+                android:id="@+id/music_search"
+                android:layout_width="@dimen/_160sdp"
+                android:layout_height="@dimen/_28sdp"
+                android:autofillHints="@null"
+                android:background="@drawable/bg_search_box"
+                android:drawableStart="@drawable/ic_search"
+                android:drawablePadding="@dimen/_6sdp"
+                android:drawableTint="@color/accent_primary"
+                android:hint="@string/bl_musica_pesquisar_curto"
+                android:imeOptions="actionSearch|flagNoExtractUi"
+                android:importantForAutofill="no"
+                android:inputType="text"
+                android:maxLines="1"
+                android:paddingHorizontal="@dimen/_10sdp"
+                android:textColor="@color/primary_text"
+                android:textColorHint="#80BCA998"
+                android:textSize="@dimen/_10ssp" />
+        </LinearLayout>
 
         <TextView
             android:id="@+id/music_loading"
@@ -238,14 +355,18 @@
             android:layout_width="match_parent"
             android:layout_height="0dp"
             android:layout_marginTop="@dimen/_6sdp"
-            android:layout_weight="1">
+            android:layout_weight="1"
+            android:background="@drawable/background_card"
+            android:padding="@dimen/_4sdp">
 
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/music_list"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:clipToPadding="false"
-                android:paddingBottom="@dimen/_8sdp" />
+                android:paddingVertical="@dimen/_2sdp"
+                android:scrollbarStyle="outsideOverlay"
+                android:scrollbars="vertical" />
 
             <LinearLayout
                 android:id="@+id/music_empty"
@@ -257,19 +378,21 @@
                 android:visibility="gone">
 
                 <ImageView
-                    android:layout_width="@dimen/_40sdp"
-                    android:layout_height="@dimen/_40sdp"
-                    android:alpha="0.8"
+                    android:layout_width="@dimen/_44sdp"
+                    android:layout_height="@dimen/_44sdp"
+                    android:background="@drawable/bg_music_label"
                     android:contentDescription="@null"
                     android:importantForAccessibility="no"
-                    android:src="@drawable/ic_music_cover_placeholder" />
+                    android:padding="@dimen/_10sdp"
+                    android:src="@drawable/ic_music_note"
+                    app:tint="?attr/themeAccent" />
 
                 <TextView
                     android:id="@+id/music_empty_text"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/_8sdp"
-                    android:alpha="0.75"
+                    android:alpha="0.8"
                     android:gravity="center"
                     android:maxWidth="@dimen/_260sdp"
                     android:textSize="@dimen/_10ssp"

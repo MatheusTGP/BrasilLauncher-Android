@@ -4,14 +4,15 @@ import java.io.BufferedReader;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 /**
  * Tabela de nomes de um namespace: nome real (Mojang) -> nome em tempo de execução.
- * Arquivos em /nomes/*.map, gerados por tools/gerar_nomes.py a partir dos mapeamentos oficiais.
- * Linhas: {@code C <classe>  <runtime>}, {@code M <dono> <nome> <desc> <runtime>}, {@code F <dono> <nome> <runtime>}.
- * O que não estiver na tabela fica com o próprio nome (é o caso de tudo na 26.x).
+ * Tabelas em /nomes/&lt;versão&gt;.map (uma por versão, com todos os namespaces), geradas por tools/gerar_nomes.py.
+ * O que não estiver na tabela fica com o próprio nome (é o caso de tudo na 26.x e no Forge/NeoForge 1.20.5+).
  */
 final class Names {
     final String id;
@@ -26,24 +27,40 @@ final class Names {
         return new Names(id);
     }
 
-    static Names load(String id) throws Exception {
-        Names n = new Names(id);
-        InputStream in = Names.class.getResourceAsStream("/nomes/" + id + ".map");
-        if (in == null) throw new IllegalStateException("tabela de nomes ausente: " + id);
+    /**
+     * Lê /nomes/&lt;versão&gt;.map. Primeira linha: {@code NS <namespace> <namespace>...}; depois
+     * {@code C <classe> <nome em cada namespace>}, {@code M <dono> <nome> <desc> <nomes>}, {@code F <dono> <nome> <nomes>}.
+     * Devolve null se a versão não tiver tabela.
+     */
+    static List<Names> loadTable(String version) throws Exception {
+        InputStream in = Names.class.getResourceAsStream("/nomes/" + version + ".map");
+        if (in == null) return null;
+        List<Names> list = new ArrayList<>();
         try (BufferedReader r = new BufferedReader(new InputStreamReader(in, StandardCharsets.UTF_8))) {
             String line;
             while ((line = r.readLine()) != null) {
                 String[] p = line.trim().split(" ");
-                if (p.length < 3) continue;
+                if (p.length < 2) continue;
+                if (p[0].equals("NS")) {
+                    for (int i = 1; i < p.length; i++) list.add(new Names(version + "-" + p[i]));
+                    continue;
+                }
+                int k = list.size();
                 switch (p[0]) {
-                    case "C": n.classes.put(p[1], p[2]); break;
-                    case "M": n.members.put(p[1] + "." + p[2] + p[3], p[4]); break;
-                    case "F": n.members.put(p[1] + "." + p[2], p[3]); break;
+                    case "C":
+                        for (int i = 0; i < k; i++) list.get(i).classes.put(p[1], p[2 + i]);
+                        break;
+                    case "M":
+                        for (int i = 0; i < k; i++) list.get(i).members.put(p[1] + "." + p[2] + p[3], p[4 + i]);
+                        break;
+                    case "F":
+                        for (int i = 0; i < k; i++) list.get(i).members.put(p[1] + "." + p[2], p[3 + i]);
+                        break;
                     default: break;
                 }
             }
         }
-        return n;
+        return list;
     }
 
     /** Nome interno (com /) da classe em tempo de execução. */

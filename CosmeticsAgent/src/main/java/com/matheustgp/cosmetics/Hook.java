@@ -34,9 +34,9 @@ final class Hook implements Consumer<Object[]> {
             if (impl == null) {
                 Names n = names != null ? names : version.namespaces.get(0);
                 ClassLoader loader = args[0].getClass().getClassLoader();
-                impl = version.kind == GameVersion.Kind.V1_20_1
-                        ? new Render1201(new Ref(n, loader), cosmetics)
-                        : new Render26(new Ref(n, loader), cosmetics);
+                Ref ref = new Ref(n, loader);
+                impl = version.kind == GameVersion.Kind.SUBMIT ? new RenderSubmit(ref, cosmetics)
+                        : new RenderBuffered(ref, cosmetics, version.kind == GameVersion.Kind.STATE);
                 Log.info("desenho iniciado (" + n + ")");
             }
             impl.render(args);

@@ -1,0 +1,121 @@
+{
+ "meta": {
+  "format_version": "4.10",
+  "model_format": "free",
+  "box_uv": false
+ },
+ "name": "pulseira_micangas",
+ "model_identifier": "pulseira_micangas",
+ "resolution": {
+  "width": 32,
+  "height": 32
+ },
+ "elements": [
+  {
+   "name": "contas",
+   "box_uv": false,
+   "rescale": false,
+   "locked": false,
+   "render_order": "default",
+   "from": [
+    -2.4,
+    -8.3,
+    -2.4
+   ],
+   "to": [
+    2.4,
+    -7.5,
+    2.4
+   ],
+   "autouv": 0,
+   "color": 0,
+   "origin": [
+    0.0,
+    -7.9,
+    0.0
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0,
+      0,
+      4.8,
+      1
+     ],
+     "texture": 0
+    },
+    "east": {
+     "uv": [
+      5,
+      0,
+      9.8,
+      1
+     ],
+     "texture": 0
+    },
+    "south": {
+     "uv": [
+      10,
+      0,
+      14.8,
+      1
+     ],
+     "texture": 0
+    },
+    "west": {
+     "uv": [
+      15,
+      0,
+      19.8,
+      1
+     ],
+     "texture": 0
+    }
+   },
+   "type": "cube",
+   "uuid": "fe122acd-c037-481b-93ff-0721bfd9e5db"
+  }
+ ],
+ "outliner": [
+  {
+   "name": "pulseira",
+   "origin": [
+    0,
+    0,
+    0
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "color": 0,
+   "uuid": "aa85308d-43e7-442a-874a-3afaa3fec92f",
+   "export": true,
+   "isOpen": true,
+   "locked": false,
+   "visibility": true,
+   "autouv": 0,
+   "children": [
+    "fe122acd-c037-481b-93ff-0721bfd9e5db"
+   ]
+  }
+ ],
+ "textures": [
+  {
+   "name": "pulseira_micangas.png",
+   "id": "0",
+   "width": 32,
+   "height": 32,
+   "uv_width": 32,
+   "uv_height": 32,
+   "particle": false,
+   "render_mode": "default",
+   "visible": true,
+   "internal": true,
+   "saved": true,
+   "uuid": "b1cad94f-466e-472b-ae00-fb05ace51d77",
+   "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAM0lEQVR4nO3IMREAIAwAsepgw0FlMFdr8YWDRwQTd58xkV1wBnNtALKLlwtJkiRJkvSbCxqLNi1XQG/fAAAAAElFTkSuQmCC"
+  }
+ ]
+}

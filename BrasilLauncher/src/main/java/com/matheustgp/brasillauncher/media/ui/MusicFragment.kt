@@ -19,7 +19,12 @@
 package com.matheustgp.brasillauncher.media.ui
 
 import android.content.Intent
+import android.graphics.Bitmap
+import android.graphics.RenderEffect
+import android.graphics.Shader
+import android.graphics.drawable.BitmapDrawable
 import android.net.Uri
+import android.os.Build
 import android.os.Bundle
 import android.provider.Settings
 import android.text.Editable
@@ -36,6 +41,7 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import com.matheustgp.brasillauncher.R
 import com.matheustgp.brasillauncher.databinding.FragmentMusicBinding
 import com.matheustgp.brasillauncher.media.client.MusicClient
+import com.matheustgp.brasillauncher.media.cover.CoverArt
 import com.matheustgp.brasillauncher.media.library.MusicFolders
 import com.matheustgp.brasillauncher.media.library.MusicLibrary
 import com.matheustgp.brasillauncher.media.library.Song
@@ -90,7 +96,7 @@ class MusicFragment : Fragment() {
             title = b.musicNowTitle,
             artist = b.musicNowArtist,
             cover = b.musicNowCover,
-            coverSizePx = resources.getDimensionPixelSize(R.dimen._110sdp).coerceAtLeast(256),
+            coverSizePx = resources.getDimensionPixelSize(R.dimen._190sdp).coerceAtLeast(256),
             playPause = b.musicPlay,
             prev = b.musicPrev,
             next = b.musicNext,
@@ -100,10 +106,17 @@ class MusicFragment : Fragment() {
             position = b.musicPosition,
             duration = b.musicDuration,
             onPlayEmpty = { if (adapter.itemCount > 0) playFrom(0) },
-            onItemChanged = { adapter.setCurrent(it) }
+            onItemChanged = {
+                adapter.setCurrent(it)
+                showBackdrop(it)
+                // "Tocando agora" só quando há música na fila
+                _binding?.musicNowLabel?.visibility = if (it != null) View.VISIBLE else View.INVISIBLE
+            }
         )
 
         b.musicAddFolder.setOnClickListener { pickFolder.launch(null) }
+        b.musicPlayAll.setOnClickListener { playAll(shuffle = false) }
+        b.musicShuffleAll.setOnClickListener { playAll(shuffle = true) }
         b.musicSearch.addTextChangedListener(object : TextWatcher {
             override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
             override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {}
@@ -134,6 +147,8 @@ class MusicFragment : Fragment() {
 
     override fun onDestroyView() {
         loadJob?.cancel()
+        backdropUri = null
+        blurApplied = false
         nowPlaying?.detach()
         nowPlaying = null
         MusicClient.unregister(this)
@@ -243,6 +258,11 @@ class MusicFragment : Fragment() {
         adapter.submit(list)
         adapter.setCurrent(nowPlaying?.currentUri())
         b.musicCount.text = getString(R.string.bl_musica_n_musicas, list.size)
+        val canPlay = list.isNotEmpty()
+        b.musicPlayAll.isEnabled = canPlay
+        b.musicShuffleAll.isEnabled = canPlay
+        b.musicPlayAll.alpha = if (canPlay) 1f else DISABLED_ALPHA
+        b.musicShuffleAll.alpha = if (canPlay) 1f else DISABLED_ALPHA
         when {
             list.isNotEmpty() -> b.musicEmpty.visibility = View.GONE
             allSongs.isNotEmpty() -> showEmpty(getString(R.string.bl_musica_busca_vazia), null, null)
@@ -278,11 +298,78 @@ class MusicFragment : Fragment() {
         }
     }
 
+    /** Toca a lista da tela do começo, em ordem ou embaralhada. */
+    private fun playAll(shuffle: Boolean) {
+        val songs = adapter.items()
+        if (songs.isEmpty()) return
+        val ctx = context ?: return
+        val items = songs.map { it.toMediaItem() }
+        val start = if (shuffle) items.indices.random() else 0
+        MusicClient.connect(ctx) { c ->
+            c.shuffleModeEnabled = shuffle
+            c.setMediaItems(items, start, 0L)
+            c.prepare()
+            c.play()
+            nowPlaying?.attach(c)
+        }
+    }
+
+    // ----- Fundo do "tocando agora" -----
+
+    private var backdropUri: Uri? = null
+    private var blurApplied = false
+
+    /**
+     * Fundo do cartão "tocando agora": a capa da música, bem pequena e esticada (fica borrada de graça), com um blur de
+     * verdade por cima no Android 12+. Sem capa, volta o brilho na cor de destaque.
+     */
+    private fun showBackdrop(uri: Uri?) {
+        val b = _binding ?: return
+        if (uri == backdropUri && b.musicNowBackdrop.drawable != null) return
+        backdropUri = uri
+        if (uri == null) {
+            fadeBackdrop(null)
+            return
+        }
+        val ctx = context ?: return
+        // Mesmo tamanho das capas da lista: quase sempre já está no cache
+        val sourcePx = resources.getDimensionPixelSize(R.dimen._34sdp).coerceAtLeast(96)
+        CoverArt.load(ctx.applicationContext, uri, sourcePx) { bitmap ->
+            if (_binding == null || backdropUri != uri) return@load
+            fadeBackdrop(bitmap?.let { Bitmap.createScaledBitmap(it, BACKDROP_PX, BACKDROP_PX, true) })
+        }
+    }
+
+    private fun fadeBackdrop(small: Bitmap?) {
+        val b = _binding ?: return
+        val view = b.musicNowBackdrop
+        view.animate().cancel()
+        if (small == null) {
+            view.animate().alpha(0f).setDuration(250).withEndAction { if (backdropUri == null) view.setImageDrawable(null) }.start()
+            b.musicNowGlow.animate().alpha(1f).setDuration(250).start()
+            return
+        }
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && !blurApplied) {
+            view.setRenderEffect(RenderEffect.createBlurEffect(BLUR_RADIUS, BLUR_RADIUS, Shader.TileMode.CLAMP))
+            blurApplied = true
+        }
+        view.setImageDrawable(BitmapDrawable(resources, small).apply { isFilterBitmap = true })
+        view.animate().alpha(BACKDROP_ALPHA).setDuration(350).start()
+        b.musicNowGlow.animate().alpha(0f).setDuration(350).start()
+    }
+
     private fun openAppSettings() {
         runCatching {
             startActivity(
                 Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:${requireContext().packageName}"))
             )
         }
+    }
+
+    private companion object {
+        const val BACKDROP_PX = 16
+        const val BACKDROP_ALPHA = 0.75f
+        const val BLUR_RADIUS = 24f
+        const val DISABLED_ALPHA = 0.4f
     }
 }

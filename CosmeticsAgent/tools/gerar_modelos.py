@@ -6,9 +6,14 @@ Blockbench ("Generic Model"), então dá para retocar à mão depois; o agente l
 
 Convenções (iguais às do agente, veja BBModel.java):
 - unidades em pixels, Y para cima, frente do modelo = face "north" (-Z), lado direito do personagem = +X;
-- chapéu: origem no topo da cabeça (a cabeça ocupa x -4..4, y -8..0, z -4..4);
+- chapéu e rosto: origem no topo da cabeça, no centro (a cabeça ocupa x -4..4, y -8..0, z -4..4; olhos em
+  y -5..-4, boca em y -6..-7, rosto em z = -4);
+- costas: origem no pescoço (o corpo ocupa x -4..4, y -12..0, z -2..2; costas em z = +2); grupos asa_direita e
+  asa_esquerda batem devagar;
+- pulso: origem no ombro, no centro do braço direito (o braço ocupa x -2..2, y -10..2, z -2..2; no modelo fino a
+  largura é 3);
 - pet: origem no centro, embaixo do pet; o agente posiciona e anima pelos nomes dos grupos
-  (asa_esquerda, asa_direita, cauda, cabeca).
+  (asa_esquerda, asa_direita, cauda, cabeca, ferrao).
 
 Uso: python3 gerar_modelos.py <pasta de saída dos .bbmodel> <pasta das miniaturas>
 """
@@ -220,6 +225,246 @@ def arara():
     return m
 
 
+# ---------------------------------------------------------------- coroa (chapéu)
+def coroa():
+    m = Model('coroa', (64, 64))
+    ouro, ouro_cl, ouro_esc = rgb('f2c230'), rgb('ffe17a'), rgb('b8860b')
+    gemas = [rgb('d62839'), rgb('1f6fd1'), rgb('2a9d48')]
+
+    def faixa(face, px, py, w, h):
+        if face in ('up', 'down'):
+            return ouro_esc
+        if py == 0:
+            return ouro_cl
+        if py == h - 1:
+            return ouro_esc
+        if 1 <= py <= h - 2 and px % 4 == 2:
+            return gemas[(px // 4) % 3]
+        return ouro
+
+    def ponta(face, px, py, w, h):
+        if face == 'up':
+            return ouro_cl
+        return ouro_cl if py == 0 else ouro
+
+    m.group('coroa', (0, 0, 0))
+    m.cube('frente', (-4.3, -0.5, -4.3), (4.3, 2, -3.8), faixa, 'coroa')
+    m.cube('tras', (-4.3, -0.5, 3.8), (4.3, 2, 4.3), faixa, 'coroa')
+    m.cube('direita', (3.8, -0.5, -3.8), (4.3, 2, 3.8), faixa, 'coroa')
+    m.cube('esquerda', (-4.3, -0.5, -3.8), (-3.8, 2, 3.8), faixa, 'coroa')
+    for x in (-3.3, -0.5, 2.3):
+        m.cube('ponta', (x, 2, -4.3), (x + 1, 3.5, -3.8), ponta, 'coroa')
+        m.cube('ponta', (x, 2, 3.8), (x + 1, 3.5, 4.3), ponta, 'coroa')
+    for z in (-3.3, -0.5, 2.3):
+        m.cube('ponta', (3.8, 2, z), (4.3, 3.5, z + 1), ponta, 'coroa')
+        m.cube('ponta', (-4.3, 2, z), (-3.8, 3.5, z + 1), ponta, 'coroa')
+    return m
+
+
+# ---------------------------------------------------------------- boné (chapéu)
+def bone():
+    m = Model('bone', (64, 64))
+    verde, verde_esc = rgb('1e9e4a'), rgb('157a38')
+    amarelo, azul = rgb('f7d117'), rgb('1d3f9e')
+
+    def copa(face, px, py, w, h):
+        if face == 'north':
+            # painel da frente com um losango amarelo e um círculo azul no meio
+            cx, cy = (w - 1) / 2, (h - 1) / 2
+            if abs(px - cx) / (w / 2) + abs(py - cy) / (h / 2 + 0.5) <= 0.8:
+                return azul if (px - cx) ** 2 + (py - cy) ** 2 <= 1.3 else amarelo
+            return verde
+        if face == 'down':
+            return verde_esc
+        return verde if py % 3 else verde_esc
+
+    def aba(face, px, py, w, h):
+        if face == 'down':
+            return verde_esc
+        return verde if px not in (0, w - 1) else verde_esc
+
+    m.group('bone', (0, 0, 0))
+    m.cube('copa', (-4.3, -2.5, -4.3), (4.3, 0.8, 4.3), copa, 'bone')
+    m.cube('topo', (-3.5, 0.8, -3.5), (3.5, 1.4, 3.5), copa, 'bone', faces=('north', 'east', 'south', 'west', 'up'))
+    m.cube('botao', (-0.5, 1.4, -0.5), (0.5, 1.8, 0.5), lambda *a: amarelo, 'bone')
+    m.cube('aba', (-4.3, -2.5, -8.3), (4.3, -2, -4.3), aba, 'bone')
+    return m
+
+
+# ---------------------------------------------------------------- óculos escuros (rosto)
+def oculos_escuros():
+    m = Model('oculos_escuros', (32, 32))
+    preto, lente, brilho = rgb('1b1b1b'), rgb('2b2f45'), rgb('8892c8')
+
+    def armacao(face, px, py, w, h):
+        return preto
+
+    def vidro(face, px, py, w, h):
+        if face == 'north' and px == 1 and py == 0:
+            return brilho
+        return lente if face == 'north' else preto
+
+    m.group('oculos', (0, 0, 0))
+    m.cube('ponte', (-4.4, -4.1, -4.7), (4.4, -3.6, -4.3), armacao, 'oculos')
+    m.cube('lente_d', (0.6, -5.6, -4.75), (3.8, -3.6, -4.3), vidro, 'oculos')
+    m.cube('lente_e', (-3.8, -5.6, -4.75), (-0.6, -3.6, -4.3), vidro, 'oculos')
+    m.cube('haste_d', (4.3, -4.1, -4.7), (4.7, -3.6, 1), armacao, 'oculos')
+    m.cube('haste_e', (-4.7, -4.1, -4.7), (-4.3, -3.6, 1), armacao, 'oculos')
+    return m
+
+
+# ---------------------------------------------------------------- bigode (rosto)
+def bigode():
+    m = Model('bigode', (32, 32))
+    marrom, marrom_esc = rgb('5a3a1e'), rgb('3e2713')
+
+    def pelo(face, px, py, w, h):
+        return marrom if (px + py) % 3 else marrom_esc
+
+    m.group('bigode', (0, 0, 0))
+    m.cube('meio', (-2.5, -6.2, -4.6), (2.5, -5.4, -4.2), pelo, 'bigode')
+    m.cube('ponta_d', (2.5, -6.6, -4.6), (3.6, -5.8, -4.2), pelo, 'bigode')
+    m.cube('ponta_e', (-3.6, -6.6, -4.6), (-2.5, -5.8, -4.2), pelo, 'bigode')
+    m.cube('cacho_d', (3.2, -6.0, -4.6), (4.0, -5.4, -4.2), pelo, 'bigode')
+    m.cube('cacho_e', (-4.0, -6.0, -4.6), (-3.2, -5.4, -4.2), pelo, 'bigode')
+    return m
+
+
+# ---------------------------------------------------------------- asas (costas)
+def asas():
+    m = Model('asas', (64, 64))
+    branco, creme, sombra = rgb('ffffff'), rgb('f0f3ff'), rgb('c9d0ec')
+
+    def pena(face, px, py, w, h, espelhar):
+        # face north/south: desenho da asa, larga em cima e afinando até a ponta de baixo
+        if face in ('north', 'south'):
+            x = px if (face == 'south') != espelhar else w - 1 - px  # x = 0 junto às costas
+            limite = w - 1 - int(py * 0.45)  # a borda externa sobe
+            if py < 2:
+                limite = w - 1 - (2 - py) * 2  # topo arredondado
+            if x > limite:
+                return None
+            if py >= h - 3 and (x + py) % 3 == 0:
+                return None  # pontas das penas
+            if x >= limite - 1:
+                return sombra
+            return branco if (py // 2 + x // 3) % 2 else creme
+        return sombra
+
+    m.group('asa_direita', (1.5, -3, 2.5))
+    m.cube('asa_d', (1.5, -13, 2.4), (12.5, 2, 2.9),
+           lambda f, px, py, w, h: pena(f, px, py, w, h, False), 'asa_direita', faces=('north', 'south'))
+    m.group('asa_esquerda', (-1.5, -3, 2.5))
+    m.cube('asa_e', (-12.5, -13, 2.4), (-1.5, 2, 2.9),
+           lambda f, px, py, w, h: pena(f, px, py, w, h, True), 'asa_esquerda', faces=('north', 'south'))
+    return m
+
+
+# ---------------------------------------------------------------- mochila (costas)
+def mochila():
+    m = Model('mochila', (64, 64))
+    lona, lona_esc, couro, fivela = rgb('c27a3a'), rgb('9c5c26'), rgb('6b4423'), rgb('d9d9d9')
+
+    def bolsa(face, px, py, w, h):
+        if face == 'south' and py == 2 and w // 2 - 1 <= px <= w // 2:
+            return fivela
+        if face == 'south' and py <= 2:
+            return lona_esc  # tampa
+        return lona if (px + py) % 5 else lona_esc
+
+    def bolso(face, px, py, w, h):
+        return lona_esc if py == 0 else lona
+
+    def alca(face, px, py, w, h):
+        return couro
+
+    m.group('mochila', (0, 0, 0))
+    m.cube('bolsa', (-3.5, -10.5, 2.1), (3.5, -1.5, 5.6), bolsa, 'mochila')
+    m.cube('bolso', (-2.5, -9.5, 5.6), (2.5, -5.5, 6.8), bolso, 'mochila')
+    m.cube('rolo', (-4, -1.5, 2.6), (4, 0.3, 4.6), lambda *a: rgb('3d6b8f'), 'mochila')
+    for x in (-3, 1.6):
+        m.cube('alca_ombro', (x, 0, -2.3), (x + 1.4, 0.4, 2.3), alca, 'mochila')
+        m.cube('alca_frente', (x, -7, -2.4), (x + 1.4, 0, -2.05), alca, 'mochila')
+    return m
+
+
+# ---------------------------------------------------------------- pulseiras (pulso)
+def pulseira_dourada():
+    m = Model('pulseira_dourada', (32, 32))
+    ouro, ouro_cl, ouro_esc = rgb('f2c230'), rgb('ffe17a'), rgb('b8860b')
+
+    def aro(face, px, py, w, h):
+        if face in ('up', 'down'):
+            return ouro_esc
+        if py == 0:
+            return ouro_cl
+        return ouro if px % 3 else ouro_esc
+
+    m.group('pulseira', (0, 0, 0))
+    m.cube('aro', (-2.35, -8.9, -2.35), (2.35, -7.8, 2.35), aro, 'pulseira',
+           faces=('north', 'east', 'south', 'west'))
+    m.cube('pingente', (-0.6, -9.1, -2.6), (0.6, -7.6, -2.3), lambda *a: rgb('1f6fd1'), 'pulseira')
+    return m
+
+
+def pulseira_micangas():
+    m = Model('pulseira_micangas', (32, 32))
+    cores = [rgb('2a9d48'), rgb('f7d117'), rgb('1d3f9e'), rgb('fbfbff')]
+
+    def contas(face, px, py, w, h):
+        if face in ('up', 'down'):
+            return cores[0]
+        return cores[(px // 1) % 4] if py else shade(cores[(px // 1) % 4], 1.15)
+
+    m.group('pulseira', (0, 0, 0))
+    m.cube('contas', (-2.4, -8.3, -2.4), (2.4, -7.5, 2.4), contas, 'pulseira',
+           faces=('north', 'east', 'south', 'west'))
+    return m
+
+
+# ---------------------------------------------------------------- abelha (pet)
+def abelha():
+    m = Model('abelha', (64, 64))
+    amarelo, preto, marrom = rgb('f5c518'), rgb('2a2016'), rgb('5c3b1c')
+    asa_c, asa_borda = rgb('e8f4ff'), rgb('b8d4ee')
+    branco = rgb('ffffff')
+
+    def corpo(face, px, py, w, h):
+        if face in ('north', 'south'):
+            return amarelo if face == 'north' else preto
+        # listras pretas ao longo do corpo (eixo Z)
+        z = px if face in ('east', 'west', ) else py
+        return preto if (z // 2) % 2 == 1 else amarelo
+
+    def cabeca(face, px, py, w, h):
+        if face == 'north':
+            if py == 1 and px in (0, w - 1):
+                return branco
+            if py == 1 and px in (1, w - 2):
+                return preto
+            return marrom
+        return marrom
+
+    def asa(face, px, py, w, h):
+        if face in ('up', 'down'):
+            return asa_borda if px in (0, w - 1) or py in (0, h - 1) else asa_c
+        return asa_borda
+
+    m.group('corpo', (0, 0, 0))
+    m.cube('corpo', (-2, 1, -2.5), (2, 5, 3.5), corpo, 'corpo')
+    m.group('cabeca', (0, 3, -2.5))
+    m.cube('cabeca', (-1.75, 1.5, -5), (1.75, 4.8, -2.5), cabeca, 'cabeca')
+    m.cube('antena_d', (0.6, 4.8, -4.6), (1.0, 6.3, -4.2), lambda *a: preto, 'cabeca')
+    m.cube('antena_e', (-1.0, 4.8, -4.6), (-0.6, 6.3, -4.2), lambda *a: preto, 'cabeca')
+    m.group('asa_direita', (1, 5, 0))
+    m.cube('asa_d', (1, 5, -1.5), (5.5, 5.3, 2), asa, 'asa_direita')
+    m.group('asa_esquerda', (-1, 5, 0))
+    m.cube('asa_e', (-5.5, 5, -1.5), (-1, 5.3, 2), asa, 'asa_esquerda')
+    m.group('ferrao', (0, 3, 3.5))
+    m.cube('ferrao', (-0.4, 2.6, 3.5), (0.4, 3.4, 4.8), lambda *a: preto, 'ferrao')
+    return m
+
+
 # ---------------------------------------------------------------- miniatura (mesmas regras do agente)
 def rot_matrix(rx, ry, rz):
     rx, ry, rz = (math.radians(a) for a in (rx, ry, rz))
@@ -251,7 +496,7 @@ def corners(frm, to, face):
     }[face]
 
 
-def thumbnail(model_json, out_path, size=256, yaw=-35, pitch=-20):
+def thumbnail(model_json, out_path, size=256, yaw=-35, pitch=-20, two_sided=False):
     tex = Image.open(io.BytesIO(base64.b64decode(model_json['textures'][0]['source'].split(',', 1)[1]))).convert('RGBA')
     tw, th = model_json['resolution']['width'], model_json['resolution']['height']
     bone_of = {}
@@ -289,9 +534,10 @@ def thumbnail(model_json, out_path, size=256, yaw=-35, pitch=-20):
             # a face aponta para fora: o produto (TR-TL)x(BL-TL) aponta para dentro com essa ordem; inverte
             n = [-x for x in n]
             vn = apply(view, n)
-            if vn[2] > 0:  # de costas para a câmera (câmera olha para +Z na vista)
+            back = vn[2] > 0  # de costas para a câmera (câmera olha para +Z na vista)
+            if back and not two_sided:
                 continue
-            bright = 0.55 + 0.45 * max(0, sum(n[i] * light[i] for i in range(3)) / math.sqrt(sum(x * x for x in light)))
+            bright = 0.45 if back else 0.55 + 0.45 * max(0, sum(n[i] * light[i] for i in range(3)) / math.sqrt(sum(x * x for x in light)))
             # divide a face em texels
             nu, nv = max(1, round(abs(u2 - u1))), max(1, round(abs(v2 - v1)))
             for j in range(nv):
@@ -324,9 +570,15 @@ def thumbnail(model_json, out_path, size=256, yaw=-35, pitch=-20):
 
 if __name__ == '__main__':
     out_models, out_thumbs = sys.argv[1], sys.argv[2]
-    for m in (chapeu_palha(), arara()):
+    # (modelo, ângulo da miniatura): itens das costas aparecem de trás
+    # pulseiras e asas são finas: as faces de trás também aparecem na miniatura (no jogo nada é cortado)
+    itens = [(chapeu_palha(), -35, False), (coroa(), -35, False), (bone(), -35, False),
+             (oculos_escuros(), -30, False), (bigode(), -25, False), (asas(), 150, True), (mochila(), 145, False),
+             (pulseira_dourada(), -35, True), (pulseira_micangas(), -35, True), (arara(), -35, False),
+             (abelha(), -40, False)]
+    for m, yaw, two_sided in itens:
         j = m.bbmodel()
         with open(f'{out_models}/{m.name}.bbmodel', 'w') as fp:
             json.dump(j, fp, indent=1)
-        thumbnail(j, f'{out_thumbs}/cosmetico_{m.name}.png')
+        thumbnail(j, f'{out_thumbs}/cosmetico_{m.name}.png', yaw=yaw, two_sided=two_sided)
         print('ok', m.name)

@@ -48,7 +48,7 @@ final class RenderPatcher implements ClassFileTransformer {
             cr.accept(cn, 0);
             boolean patched = false;
             for (MethodNode mn : cn.methods) {
-                if (mn.name.equals(t.method) && mn.desc.equals(t.desc)) {
+                if (mn.name.equals(t.method) && mn.desc.startsWith(t.descPrefix)) {
                     patched |= patch(mn, t);
                 }
             }
@@ -81,14 +81,7 @@ final class RenderPatcher implements ClassFileTransformer {
         AbstractInsnNode anchor = lastPop.getPrevious();
         if (!(anchor instanceof VarInsnNode) || anchor.getOpcode() != Opcodes.ALOAD) anchor = lastPop;
 
-        int[] args;
-        if (version.kind == GameVersion.Kind.V1_20_1) {
-            // render(T entity, float yaw, float partialTick, PoseStack, MultiBufferSource, int light)
-            args = new int[]{0, 1, 4, 5, -6, -3};
-        } else {
-            // submit(S state, PoseStack, SubmitNodeCollector, CameraRenderState)
-            args = new int[]{0, 1, 2, 3};
-        }
+        String[] args = version.hookArgs();
         InsnList code = new InsnList();
         code.add(new MethodInsnNode(Opcodes.INVOKESTATIC, "java/lang/System", "getProperties", "()Ljava/util/Properties;", false));
         code.add(new LdcInsnNode(Agent.HOOK_KEY));
@@ -99,15 +92,12 @@ final class RenderPatcher implements ClassFileTransformer {
         for (int i = 0; i < args.length; i++) {
             code.add(new InsnNode(Opcodes.DUP));
             code.add(new IntInsnNode(Opcodes.BIPUSH, i));
-            int a = args[i];
-            if (a == -6) { // int light (slot 6)
-                code.add(new VarInsnNode(Opcodes.ILOAD, 6));
+            int slot = Integer.parseInt(args[i].substring(1));
+            if (args[i].charAt(0) == 'I') {
+                code.add(new VarInsnNode(Opcodes.ILOAD, slot));
                 code.add(new MethodInsnNode(Opcodes.INVOKESTATIC, "java/lang/Integer", "valueOf", "(I)Ljava/lang/Integer;", false));
-            } else if (a == -3) { // float partialTick (slot 3)
-                code.add(new VarInsnNode(Opcodes.FLOAD, 3));
-                code.add(new MethodInsnNode(Opcodes.INVOKESTATIC, "java/lang/Float", "valueOf", "(F)Ljava/lang/Float;", false));
             } else {
-                code.add(new VarInsnNode(Opcodes.ALOAD, a));
+                code.add(new VarInsnNode(Opcodes.ALOAD, slot));
             }
             code.add(new InsnNode(Opcodes.AASTORE));
         }

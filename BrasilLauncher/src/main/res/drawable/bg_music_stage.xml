@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Cartão "tocando agora": a capa borrada fica por baixo, recortada nestes cantos (clipToOutline) -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="?attr/themeSurface" />
+    <corners android:radius="18dp" />
+</shape>
