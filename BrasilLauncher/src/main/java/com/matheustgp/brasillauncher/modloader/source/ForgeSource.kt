@@ -103,10 +103,13 @@ class ForgeSource : ModLoaderSource {
         }
         val installer = SourceUtils.downloadToCache(url, "forge-installer.jar", progress)
         InstallerProfile.renameVersion(installer, customName) {}
-        return InstallOutcome.RunInstaller(installer, if (usesHeadlessInstaller(version.minecraftVersion)) GuiInstall.forgeHeadless(installer) else GuiInstall.forge(installer, version.id))
+        // Build 1.12.2 verificado com --installClient: evita o agente da janela
+        val headless = usesHeadlessInstaller(version.minecraftVersion) || version.id == HEADLESS_1_12_2_BUILD
+        return InstallOutcome.RunInstaller(installer, if (headless) GuiInstall.forgeHeadless(installer) else GuiInstall.forge(installer, version.id))
     }
 
     private companion object {
+        const val HEADLESS_1_12_2_BUILD = "1.12.2-14.23.5.2864"
         const val METADATA_URL = "https://maven.minecraftforge.net/net/minecraftforge/forge/maven-metadata.xml"
         const val BASE_URL = "https://maven.minecraftforge.net/net/minecraftforge/forge"
         const val INSTALLER_URL = "https://maven.minecraftforge.net/net/minecraftforge/forge/%1\$s/forge-%1\$s-installer.jar"
