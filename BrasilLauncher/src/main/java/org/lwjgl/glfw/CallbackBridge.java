@@ -55,6 +55,8 @@ public class CallbackBridge {
     public static final int ACTION_SEND_TEXTBOX_RECT = 1;
     public static final int ACTION_INIT_CONTROLLER = 2;
     public static final int ACTION_DEINIT_CONTROLLER = 3;
+    public static final int ACTION_START_TEXT_INPUT = 4;
+    public static final int ACTION_STOP_TEXT_INPUT = 5;
 
 
     /**
@@ -92,8 +94,10 @@ public class CallbackBridge {
                 }
             }
             if (action[0] == ACTION_SEND_TEXTBOX_RECT) {
-                // implement
+                if (action.length >= 5) SDLActivity.onGameTextCaret(action[1], action[2], action[3], action[4]);
             }
+            if (action[0] == ACTION_START_TEXT_INPUT) SDLActivity.onGameTextInputStarted();
+            if (action[0] == ACTION_STOP_TEXT_INPUT) SDLActivity.onGameTextInputStopped();
             if (action[0] == ACTION_INIT_CONTROLLER) {
                 sdlControllerActive = true;
             }
@@ -283,6 +287,8 @@ public class CallbackBridge {
             SDLActivity.onNativeMouse(sMouseButtonState, isDown ? MotionEvent.ACTION_DOWN : MotionEvent.ACTION_UP, mouseX, mouseY, false);
         } catch (Throwable ignored) {
         }
+        // Toque numa caixa de texto do jogo: é ele que abre o teclado virtual
+        if (isDown && button == LwjglGlfwKeycode.GLFW_MOUSE_BUTTON_LEFT && !isGrabbing) SDLActivity.onGameClick(mouseX, mouseY);
     }
 
     private static int getAKey(int button) {

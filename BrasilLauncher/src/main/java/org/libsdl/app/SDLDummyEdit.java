@@ -18,6 +18,7 @@ public class SDLDummyEdit extends View implements View.OnKeyListener
 {
     InputConnection ic;
     int input_type;
+    private boolean mBackClosesKeyboard = false;
 
     SDLDummyEdit(Context context) {
         super(context);
@@ -43,6 +44,19 @@ public class SDLDummyEdit extends View implements View.OnKeyListener
     //
     @Override
     public boolean onKeyPreIme (int keyCode, KeyEvent event) {
+        // BrasilLauncher: com o teclado aberto, o voltar do celular só fecha o teclado. Ele chega com origem de teclado
+        // físico e ia para o jogo como ESC, fechando a tela (Criar mundo, chat...)
+        if (keyCode == KeyEvent.KEYCODE_BACK && !event.isFromSource(InputDevice.SOURCE_MOUSE)
+                && SDLActivity.isSDLKeyboardOpen()) {
+            mBackClosesKeyboard = event.getAction() == KeyEvent.ACTION_DOWN;
+            if (event.getAction() == KeyEvent.ACTION_UP && !event.isCanceled()) SDLActivity.disableSDLEditKeyboard();
+            return true;
+        }
+        if (keyCode == KeyEvent.KEYCODE_BACK && mBackClosesKeyboard) {
+            // O teclado fechou entre o apertar e o soltar: o soltar também não vai para o jogo
+            if (event.getAction() == KeyEvent.ACTION_UP) mBackClosesKeyboard = false;
+            return true;
+        }
         // BrasilLauncher: teclado físico vai direto ao jogo; o IME consumia WASD/TAB/ESC enquanto este campo tinha foco
         if (com.matheustgp.brasillauncher.GameActivity.dispatchHardwareKeyBeforeIme(event)) return true;
         // As seen on StackOverflow: http://stackoverflow.com/questions/7634346/keyboard-hide-event

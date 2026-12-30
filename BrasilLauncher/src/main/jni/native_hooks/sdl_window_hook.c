@@ -32,6 +32,7 @@
 
 #include "native_hooks.h"
 #include "environ/environ.h"
+#include "utils.h"
 
 #define LOG_TO_I(...) __android_log_print(ANDROID_LOG_INFO, "SDL_Hook", __VA_ARGS__)
 #define LOG_TO_W(...) __android_log_print(ANDROID_LOG_WARN, "SDL_Hook", __VA_ARGS__)
@@ -732,6 +733,7 @@ static void proxy_SDL_UnloadObject(void *handle) {
 // e SDL_SetWindowTitle vira um no-op (o título da janela não existe no Android).
 
 extern void *get_attached_env_for_sdl(void);
+static void notifyLauncherFromSdl(int *action, int len);
 
 typedef bool (*SDL_SetWindowTitle_t)(SDL_Window *window, const char *title);
 typedef bool (*SDL_SetClipboardText_t)(const char *text);
@@ -739,6 +741,7 @@ typedef char *(*SDL_GetClipboardText_t)(void);
 typedef bool (*SDL_HasClipboardText_t)(void);
 typedef bool (*SDL_StartTextInput_t)(SDL_Window *window);
 typedef bool (*SDL_StopTextInput_t)(SDL_Window *window);
+typedef bool (*SDL_SetTextInputArea_t)(SDL_Window *window, const int *rect, int cursor);
 typedef bool (*SDL_SetWindowRelativeMouseMode_t)(SDL_Window *window, bool enabled);
 
 static SDL_SetClipboardText_t realSdlSetClipboardText = NULL;
@@ -746,6 +749,7 @@ static SDL_GetClipboardText_t realSdlGetClipboardText = NULL;
 static SDL_HasClipboardText_t realSdlHasClipboardText = NULL;
 static SDL_StartTextInput_t realSdlStartTextInput = NULL;
 static SDL_StopTextInput_t realSdlStopTextInput = NULL;
+static SDL_SetTextInputArea_t realSdlSetTextInputArea = NULL;
 static SDL_SetWindowRelativeMouseMode_t realSdlSetWindowRelativeMouseMode = NULL;
 
 static bool proxy_SDL_SetWindowTitle(SDL_Window *window, const char *title) {
@@ -784,14 +788,24 @@ static bool proxy_SDL_HasClipboardText(void) {
     return realSdlHasClipboardText();
 }
 
+// O launcher precisa saber quando há texto ativo e onde está o cursor de texto, para abrir o teclado virtual só quando
+// o jogador toca na caixa (SDLActivity.onGameClick). O aviso vai antes da chamada real, que também posta no Java.
 static bool proxy_SDL_StartTextInput(SDL_Window *window) {
-    get_attached_env_for_sdl();
+    notifyLauncherFromSdl((int[]){ACTION_START_TEXT_INPUT}, 1);
     return realSdlStartTextInput(window);
 }
 
 static bool proxy_SDL_StopTextInput(SDL_Window *window) {
-    get_attached_env_for_sdl();
+    notifyLauncherFromSdl((int[]){ACTION_STOP_TEXT_INPUT}, 1);
     return realSdlStopTextInput(window);
+}
+
+// rect é um SDL_Rect: {x, y, w, h}, só do cursor de texto
+static bool proxy_SDL_SetTextInputArea(SDL_Window *window, const int *rect, int cursor) {
+    if (rect != NULL) {
+        notifyLauncherFromSdl((int[]){ACTION_SEND_TEXTBOX_RECT, rect[0], rect[1], rect[2], rect[3]}, 5);
+    }
+    return realSdlSetTextInputArea(window, rect, cursor);
 }
 
 static bool proxy_SDL_SetWindowRelativeMouseMode(SDL_Window *window, bool enabled) {
@@ -869,6 +883,9 @@ void *sdlDlsymProxy(const char *symbol, void *real) {
     } else if (strcmp(symbol, "SDL_StopTextInput") == 0) {
         if (realSdlStopTextInput == NULL) realSdlStopTextInput = (SDL_StopTextInput_t) real;
         proxy = (void *) proxy_SDL_StopTextInput;
+    } else if (strcmp(symbol, "SDL_SetTextInputArea") == 0) {
+        if (realSdlSetTextInputArea == NULL) realSdlSetTextInputArea = (SDL_SetTextInputArea_t) real;
+        proxy = (void *) proxy_SDL_SetTextInputArea;
     } else if (strcmp(symbol, "SDL_SetWindowRelativeMouseMode") == 0) {
         if (realSdlSetWindowRelativeMouseMode == NULL) realSdlSetWindowRelativeMouseMode = (SDL_SetWindowRelativeMouseMode_t) real;
         proxy = (void *) proxy_SDL_SetWindowRelativeMouseMode;
@@ -886,4 +903,10 @@ JNIEnv *get_attached_env(JavaVM *jvm);
 void *get_attached_env_for_sdl(void) {
     if (pojav_environ == NULL || pojav_environ->dalvikJavaVMPtr == NULL) return NULL;
     return get_attached_env(pojav_environ->dalvikJavaVMPtr);
+}
+
+/** Avisa o CallbackBridge.notifyLauncher do launcher, a partir da thread do jogo. */
+static void notifyLauncherFromSdl(int *action, int len) {
+    JNIEnv *env = get_attached_env_for_sdl();
+    if (env != NULL) notifyLauncher(env, NOTIF_TYPE_SDL, action, len);
 }

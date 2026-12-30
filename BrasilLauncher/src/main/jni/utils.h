@@ -12,6 +12,8 @@
 #define ACTION_SEND_TEXTBOX_RECT 1
 #define ACTION_INIT_CONTROLLER 2
 #define ACTION_DEINIT_CONTROLLER 3
+#define ACTION_START_TEXT_INPUT 4
+#define ACTION_STOP_TEXT_INPUT 5
 
 #define DECL_DLSYM(fn) typedef typeof(&fn) fn##_t;
 
@@ -49,6 +51,9 @@ JNIEXPORT jstring JNICALL Java_org_lwjgl_glfw_CallbackBridge_nativeClipboard(JNI
 static bool notifyLauncher(JNIEnv *dvm_env, int type, int actions[], int len){
     jintArray actionArray = (*dvm_env)->NewIntArray(dvm_env, len);
     (*dvm_env)->SetIntArrayRegion(dvm_env, actionArray, 0, len, actions);
-    return (*dvm_env)->CallStaticBooleanMethod(dvm_env, pojav_environ->bridgeClazz,
+    bool result = (*dvm_env)->CallStaticBooleanMethod(dvm_env, pojav_environ->bridgeClazz,
                                                pojav_environ->method_notifyLauncher, type, actionArray);
+    // A thread do jogo nunca volta ao Java do Android: sem isto a referência local ficaria presa para sempre
+    (*dvm_env)->DeleteLocalRef(dvm_env, actionArray);
+    return result;
 }

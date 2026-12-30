@@ -7,6 +7,7 @@ import android.content.Context;
 import android.text.Editable;
 import android.text.Selection;
 import android.util.AttributeSet;
+import android.view.InputDevice;
 import android.view.KeyEvent;
 import android.view.inputmethod.InputMethodManager;
 
@@ -55,16 +56,22 @@ public class TouchCharInput extends androidx.appcompat.widget.AppCompatEditText 
      */
     @Override
     public boolean onKeyPreIme(final int keyCode, final KeyEvent event) {
-        // Teclado físico: a tecla vai direto ao jogo (com o caractere), senão o IME pode consumir WASD/TAB/ESC
-        if (com.matheustgp.brasillauncher.GameActivity.dispatchHardwareKeyBeforeIme(event)) {
-            if (event.getAction() == KeyEvent.ACTION_UP
-                    && (keyCode == KeyEvent.KEYCODE_ESCAPE || keyCode == KeyEvent.KEYCODE_BACK)) {
+        // Voltar do celular só fecha o teclado. Ele chega com origem de teclado físico e ia para o jogo como ESC
+        if (keyCode == KeyEvent.KEYCODE_BACK && isEnabled() && !event.isFromSource(InputDevice.SOURCE_MOUSE)) {
+            if (event.getAction() == KeyEvent.ACTION_UP) {
+                InputMethodManager imm = (InputMethodManager) getContext().getSystemService(INPUT_METHOD_SERVICE);
+                imm.hideSoftInputFromWindow(getWindowToken(), 0);
                 disable();
             }
             return true;
         }
-        if (event.getKeyCode() == KeyEvent.KEYCODE_BACK && event.getAction() == KeyEvent.ACTION_UP) {
-            disable();
+        // Teclado físico: a tecla vai direto ao jogo (com o caractere), senão o IME pode consumir WASD/TAB/ESC
+        if (com.matheustgp.brasillauncher.GameActivity.dispatchHardwareKeyBeforeIme(event)) {
+            if (event.getAction() == KeyEvent.ACTION_UP
+                    && keyCode == KeyEvent.KEYCODE_ESCAPE) {
+                disable();
+            }
+            return true;
         }
         return super.onKeyPreIme(keyCode, event);
     }
@@ -76,7 +83,9 @@ public class TouchCharInput extends androidx.appcompat.widget.AppCompatEditText 
     public void switchKeyboardState(){
         InputMethodManager imm = (InputMethodManager) getContext().getSystemService(INPUT_METHOD_SERVICE);
         // Allow, regardless of whether or not a hardware keyboard is declared
-        if(hasFocus()){
+        if (SDLActivity.isSDLKeyboardOpen()) {
+            SDLActivity.disableSDLEditKeyboard();
+        } else if(hasFocus()){
             clear();
             disable();
         }else{

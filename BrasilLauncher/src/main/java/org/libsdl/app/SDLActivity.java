@@ -36,6 +36,7 @@ import android.os.Looper;
 import android.os.LocaleList;
 import android.os.Message;
 import android.os.ParcelFileDescriptor;
+import android.os.SystemClock;
 import android.provider.DocumentsContract;
 import android.util.DisplayMetrics;
 import android.util.Log;
@@ -65,6 +66,9 @@ import android.window.OnBackInvokedDispatcher;
 
 import net.kdt.pojavlaunch.MainActivity;
 import net.kdt.pojavlaunch.MinecraftGLSurface;
+
+import org.lwjgl.glfw.CallbackBridge;
+import org.lwjgl.glfw.CursorShape;
 
 import java.io.FileNotFoundException;
 import java.util.ArrayList;
@@ -395,6 +399,10 @@ public class SDLActivity extends Activity implements View.OnSystemUiVisibilityCh
         mSurface = surface; // Must set here before set native surface
         SDLSurface.setNativeSurface(nativeSurface);
         mTextEdit = null;
+        sTextInputActive = false;
+        sTextCaret = null;
+        sOpenKeyboardUntil = 0;
+        sKeyboardRequested = false;
         mLayout = layout;
         SDL.setContext(mSingleton); // Important!! SDLClipboardHandler needs it.
         mClipboardHandler = new SDLClipboardHandler();
@@ -432,11 +440,111 @@ public class SDLActivity extends Activity implements View.OnSystemUiVisibilityCh
         mTextEdit.setVisibility(View.GONE);
     }
 
+    /* ---- Teclado virtual só quando o jogador toca na caixa de texto ----
+     * O Minecraft 26.x chama SDL_StartTextInput assim que uma caixa ganha foco, mesmo sem toque (nome do mundo em
+     * "Criar mundo", chat, buscas), e não chama de novo ao tocar numa caixa que já tem foco. Por isso o pedido do jogo
+     * só marca o texto como ativo; quem abre o teclado é o toque na caixa (ou o botão de teclado dos controles).
+     * Todo o estado abaixo é usado só na thread principal (os avisos do jogo chegam pelo commandHandler, em ordem).
+     */
+    /** Tempo para o jogo desenhar um quadro com o cursor no ponto tocado (é isso que atualiza o formato do cursor). */
+    private static final long TEXT_TAP_CHECK_DELAY = 80, TEXT_TAP_RECHECK_DELAY = 200;
+    /** Tocar numa caixa sem foco: o pedido de texto dela ainda pode demorar este tempo depois do toque. */
+    private static final long TEXT_TAP_START_TIMEOUT = 600;
+    private static boolean sTextInputActive = false;
+    private static long sTextInputStartTime = 0;
+    /** Cursor de texto {x, y, largura, altura} em pixels do jogo, ou null se o jogo ainda não informou o da caixa atual. */
+    private static int[] sTextCaret = null;
+    private static long sOpenKeyboardUntil = 0;
+    private static boolean sKeyboardRequested = false;
+
+    /** O jogo chamou SDL_StartTextInput. */
+    public static void onGameTextInputStarted() {
+        commandHandler.post(SDLActivity::markTextInputStarted);
+    }
+
+    /** O jogo chamou SDL_StopTextInput. O SDL só pede para esconder o teclado se achar que ele está aberto. */
+    public static void onGameTextInputStopped() {
+        commandHandler.post(() -> {
+            sTextInputActive = false;
+            sTextCaret = null;
+            if (sKeyboardRequested && mTextEdit != null) disableSDLEditKeyboard();
+        });
+    }
+
+    /** O jogo chamou SDL_SetTextInputArea: é só o cursor de texto, não a caixa inteira. */
+    public static void onGameTextCaret(int x, int y, int w, int h) {
+        commandHandler.post(() -> {
+            if (sTextInputActive) sTextCaret = new int[]{x, y, w, h};
+        });
+    }
+
+    /** Clique esquerdo enviado ao jogo com o cursor solto (menus), em pixels do jogo. */
+    public static void onGameClick(float x, float y) {
+        final long clickTime = SystemClock.uptimeMillis();
+        commandHandler.postDelayed(() -> {
+            if (openKeyboardIfTextTapped(y, clickTime)) return;
+            commandHandler.postDelayed(() -> {
+                // Texto iniciado depois do toque sem ter tocado numa caixa: o toque foi no botão que abriu a tela
+                if (sTextInputStartTime <= clickTime) openKeyboardIfTextTapped(y, clickTime);
+            }, TEXT_TAP_RECHECK_DELAY - TEXT_TAP_CHECK_DELAY);
+        }, TEXT_TAP_CHECK_DELAY);
+    }
+
+    private static void markTextInputStarted() {
+        if (sTextInputActive) return;
+        sTextInputActive = true;
+        sTextInputStartTime = SystemClock.uptimeMillis();
+        sTextCaret = null;
+        if (sTextInputStartTime < sOpenKeyboardUntil) enableSDLEditKeyboard();
+    }
+
+    private static boolean openKeyboardIfTextTapped(float y, long clickTime) {
+        CursorShape shape = CallbackBridge.getCursorShape();
+        if (shape == CursorShape.IBeam) {
+            // O jogo mostra o cursor de texto sobre as caixas editáveis
+            sOpenKeyboardUntil = clickTime + TEXT_TAP_START_TIMEOUT;
+            if (sTextInputActive) enableSDLEditKeyboard();
+            return true;
+        }
+        // Sem o formato do cursor (opção desligada no jogo, ou placa, que não é uma caixa comum). Sobre um botão o
+        // formato é a mão, e o toque que abriu a tela é anterior ao início do texto: nenhum dos dois conta.
+        if (shape != CursorShape.Arrow || !sTextInputActive || sTextInputStartTime > clickTime) return false;
+        if (sTextCaret != null) {
+            float margin = sTextCaret[3] * 0.8f;
+            if (y < sTextCaret[1] - margin || y > sTextCaret[1] + sTextCaret[3] + margin) return false;
+        }
+        enableSDLEditKeyboard();
+        return true;
+    }
+
+    /** Se o teclado virtual do campo do SDL está aberto agora. */
+    public static boolean isSDLKeyboardOpen() {
+        if (!sKeyboardRequested || mTextEdit == null || mTextEdit.getVisibility() != View.VISIBLE) return false;
+        if (Build.VERSION.SDK_INT >= 30) {
+            // O jogador pode ter fechado pela seta do próprio teclado
+            WindowInsets insets = mTextEdit.getRootWindowInsets();
+            return insets == null || insets.isVisible(WindowInsets.Type.ime());
+        }
+        return true;
+    }
+
     public static boolean isUsingSDLTextEdit(){
         return mTextEdit != null;
     }
     public static void enableSDLEditKeyboard(){
-        if (mTextEdit == null) return;
+        if (mTextEdit == null) {
+            if (mLayout == null) return;
+            mTextEdit = new SDLDummyEdit(getContext());
+            mLayout.addView(mTextEdit, new FrameLayout.LayoutParams(1, ShowTextInputTask.HEIGHT_PADDING));
+        } else {
+            // Ao esconder, o campo fica com tamanho 0, e assim o Android não dá foco a ele
+            ViewGroup.LayoutParams params = mTextEdit.getLayoutParams();
+            if (params == null || params.width <= 0 || params.height <= 0) {
+                mTextEdit.setLayoutParams(new FrameLayout.LayoutParams(1, ShowTextInputTask.HEIGHT_PADDING));
+            }
+        }
+        // Com teclado físico o virtual não abre: o voltar continua indo para o jogo
+        sKeyboardRequested = !hasHardwareKeyboard();
 
         mTextEdit.setInputType(TYPE_CLASS_TEXT | TYPE_TEXT_VARIATION_NORMAL);
 
@@ -451,6 +559,7 @@ public class SDLActivity extends Activity implements View.OnSystemUiVisibilityCh
         }
     }
     public static void disableSDLEditKeyboard(){
+        sKeyboardRequested = false;
         mTextEdit.setLayoutParams(new FrameLayout.LayoutParams(0, 0));
 
         InputMethodManager imm = (InputMethodManager) getContext().getSystemService(Context.INPUT_METHOD_SERVICE);
@@ -1187,6 +1296,9 @@ public class SDLActivity extends Activity implements View.OnSystemUiVisibilityCh
 //                }
                 break;
             case COMMAND_TEXTEDIT_HIDE:
+                sTextInputActive = false;
+                sTextCaret = null;
+                sKeyboardRequested = false;
                 if (mTextEdit != null) {
                     // Note: On some devices setting view to GONE creates a flicker in landscape.
                     // Setting the View's sizes to 0 is similar to GONE but without the flicker.
@@ -1724,6 +1836,9 @@ public class SDLActivity extends Activity implements View.OnSystemUiVisibilityCh
         @Override
         public void run() {
             if (!MinecraftGLSurface.sdlEnabled) return;
+            markTextInputStarted();
+            // Sem teclado físico, o teclado virtual só abre com o toque na caixa (onGameClick) ou pelo botão de teclado
+            if (!hasHardwareKeyboard()) return;
             FrameLayout.LayoutParams params = new FrameLayout.LayoutParams(w, h + HEIGHT_PADDING);
             params.leftMargin = x;
             params.topMargin = y;
@@ -1741,7 +1856,6 @@ public class SDLActivity extends Activity implements View.OnSystemUiVisibilityCh
             mTextEdit.requestFocus();
 
             InputMethodManager imm = (InputMethodManager) getContext().getSystemService(Context.INPUT_METHOD_SERVICE);
-            if (!hasHardwareKeyboard()) imm.showSoftInput(mTextEdit, 0);
 
             if (imm.isAcceptingText()) {
                 onNativeScreenKeyboardShown();
