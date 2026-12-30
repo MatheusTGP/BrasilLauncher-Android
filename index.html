@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>BrasilLauncher</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Launcher gratuito e de código aberto para jogar Minecraft: Java Edition no Android, em português. Mods, modpacks, controles na tela e vários renderizadores.">
+<meta name="theme-color" content="#FFDB1F">
+<link rel="canonical" href="https://matheustgp.github.io/BrasilLauncher-Android/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="BrasilLauncher">
+<meta property="og:description" content="Minecraft: Java Edition no seu celular Android, em português.">
+<meta property="og:url" content="https://matheustgp.github.io/BrasilLauncher-Android/">
+<meta property="og:image" content="https://matheustgp.github.io/BrasilLauncher-Android/img/capa.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/icone-180.png">
+<link rel="preload" href="fonts/monocraft.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+<div class="topo">
+  <header class="faixa">
+    <a class="marca" href="#inicio"><img src="img/icone.svg" alt="" width="36" height="39">BrasilLauncher</a>
+    <nav aria-label="Seções">
+      <a href="#telas">Telas</a>
+      <a href="#recursos">Recursos</a>
+      <a href="#baixar">Baixar</a>
+      <a href="#duvidas">Dúvidas</a>
+      <a href="https://github.com/MatheusTGP/BrasilLauncher-Android">GitHub</a>
+    </nav>
+  </header>
+
+  <section class="faixa heroi" id="inicio">
+    <div class="texto">
+      <h1>Minecraft Java no seu celular</h1>
+      <p>O BrasilLauncher roda o Minecraft: Java Edition no Android, com mods, modpacks e controles na tela. É gratuito, de código aberto e em português.</p>
+      <a class="botao" data-apk="arm64-v8a" href="https://github.com/MatheusTGP/BrasilLauncher-Android/releases/download/1.0.1/BrasilLauncher-1.0.1-arm64-v8a.apk">Baixar APK</a>
+      <p class="nota">Versão <span data-versao>1.0.1</span> para celulares de 64 bits, <span data-tamanho="arm64-v8a">244 MB</span>. Android 8.0 ou mais novo.<br><a href="#baixar">Ver outros arquivos</a></p>
+    </div>
+    <div class="celular"><img src="img/jogo.webp" width="1400" height="630" alt="Minecraft 1.20.1 rodando no BrasilLauncher, com joystick e botões na tela" fetchpriority="high"></div>
+    <img class="arara" src="img/arara.png" alt="" width="24" height="15">
+  </section>
+</div>
+
+<main id="conteudo">
+<section class="escuro" id="telas">
+  <div class="faixa titulo-linha">
+    <h2>Por dentro do launcher</h2>
+    <div class="setas">
+      <button type="button" id="volta" aria-label="Tela anterior">&#8592;</button>
+      <button type="button" id="vai" aria-label="Próxima tela">&#8594;</button>
+    </div>
+  </div>
+  <div class="galeria" id="galeria" tabindex="0" role="region" aria-label="Capturas de tela">
+    <figure><img src="img/inicio.webp" width="1400" height="630" alt="Tela inicial com o personagem, a conta ativa e o botão Jogar"><figcaption><b>Início</b> Conta, renderizador, versão escolhida e o botão Jogar.</figcaption></figure>
+    <figure><img loading="lazy" src="img/versoes.webp" width="1400" height="630" alt="Lista de versões do Minecraft para baixar"><figcaption><b>Versões</b> Oficiais, snapshots, beta, alpha e especiais.</figcaption></figure>
+    <figure><img loading="lazy" src="img/mods.webp" width="1400" height="630" alt="Busca de mods no Modrinth e no CurseForge"><figcaption><b>Mods</b> Modrinth e CurseForge, com o botão Instalar ao lado.</figcaption></figure>
+    <figure><img loading="lazy" src="img/skin-studio.webp" width="1400" height="630" alt="Editor de skins com modelo 3D"><figcaption><b>Skin Studio</b> Pinte a skin direto no boneco 3D.</figcaption></figure>
+    <figure><img loading="lazy" src="img/servidores.webp" width="1400" height="630" alt="Lista de servidores com categorias"><figcaption><b>Servidores</b> Busca, categorias e jogadores online.</figcaption></figure>
+    <figure><img loading="lazy" src="img/renderizador.webp" width="1400" height="630" alt="Tela de escolha do renderizador"><figcaption><b>Renderizador</b> Cada opção explicada em linguagem simples.</figcaption></figure>
+  </div>
+</section>
+
+<section class="claro" id="recursos">
+  <div class="faixa">
+    <h2>O que dá para fazer</h2>
+    <div class="recursos">
+      <div><h3>Jogar quase qualquer versão</h3><p>Da Alpha até a 26.4, com snapshots e as edições de brincadeira da Mojang. Cada instância pode ter seus próprios mods, mundos e ajustes.</p></div>
+      <div><h3>Instalar o loader com um toque</h3><p>Forge, NeoForge, Fabric, Quilt e OptiFine. Desde a 1.0.1, Forge e OptiFine podem ir juntos na mesma versão.</p></div>
+      <div><h3>Baixar mods e modpacks</h3><p>Mods, texturas e shaders do Modrinth e do CurseForge vão direto para a instância, com as dependências. Também importa <code>.mrpack</code> e <code>.zip</code>.</p></div>
+      <div><h3>Jogar com amigos</h3><p>Abra seu mundo para quem está no mesmo Wi-Fi ou longe, usando um código, sem abrir portas no roteador.</p></div>
+      <div><h3>Usar sua skin e sua capa</h3><p>Crie no Skin Studio ou escolha na galeria. Elas aparecem no jogo também na conta offline.</p></div>
+      <div><h3>Ajustar ao seu aparelho</h3><p>O modo Auto escolhe o renderizador pela versão do jogo. Há ainda modo economia, limite de FPS e ajuste de resolução.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="verde">
+  <div class="faixa controles">
+    <div>
+      <h2>Controles feitos para o toque</h2>
+      <p>O Toque Horizon já vem ativado, com joystick e botões de ação no lugar certo. Se preferir outro jeito, o editor deixa mover, redimensionar e alinhar tudo.</p>
+      <p>Também funciona com controle, giroscópio, mouse e teclado físicos.</p>
+    </div>
+    <div class="mapa">
+      <img loading="lazy" src="img/jogo.webp" width="1400" height="630" alt="Botões do Toque Horizon durante o jogo: joystick à esquerda; atacar, pular, agachar e correr à direita">
+      <span style="left:13%;top:55%">Andar</span>
+      <span style="left:80%;top:52%">Atacar</span>
+      <span style="left:92%;top:91%">Pular</span>
+      <span style="left:81%;top:96%">Agachar</span>
+      <span style="left:69%;top:70%">Correr</span>
+    </div>
+  </div>
+</section>
+
+<section class="amarelo" id="baixar">
+  <div class="faixa">
+    <h2>Baixar a versão <span data-versao>1.0.1</span></h2>
+    <p>Não sabe qual escolher? Fique com o primeiro. Os arquivos vêm da página oficial de versões no GitHub.</p>
+    <ul class="arquivos" id="arquivos">
+      <li><div><b>64 bits (arm64-v8a)</b> Quase todos os celulares atuais</div><span data-tamanho="arm64-v8a">244 MB</span><a class="botao" data-apk="arm64-v8a" aria-label="Baixar para 64 bits" href="https://github.com/MatheusTGP/BrasilLauncher-Android/releases/download/1.0.1/BrasilLauncher-1.0.1-arm64-v8a.apk">Baixar</a></li>
+      <li><div><b>32 bits (armeabi-v7a)</b> Celulares antigos</div><span data-tamanho="armeabi-v7a">201 MB</span><a class="botao fraco" data-apk="armeabi-v7a" aria-label="Baixar para 32 bits" href="https://github.com/MatheusTGP/BrasilLauncher-Android/releases/download/1.0.1/BrasilLauncher-1.0.1-armeabi-v7a.apk">Baixar</a></li>
+      <li><div><b>x86_64</b> Emuladores e alguns tablets</div><span data-tamanho="x86_64">249 MB</span><a class="botao fraco" data-apk="x86_64" aria-label="Baixar para x86_64" href="https://github.com/MatheusTGP/BrasilLauncher-Android/releases/download/1.0.1/BrasilLauncher-1.0.1-x86_64.apk">Baixar</a></li>
+      <li><div><b>x86</b> Emuladores de 32 bits</div><span data-tamanho="x86">194 MB</span><a class="botao fraco" data-apk="x86" aria-label="Baixar para x86" href="https://github.com/MatheusTGP/BrasilLauncher-Android/releases/download/1.0.1/BrasilLauncher-1.0.1-x86.apk">Baixar</a></li>
+      <li><div><b>Universal</b> Todos os aparelhos, num arquivo maior</div><span data-tamanho="universal">429 MB</span><a class="botao fraco" data-apk="universal" aria-label="Baixar o universal" href="https://github.com/MatheusTGP/BrasilLauncher-Android/releases/download/1.0.1/BrasilLauncher-1.0.1.apk">Baixar</a></li>
+    </ul>
+    <div class="instalar">
+      <div>
+        <h3>Como instalar</h3>
+        <ol>
+          <li>Baixe o APK e toque nele para abrir.</li>
+          <li>Se o Android pedir, permita instalar apps desta fonte.</li>
+          <li>Abra o launcher e toque em Concordar e instalar. Essa preparação só acontece na primeira vez.</li>
+        </ol>
+      </div>
+      <div>
+        <h3>O que você precisa</h3>
+        <ul>
+          <li>Android 8.0 ou mais novo</li>
+          <li>4 GB de RAM ou mais, recomendado</li>
+          <li>Alguns GB livres para o jogo e o Java</li>
+        </ul>
+        <p><a href="https://github.com/MatheusTGP/BrasilLauncher-Android/releases/latest">Novidades desta versão e somas SHA-256</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="claro" id="duvidas">
+  <div class="faixa duvidas">
+    <h2>Dúvidas comuns</h2>
+    <div>
+      <details open><summary>Preciso comprar o Minecraft?</summary><p>Para entrar com conta Microsoft e jogar online, sim: é preciso ter o Minecraft: Java Edition. A conta offline serve para o modo local e para servidores que aceitam esse tipo de conta.</p></details>
+      <details><summary>O jogo está lento ou travando. O que eu faço?</summary><p>Tente nesta ordem: renderizador em Auto, modo economia ligado, menos distância de renderização e o perfil Baixa na aba Desempenho da instância. Se continuar, <a href="https://github.com/MatheusTGP/BrasilLauncher-Android/issues/new/choose">abra um relato no GitHub</a> com o arquivo <code>latestlog.txt</code>.</p></details>
+      <details><summary>Qual renderizador é o melhor?</summary><p>Depende do aparelho e da versão do jogo. O Auto já escolhe um bom padrão, e a tela Renderizador explica as alternativas.</p></details>
+      <details><summary>Funciona em emulador?</summary><p>O launcher abre, mas o renderizador MobileGlues não roda em emulador. Use Krypton ou GL4ES.</p></details>
+      <details><summary>Como eu atualizo?</summary><p>Baixe a versão nova e instale por cima, sem perder seus dados. A partir da 1.0.1, o launcher avisa quando sai uma atualização.</p></details>
+      <details><summary>É um app oficial da Mojang?</summary><p>Não. É um projeto independente, que não distribui o jogo: os arquivos do Minecraft são baixados dos servidores oficiais da Mojang.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="escuro">
+  <div class="faixa">
+    <div class="pe">
+      <div>
+        <p class="marca"><img src="img/icone.svg" alt="" width="36" height="39">BrasilLauncher</p>
+        <p>Feito por Matheus TGP. Software livre sob a licença GPL v3, modificado a partir do <a href="https://github.com/ZalithLauncher/ZalithLauncher">ZalithLauncher</a>, que nasceu do <a href="https://github.com/PojavLauncherTeam/PojavLauncher">PojavLauncher</a>.</p>
+      </div>
+      <ul>
+        <li><a href="https://github.com/MatheusTGP/BrasilLauncher-Android">Código no GitHub</a></li>
+        <li><a href="https://github.com/MatheusTGP/BrasilLauncher-Android/issues/new/choose">Relatar um problema</a></li>
+        <li><a href="https://www.youtube.com/@matheustgamerproofc">Canal no YouTube</a></li>
+        <li><a href="https://buymeacoffee.com/matheustgp">Apoiar o projeto</a></li>
+        <li><a href="https://github.com/MatheusTGP/BrasilLauncher-Android/blob/main/THIRD_PARTY_NOTICES.md">Créditos e licenças</a></li>
+      </ul>
+    </div>
+    <p class="legal">Minecraft é marca registrada da Mojang Synergies AB. O BrasilLauncher não é um produto oficial do Minecraft e não é afiliado, aprovado nem endossado pela Mojang ou pela Microsoft.</p>
+  </div>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>
